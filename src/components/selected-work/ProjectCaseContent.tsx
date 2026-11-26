@@ -24,8 +24,8 @@ const toolLogoSizes: Record<string, number> = {
   p5js: 25,
 };
 
-export function ProjectCaseContent({ locale, about, role, overview, challenge, process, results, links, afterFirstChallengeParagraph, afterResults, tools = [] }: {
-  locale: Locale; about: string; role?: string; overview?: string; challenge?: string;
+export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, challenge, process, results, links, afterFirstChallengeParagraph, afterResults, tools = [] }: {
+  locale: Locale; about: string; aboutTitle?: string; role?: string; overview?: string; challenge?: string;
   process?: string; results?: string; links?: ReactNode; afterFirstChallengeParagraph?: ReactNode; afterResults?: ReactNode; tools?: { id: string; name: string }[];
 }) {
   const labels = dictionaries[locale].projectDetail;
@@ -38,7 +38,7 @@ export function ProjectCaseContent({ locale, about, role, overview, challenge, p
   ));
   return <div className="mb-14">
     <section className="pt-8 mb-10">
-      <h2 className={heading}>{locale === 'es' ? 'Sobre el proyecto' : 'About the project'}</h2>
+      <h2 className={heading}>{aboutTitle ?? (locale === 'es' ? 'Sobre el proyecto' : 'About the project')}</h2>
       <div className="space-y-6">{paragraphs(about)}</div>
     </section>
     <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-14">

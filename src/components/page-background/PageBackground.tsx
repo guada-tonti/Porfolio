@@ -7,7 +7,7 @@ import './PageBackground.css';
 export function PageBackground({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const section = pathname.replace(/\/$/, '').split('/').slice(2);
-  const enabled = section.length === 1 && ['resume', 'about', 'contact'].includes(section[0]);
+  const enabled = section.length === 1 && ['resume', 'about', 'contact', 'learning'].includes(section[0]);
   return (
     <div className={enabled ? 'section-home-background' : undefined}>
       {enabled && (

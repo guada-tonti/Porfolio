@@ -14,6 +14,7 @@ import { BehanceProjectContent } from './BehanceProjectContent';
 
 export function CatalogProjectDetail({ project, currentLocale }: { project: CatalogProject; currentLocale: Locale }) {
   const isEs = currentLocale === 'es';
+  const heroImage = project.images?.[project.id === 'typography-image' ? 1 : 0];
   return (
     <article className="relative w-full max-w-5xl mx-auto px-6 md:px-12 pt-12 pb-10 md:py-16">
       <Link href={`/${currentLocale}/work`} className="fixed z-40 top-[calc(var(--site-header-bottom,72px)_+_4px)] left-3 md:top-[calc(var(--site-header-bottom,96px)_+_32px)] md:left-[max(48px,calc((100vw_-_1280px)/2_+_48px))] md:z-40 inline-flex items-center gap-1.5 rounded-full bg-white/85 backdrop-blur-xl px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-600 hover:text-black hover:bg-white/95 mb-0 md:mb-10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500">
@@ -52,11 +53,11 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
               alt={isEs ? 'Homepage de Aerolab en tres dispositivos, con el logo del barrilete' : 'Aerolab homepage on three devices with the kite logo'}
               width={1521} height={1034} sizes="(min-width: 1024px) 928px, 100vw" className="w-full h-auto" unoptimized preload />
           </figure>
-        ) : project.images?.[0] ? (
+        ) : heroImage ? (
           <figure className="mb-14">
-            <Image src={project.images[0].src} alt={project.images[0].alt[currentLocale]}
-              width={project.images[0].width} height={project.images[0].height} unoptimized={project.id === 'aerolab-home'}
-              sizes="(min-width: 1024px) 928px, 100vw" className={`w-full h-auto rounded-xl ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} preload />
+            <Image src={heroImage.src} alt={heroImage.alt[currentLocale]}
+              width={heroImage.width} height={heroImage.height} unoptimized={project.id === 'aerolab-home'}
+              sizes="(min-width: 1024px) 928px, 100vw" className={`w-full h-auto rounded-xl ${['typography-composition', 'typography-image'].includes(project.id) ? 'border border-zinc-200/80' : ''}`} preload />
           </figure>
         ) : project.id === 'philatelist' ? (
           <figure className="mb-14">
@@ -70,7 +71,9 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           </div>
         )}
       </ProjectHeroVisual>
-      <ProjectCaseContent tools={project.tools} locale={currentLocale} about={project.overview?.[currentLocale] ?? project.description[currentLocale]}
+      <ProjectCaseContent tools={project.tools} locale={currentLocale}
+        aboutTitle={project.id === 'la-pieza-del-fondo' ? (isEs ? 'Sobre el cuento' : 'About the story') : undefined}
+        about={project.overview?.[currentLocale] ?? project.description[currentLocale]}
         role={project.caseStudy?.role?.[currentLocale]} overview={project.caseStudy?.summary?.[currentLocale] ?? project.description[currentLocale]}
         challenge={project.caseStudy?.challenge?.[currentLocale]} process={project.caseStudy?.process?.[currentLocale]} results={project.caseStudy?.results?.[currentLocale]}
         afterResults={project.id === 'poap-moments-redesign' && (
@@ -189,10 +192,28 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           </>
         )}
         links={project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm font-medium underline underline-offset-4">{isEs ? 'Ver el proyecto en Behance' : 'View the project on Behance'}</a>} />
+      {project.youtubeVideos && (
+        <div className="mx-auto mb-14 max-w-3xl space-y-8">
+          {project.youtubeVideos.map(video => (
+            <figure key={video.id}>
+              <figcaption className="mb-3 text-xs font-mono uppercase tracking-wider text-zinc-500">
+                {video.title[currentLocale]}
+              </figcaption>
+              <iframe
+                className="aspect-video w-full rounded-sm bg-zinc-100"
+                src={`https://www.youtube-nocookie.com/embed/${video.id}`}
+                title={video.title[currentLocale]}
+                loading="lazy"
+                allowFullScreen
+              />
+            </figure>
+          ))}
+        </div>
+      )}
       {project.behanceGallery ? <BehanceProjectContent project={project} currentLocale={currentLocale} /> : <>
       {project.images && project.images.length > 1 ? (
         <div className="space-y-10 mb-14">
-          {project.images.slice(1).map(image => (
+          {project.images.slice(project.id === 'typography-image' ? 0 : 1).map(image => (
             <figure key={image.src}>
               <Image src={image.src} alt={image.alt[currentLocale]} width={image.width} height={image.height}
                 sizes="(min-width: 1024px) 768px, 100vw" className="w-full max-w-3xl h-auto mx-auto rounded-sm" />

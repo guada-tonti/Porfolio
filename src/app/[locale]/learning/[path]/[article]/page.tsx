@@ -1,0 +1,69 @@
+import { ArrowLeft } from 'lucide-react';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type { Locale } from '@/data/types';
+import { learningPaths } from '@/data/learning';
+import { LearningHeader } from '@/components/learning/Editorial';
+import { SectionIndex } from '@/components/learning/SectionIndex';
+import { ModelFamilies } from '@/components/learning/ModelFamilies';
+import { ArticleVisual } from '@/components/learning/ArticleVisual';
+
+type Props = { params: Promise<{ locale: Locale; path: string; article: string }> };
+
+export function generateStaticParams() {
+  return learningPaths.flatMap(path => path.articles
+    .filter(article => article.status === 'published')
+    .map(article => ({ path: path.slug, article: article.slug })));
+}
+
+export async function generateMetadata({ params }: Props) {
+  const { locale, path, article } = await params;
+  const entry = learningPaths.find(item => item.slug === path)?.articles.find(item => item.slug === article);
+  return { title: entry?.status === 'published' ? entry.title[locale] : 'Learning Journal' };
+}
+
+export default async function LearningArticlePage({ params }: Props) {
+  const { locale, path, article } = await params;
+  const parent = learningPaths.find(item => item.slug === path);
+  const entry = parent?.articles.find(item => item.slug === article);
+  if (!parent || entry?.status !== 'published') notFound();
+
+  const es = locale === 'es';
+  return (
+    <article className="relative w-full">
+      <Link href={`/${locale}/learning`} className="fixed z-40 top-[calc(var(--site-header-bottom,72px)_+_4px)] left-3 md:top-[calc(var(--site-header-bottom,96px)_+_32px)] md:left-[max(48px,calc((100vw_-_1280px)/2_+_48px))] md:z-40 inline-flex items-center gap-1.5 rounded-full bg-white/85 backdrop-blur-xl px-3.5 py-2 text-xs font-mono uppercase tracking-wider text-zinc-600 hover:text-black hover:bg-white/95 mb-0 md:mb-10 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500">
+        <ArrowLeft aria-hidden="true" className="size-3.5 shrink-0" />
+        BACK
+      </Link>
+      <div className="w-full max-w-4xl mx-auto px-6 md:px-12 pt-6 pb-12 md:py-20">
+      <div className="pt-14 md:pt-0">
+      <LearningHeader article title={entry.title[locale]} eyebrow={parent.title[locale]} />
+      <div className="mb-8 xl:hidden">
+        <SectionIndex label={es ? 'En este artículo' : 'In this article'} sections={entry.sections.map(section => ({ id: section.id, title: section.title[locale] }))} />
+      </div>
+        <div className="space-y-12 text-base leading-relaxed text-zinc-700">
+          {entry.sections.map(section => (
+            <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-32">
+              <h2 id={`${section.id}-title`} className="mb-4 text-[11px] font-mono tracking-widest text-zinc-400 uppercase">{section.title[locale]}</h2>
+              <div className="space-y-4 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
+                {section.paragraphs[locale].map((paragraph, index) => (
+                  <div key={paragraph}>
+                    {index === 0 && section.paragraphHeading && <p><strong>{section.paragraphHeading[locale]}</strong></p>}
+                    {section.paragraphHeadings?.[locale][String(index)] && <p><strong>{section.paragraphHeadings[locale][String(index)]}</strong></p>}
+                    <p>{paragraph.replaceAll('**', '')}</p>
+                  </div>
+                ))}
+              </div>
+              {section.modelGroups && <ModelFamilies section={section} locale={locale} />}
+              {section.visual && !section.modelGroups && <ArticleVisual visual={section.visual} locale={locale} />}
+            </section>
+          ))}
+        </div>
+      </div>
+      </div>
+      <div className="absolute inset-y-0 left-[calc(50%_+_448px)] hidden w-[calc((100%_-_896px)/2)] pt-52 pr-6 xl:block">
+        <SectionIndex label={es ? 'En este artículo' : 'In this article'} sections={entry.sections.map(section => ({ id: section.id, title: section.title[locale] }))} />
+      </div>
+    </article>
+  );
+}

@@ -125,6 +125,11 @@ export default async function RemeraPage({ params }: Props) {
           ))}
         </div>
       </section>
+      <figure className="mt-12">
+        <Image src="/images/projects/remera-chenziqiang-group.webp" width={1484} height={920}
+          alt={isEs ? 'Foto grupal de la escuela de taichi con las remeras diseñadas para la visita de Chen Ziqiang' : 'Group photo of the tai chi school wearing the T-shirts designed for Chen Ziqiang’s visit'}
+          sizes="(min-width: 1024px) 928px, 100vw" className="h-auto w-full rounded-sm" />
+      </figure>
       <ProjectNavigation slug={project.slug!} locale={locale} />
     </article>
   );

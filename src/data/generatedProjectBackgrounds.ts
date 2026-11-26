@@ -2,6 +2,7 @@
 export const generatedProjectBackgrounds: Record<string, string> = {
   'bigotes': '/images/projects/title-backgrounds/bigotes.webp',
   'typography-composition': '/images/projects/title-backgrounds/typography-composition.webp',
+  'typography-image': '/images/projects/title-backgrounds/typography-composition.webp',
   'bioy-casares': '/images/projects/title-backgrounds/bioy-casares.webp',
   'multi-signature-wallet': '/images/projects/title-backgrounds/multi-signature-wallet.webp',
   'bairesdao': '/images/projects/title-backgrounds/bairesdao.webp',

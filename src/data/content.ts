@@ -121,7 +121,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     resumePage: {
       title: 'Resume',
       eyebrow: 'THE JOURNEY SO FAR',
-      subtitle: 'Product Designer / Visual Designer / Creative Technologist',
+      subtitle: 'Product Designer / Visual Designer',
       downloadPdf: 'Download PDF',
       summaryTitle: 'Professional Summary',
       summary: 'Product Designer with 12+ years of professional design experience. I combine product thinking, visual design, and creative technology with a solid understanding of interaction patterns and usability heuristics to create experiences that feel intuitive, polished, and effortless to use.',
@@ -210,7 +210,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   },
   {
     "label": "Frontend & development workflows",
-    "details": "HTML, CSS, JavaScript, Git/GitHub. Technical knowledge for collaborating with developers and AI coding agents."
+    "details": "HTML, CSS, Git/GitHub. Technical knowledge for collaborating with developers and AI coding agents."
   },
   {
     "label": "Product analytics",
@@ -523,7 +523,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     resumePage: {
       title: 'Curriculum',
       eyebrow: 'RECORRIDO PROFESIONAL',
-      subtitle: 'Product Designer / Visual Designer / Creative Technologist',
+      subtitle: 'Product Designer / Visual Designer',
       downloadPdf: 'Descargar PDF',
       summaryTitle: 'Resumen Profesional',
       summary: 'Product Designer con más de 12 años de experiencia profesional en diseño. Combino pensamiento de producto, diseño visual y tecnología creativa con una comprensión sólida de patrones de interacción y heurísticas de usabilidad para crear experiencias intuitivas, cuidadas y fáciles de usar.',
@@ -612,7 +612,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
   },
   {
     "label": "Frontend y flujos de desarrollo",
-    "details": "HTML, CSS, JavaScript, Git/GitHub. Conocimientos técnicos para colaborar con desarrolladores y agentes de programación con IA."
+    "details": "HTML, CSS, Git/GitHub. Conocimientos técnicos para colaborar con desarrolladores y agentes de programación con IA."
   },
   {
     "label": "Analítica de producto",

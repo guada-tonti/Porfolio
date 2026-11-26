@@ -81,7 +81,6 @@ export function Footer({ currentLocale }: FooterProps) {
               <span className="text-[10px] md:text-[11px]">
                 © {currentYear} {dict.footer.copyright}
               </span>
-              <span className="text-[9px] md:text-[10px]">{dict.footer.builtWith}</span>
             </div>
           </div>
 

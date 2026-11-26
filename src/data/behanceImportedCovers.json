@@ -43,5 +43,35 @@
     "src": "/images/projects/behance/dubai-storage/cover.webp",
     "width": 808,
     "height": 632
+  },
+  "dania-beach": {
+    "src": "/images/projects/experimental/dania-beach/cover.jpg",
+    "width": 404,
+    "height": 316
+  },
+  "typography-image": {
+    "src": "/images/projects/experimental/typography-image/01.webp",
+    "width": 2800,
+    "height": 1979
+  },
+  "speed-and-balance": {
+    "src": "/images/projects/experimental/speed-and-balance/cover.jpg",
+    "width": 404,
+    "height": 316
+  },
+  "la-manzana": {
+    "src": "/images/projects/experimental/la-manzana/cover.jpg",
+    "width": 404,
+    "height": 316
+  },
+  "la-pieza-del-fondo": {
+    "src": "/images/projects/experimental/la-pieza-del-fondo/cover.jpg",
+    "width": 404,
+    "height": 316
+  },
+  "illustrated-self-portrait": {
+    "src": "/images/projects/experimental/illustrated-self-portrait/cover.jpg",
+    "width": 404,
+    "height": 316
   }
 }

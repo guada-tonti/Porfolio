@@ -5,6 +5,7 @@ export const mobileProjectBackgrounds: Record<string, string> = {
   'remera-chenziqiang-argentina': '/images/projects/title-backgrounds/mobile/remera-chenziqiang-argentina-v2.webp',
   'bioy-casares': '/images/projects/title-backgrounds/mobile/bioy-casares-v2.webp',
   'typography-composition': '/images/projects/title-backgrounds/mobile/typography-composition-v2.webp',
+  'typography-image': '/images/projects/title-backgrounds/mobile/typography-composition-v2.webp',
 
   'bigotes': '/images/projects/title-backgrounds/mobile/bigotes.webp',
   'multi-signature-wallet': '/images/projects/title-backgrounds/mobile/multi-signature-wallet.webp',

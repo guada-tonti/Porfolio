@@ -1,3 +1,4 @@
+import { experimentalBehanceProjects } from './experimentalBehanceProjects';
 import { importedBehanceProjects } from './behanceProjects';
 import type { DisciplineId, ProjectTypeId, OriginId } from './tags';
 
@@ -27,6 +28,7 @@ export interface CatalogProject {
   caseStudy?: { role?: { en: string; es: string }; summary?: { en: string; es: string }; challenge?: { en: string; es: string }; process?: { en: string; es: string }; results?: { en: string; es: string } };
   heroDescription?: { en: string; es: string };
   sourceUrl?: string;
+  youtubeVideos?: { id: string; title: { en: string; es: string } }[];
   video?: { src: string; poster: string };
   images?: { src: string; width: number; height: number; alt: { en: string; es: string } }[];
 }
@@ -39,7 +41,7 @@ const catalogProjects: CatalogProject[] = [
     year: '2014',
     description: { en: 'An illustrated poster that brings a tree and a human heart together, designed for screen printing.', es: 'Un afiche ilustrado que une un árbol y un corazón humano, diseñado para imprimirse en serigrafía.' },
     overview: { en: 'The illustration connects the branches of a tree to the vessels of a human heart, echoing the poster’s message of interdependence.', es: 'La ilustración conecta las ramas de un árbol con los vasos de un corazón humano, retomando el mensaje del afiche: «porque nos necesitamos».' },
-    disciplines: ['graphic-design', 'illustration'], types: [], origin: 'side-project',
+    disciplines: ['graphic-design', 'illustration'], types: ['physical'], origin: 'side-project',
     legacyMetadata: { categories: [], type: '', tags: [] },
     thumbnailBg: 'bg-zinc-100',
     images: [{ src: '/images/projects/world-environment-day-hero-cool.png', width: 1613, height: 975, alt: { en: 'Green World Environment Day poster on white paper against a neutral background', es: 'Afiche verde del Día Mundial del Medio Ambiente sobre papel blanco y fondo neutro' } },
@@ -60,7 +62,7 @@ const catalogProjects: CatalogProject[] = [
       process: { en: "I explored the page structure through sketches and wireframes. The proposed sequence started with a hero combining a reel and the agency’s core message, followed by three featured projects representing corporate, fintech and startup work. Each project included a title, description, imagery and a call to action.\n\nThe rest of the page brought together client logos, links to services and the blog, and a contact section. This created a path from the agency’s proposition to examples of its work and an invitation to get in touch.\n\nFor the UI, I expanded the homepage palette with pastel tones derived from each featured project’s identity. Alternating text and product imagery gave the desktop layout rhythm, while the mobile version stacked the content into a single column. The orange brand color remained an accent and anchored the final contact section.", es: "Exploré la estructura mediante bocetos y wireframes. La secuencia propuesta comenzaba con un hero que combinaba un reel y el mensaje central de la agencia, seguido por tres proyectos destacados que representaban trabajo para empresas, fintech y startups. Cada caso incluía título, descripción, imágenes y una llamada a la acción.\n\nEl resto de la página reunía logos de clientes, accesos a servicios y al blog, y una sección de contacto. Así se construyó un recorrido desde la propuesta de la agencia hasta ejemplos concretos de su trabajo y una invitación a conversar.\n\nPara la UI, amplié la paleta de la homepage con tonos pastel derivados de la identidad de cada proyecto destacado. La alternancia entre texto e imágenes de producto aportó ritmo en desktop, mientras que la versión mobile organizó el contenido en una sola columna. El naranja de la marca se mantuvo como acento y dio protagonismo a la sección final de contacto." },
       results: { en: "The final design presented a consistent desktop and mobile experience, with a clearer content sequence and dedicated space for Banco Galicia, Ualá and Raised Real. Project-specific color palettes and larger product imagery helped distinguish each case while keeping the page connected to Aerolab’s identity.\n\nThe main takeaway was how content hierarchy and visual emphasis can work together to communicate an agency’s positioning: the choice and order of projects are as important as the way they look.", es: "El diseño final presentó una experiencia consistente en desktop y mobile, con una secuencia de contenido más clara y espacios dedicados a Banco Galicia, Ualá y Raised Real. Las paletas propias de cada caso y las imágenes de producto de mayor tamaño ayudaron a diferenciar los proyectos sin perder la identidad de Aerolab.\n\nEl principal aprendizaje fue cómo la jerarquía del contenido y el énfasis visual pueden trabajar juntos para comunicar el posicionamiento de una agencia: la selección y el orden de los proyectos importan tanto como su presentación." },
     },
-    disciplines: ['product-design'], types: [], origin: 'work',
+    disciplines: ['product-design'], types: ['website'], origin: 'work',
     sourceUrl: 'https://www.behance.net/gallery/65718383/UXUI-Aerolabs-home-(2018)',
     legacyMetadata: { categories: [], type: 'Work', tags: ['Aerolab', 'UX', 'UI', 'Behance integration test'] },
     thumbnailBg: 'bg-zinc-100',
@@ -74,7 +76,7 @@ const catalogProjects: CatalogProject[] = [
       en: "Design of badges for POAP inc. during 2020 and 2021.\n\nWhat is a POAP?\nPOAPs are digital mementos, minted in celebration of life's remarkable moments. These badges are Non Fungible Tokens ( NFT ).\nEach POAP is a gift from an issuer to collectors, in celebration of a special shared memory. By minting these memories to the blockchain, collectors build a rich tapestry of tokenized experiences which unlock a world of possibilities.",
       es: 'Diseño de insignias para POAP inc. durante 2020 y 2021.\n\n¿Qué es un POAP?\nLos POAPs son recuerdos digitales acuñados para celebrar momentos memorables de la vida. Estas insignias son tokens no fungibles (NFT).\nCada POAP es un regalo de un emisor a los coleccionistas para celebrar un recuerdo especial compartido. Al acuñar estos recuerdos en la blockchain, los coleccionistas construyen un rico entramado de experiencias tokenizadas que abren un mundo de posibilidades.',
     },
-    disciplines: ['graphic-design', 'illustration'], types: [], origin: 'work',
+    disciplines: ['graphic-design', 'illustration'], types: ['interactive-experience'], origin: 'work',
     sourceUrl: 'https://www.behance.net/gallery/124445957/POAPs-Design-for-Web3-Communities',
     legacyMetadata: { categories: [], type: 'Work', tags: ['POAP', 'Web3', 'Collectibles', 'Behance integration test'] },
     thumbnailBg: 'bg-zinc-100',
@@ -99,7 +101,7 @@ const catalogProjects: CatalogProject[] = [
       es: "En POAP, nuestro equipo de diseño recibió el desafío de producir **cientos de estampas digitales coleccionables** para un producto experimental, con muy poco tiempo disponible (¡dos semanas!). Cada estampa debía representar un lugar real, resultar visualmente atractiva, mantener un sistema visual consistente y entregarse como un PNG correctamente nombrado y listo para implementar.\n\nLos primeros experimentos con ComfyUI no estaban dando resultados suficientemente buenos en los tiempos disponibles, así que **decidí cambiar de enfoque y construir Philatelist mediante desarrollo asistido por IA.** La herramienta permitía importar listas de ubicaciones, generar ilustraciones en lote usando templates visuales compartidos, revisar y regenerar resultados individuales, y exportar archivos con bordes de estampa transparentes y nombres estandarizados.\n\n**El resultado:** Nuestro equipo de tres diseñadores produjo **500 coleccionables y cumplió con la fecha de entrega**. Al incorporar las decisiones creativas y técnicas dentro de templates reutilizables, simplificamos el proceso hasta el punto de que una persona sin experiencia en diseño pudo colaborar durante la última semana. Algunas ilustraciones todavía requirieron correcciones manuales, pero logramos convertir un desafío de producción complejo en un flujo de trabajo manejable y colaborativo.",
     },
     disciplines: ['creative-coding', 'ai-creative'],
-    types: [],
+    types: ['tool', 'web-app'],
     origin: 'work',
     legacyMetadata: { categories: [], type: 'Work', tags: ['POAP', 'AI', 'IA', 'ComfyUI', 'Stamps', 'Estampas', 'Batch generation'] },
     thumbnailBg: 'bg-zinc-100',
@@ -127,7 +129,7 @@ const catalogProjects: CatalogProject[] = [
       results: { en: "The system brought together **100+ components and 80+ design tokens**, giving the team a shared foundation for building and evolving POAP’s interfaces. Reusable patterns and clearer documentation reduced repeated decisions and reliance on individual designers.\n\nThe case study reports **2× faster design workflows, 60% fewer inconsistencies across platforms and 40% fewer design decisions**.\n\nA key takeaway was that a design system needs more than a component library: clear naming, guidance, file organization and a way to collect feedback are essential to making it useful in everyday work and sustainable as products evolve.", es: "El sistema reunió **más de 100 componentes y más de 80 design tokens**, y le dio al equipo una base compartida para construir y hacer evolucionar las interfaces de POAP. Los patrones reutilizables y una documentación más clara redujeron las decisiones repetidas y la dependencia de diseñadores específicos.\n\nEl caso de estudio reporta **flujos de diseño dos veces más rápidos, un 60% menos de inconsistencias entre plataformas y un 40% menos de decisiones de diseño**.\n\nUn aprendizaje clave fue que un sistema de diseño necesita más que una biblioteca de componentes: una nomenclatura clara, pautas de uso, archivos organizados y una forma de recibir feedback son fundamentales para que resulte útil en el trabajo cotidiano y pueda acompañar la evolución de los productos." },
     },
     disciplines: ['product-design', 'design-system'],
-    types: [],
+    types: ['tool'],
     origin: 'work',
     sourceUrl: 'https://www.behance.net/gallery/214960327/Design-System-Web3-Platform',
     legacyMetadata: { categories: [], type: 'Work', tags: ['POAP', 'Design System', 'Sistema de diseño', 'Design tokens', 'UI', 'Typography', 'Components'] },
@@ -136,6 +138,7 @@ const catalogProjects: CatalogProject[] = [
   {
     id: 'poap-moments-redesign',
     slug: 'poap-moments-redesign',
+    sourceUrl: 'https://www.behance.net/gallery/214545409/Product-redesign-POAP-Moments-(2024)',
     title: 'POAP Moments Product Redesign',
     year: '2024',
     description: {
@@ -156,7 +159,7 @@ const catalogProjects: CatalogProject[] = [
     },
     overview: { en: "POAP Moments is a platform for sharing photos, videos, audio and messages linked to a POAP, bringing memories of shared experiences together. This project focused on a complete redesign of the product to make those memories easier to explore and contribute to.", es: "POAP Moments es una plataforma para compartir fotos, videos, audios y mensajes vinculados a un POAP y reunir recuerdos de experiencias compartidas. Este proyecto abordó un rediseño integral del producto para facilitar la exploración de esos recuerdos y la participación de las personas." },
     disciplines: ['product-design', 'motion'],
-    types: [],
+    types: ['web-app'],
     origin: 'work',
     legacyMetadata: { categories: [], type: 'Work', tags: ['POAP', 'Moments', 'Redesign', 'Rediseño', 'Photos', 'Videos', 'Momentos'] },
     thumbnailBg: 'bg-zinc-100',
@@ -173,7 +176,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Diseño freelance de una remera para una escuela de taichi con motivo de la visita de su maestro.',
     },
     disciplines: ['graphic-design', 'illustration'],
-    types: [],
+    types: ['physical'],
     origin: 'work',
     legacyMetadata: {
       categories: [],
@@ -193,7 +196,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'De MVP a producto real: lanzamiento rápido, iteración basada en métricas y adquisición orgánica de usuarios mediante SEO.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: [],
+    types: ['web-app', 'interactive-experience'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Interactive', 'Tools'],
@@ -214,7 +217,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Un registro de salud simple y amigable para tus gatos.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: [],
+    types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Tools'],
@@ -235,7 +238,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Seguimiento de salud personal para entender tus métricas y sentir el control.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: [],
+    types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Tools'],
@@ -256,7 +259,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Organiza, explora y comparte fotografías e historias familiares.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: [],
+    types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Tools'],
@@ -277,7 +280,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Una experiencia 3D interactiva sobre la histórica misión Apolo 11.',
     },
     disciplines: ['creative-coding', 'data-visualization'],
-    types: ['interactive-experience'],
+    types: ['interactive-experience', 'website'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Web Design', 'Interactive'],
@@ -297,7 +300,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Un arcade portátil diseñado especialmente para eventos y ocasiones especiales.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: ['game', 'irl-experience'],
+    types: ['game', 'physical', 'irl-experience'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Games'],
@@ -318,7 +321,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'Un juego interactivo para eventos en vivo que mide la potencia de tu grito de gol.',
     },
     disciplines: ['product-design', 'creative-coding'],
-    types: ['game', 'irl-experience'],
+    types: ['game', 'interactive-experience', 'irl-experience'],
     origin: 'work',
     legacyMetadata: {
     categories: ['Product Design', 'Games', 'Interactive'],
@@ -338,8 +341,8 @@ const catalogProjects: CatalogProject[] = [
       en: 'A multiplayer game where each player is a natural element, creating a living ecosystem.',
       es: 'Un juego multijugador donde cada participante es un elemento natural y crean un ecosistema vivo.',
     },
-    disciplines: ['creative-coding'],
-    types: ['game'],
+    disciplines: ['creative-coding', 'illustration'],
+    types: ['game', 'interactive-experience', 'web-app'],
     origin: 'experimental',
     legacyMetadata: {
     categories: ['Games', 'Interactive', 'Illustration'],
@@ -359,8 +362,8 @@ const catalogProjects: CatalogProject[] = [
       en: 'A Tetris-style game to load furniture in 60 seconds.',
       es: 'Un juego estilo Tetris para cargar muebles en un camión en 60 segundos.',
     },
-    disciplines: ['creative-coding'],
-    types: ['game'],
+    disciplines: ['creative-coding', 'illustration'],
+    types: ['game', 'interactive-experience'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Games', 'Interactive', 'Illustration'],
@@ -393,12 +396,13 @@ const catalogProjects: CatalogProject[] = [
       },
     }],
     disciplines: ['graphic-design', 'illustration'],
-    types: [],
+    types: ['physical'],
     origin: 'side-project',
     legacyMetadata: { categories: [], type: 'Side Project', tags: ['B.B. Queen', 'Music', 'Concerts', 'Flyers'] },
     thumbnailBg: 'bg-[#26112e]',
   },
   ...importedBehanceProjects,
+  ...experimentalBehanceProjects,
 ];
 
 // Drafts retain their content and assets; remove draft: true to publish again.
@@ -407,9 +411,11 @@ export const draftProjectSlugs = new Set(draftCatalogProjects.flatMap(project =>
 export const allCatalogProjects = catalogProjects.filter(project => !project.draft);
 
 const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'philatelist', 'goal-scream-challenge'];
+const experimentalBehanceIds = new Set(experimentalBehanceProjects.map(project => project.id));
 export const orderedCatalogProjects = [
   ...priorityProjectIds.flatMap(id => allCatalogProjects.filter(project => project.id === id)),
-  ...allCatalogProjects.filter(project => !priorityProjectIds.includes(project.id) && project.id !== 'gig-flyers' && project.id !== 'world-environment-day'),
+  ...allCatalogProjects.filter(project => !priorityProjectIds.includes(project.id) && project.id !== 'gig-flyers' && project.id !== 'world-environment-day' && !experimentalBehanceIds.has(project.id)),
   ...allCatalogProjects.filter(project => project.id === 'gig-flyers'),
   ...allCatalogProjects.filter(project => project.id === 'world-environment-day'),
+  ...experimentalBehanceProjects,
 ];
