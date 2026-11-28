@@ -1,5 +1,6 @@
 // New backgrounds only; existing project banners retain their original assets.
 export const generatedProjectBackgrounds: Record<string, string> = {
+  'caballeros-del-futbol': '/images/projects/title-backgrounds/caballeros-del-futbol.webp',
   'bigotes': '/images/projects/title-backgrounds/bigotes.webp',
   'typography-composition': '/images/projects/title-backgrounds/typography-composition.webp',
   'typography-image': '/images/projects/title-backgrounds/typography-composition.webp',

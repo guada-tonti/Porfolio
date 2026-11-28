@@ -34,6 +34,61 @@ export interface CatalogProject {
 }
 
 const catalogProjects: CatalogProject[] = [
+{
+  "id": "caballeros-del-futbol",
+  "slug": "caballeros-del-futbol",
+  "title": "Caballeros del Fútbol",
+  "year": "2018",
+  "behanceGallery": "caballeros-del-futbol",
+  "description": {
+    "es": "Identidad de marca y diseño UX/UI para un juego de fútbol fantasy mobile.",
+    "en": "Brand identity and UX/UI design for a mobile fantasy football game."
+  },
+  "overview": {
+    "es": "Caballeros del Fútbol es un juego de fútbol fantasy en el que las personas podían crear su equipo, personalizar su camiseta y escudo y armar un plantel con jugadores reales. Los puntos se obtenían según su desempeño en los partidos. La app incluía mensajes e interacciones con Coco Basile, Mostaza Merlo y Horacio Pagani, y experiencias VIP con ellos para los ganadores de los torneos.",
+    "en": "Caballeros del Fútbol is a fantasy football game where players could create a team, customize its jersey and crest, and build a squad of real footballers. Points reflected their performance in actual matches. The app also featured messages and interactions with Coco Basile, Mostaza Merlo and Horacio Pagani, with VIP experiences for tournament winners."
+  },
+  "caseStudy": {
+    "role": {
+      "es": "Identidad de marca · Diseño UX/UI",
+      "en": "Brand Identity · UX/UI Design"
+    },
+    "summary": {
+      "es": "El proyecto reúne el diseño de la identidad y de la aplicación mobile, desde el logo y los wireframes hasta las pantallas de la experiencia de juego.",
+      "en": "The project brings together the brand identity and mobile app design, from the logo and wireframes to the final game screens."
+    }
+  },
+  "disciplines": [
+    "product-design",
+    "graphic-design"
+  ],
+  "types": [
+    "game"
+  ],
+  "origin": "work",
+  "sourceUrl": "https://www.behance.net/gallery/259170821/UXUI-Caballeros-del-Futbol-(2018)",
+  "legacyMetadata": {
+    "categories": [],
+    "type": "Work",
+    "tags": [
+      "Fantasy football",
+      "Mobile",
+      "Branding"
+    ]
+  },
+  "thumbnailBg": "bg-zinc-100",
+  "images": [
+    {
+      "src": "/images/projects/behance/caballeros-del-futbol/image-01.webp",
+      "width": 1672,
+      "height": 941,
+      "alt": {
+        "es": "Caballeros del Fútbol: identidad y aplicación mobile",
+        "en": "Caballeros del Fútbol: brand identity and mobile app"
+      }
+    }
+  ]
+},
   {
     id: 'world-environment-day', slug: 'world-environment-day',
     title: 'World Environment Day Poster',
@@ -412,10 +467,12 @@ export const allCatalogProjects = catalogProjects.filter(project => !project.dra
 
 const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'philatelist', 'goal-scream-challenge'];
 const experimentalBehanceIds = new Set(experimentalBehanceProjects.map(project => project.id));
-export const orderedCatalogProjects = [
+const baseOrderedCatalogProjects = [
   ...priorityProjectIds.flatMap(id => allCatalogProjects.filter(project => project.id === id)),
   ...allCatalogProjects.filter(project => !priorityProjectIds.includes(project.id) && project.id !== 'gig-flyers' && project.id !== 'world-environment-day' && !experimentalBehanceIds.has(project.id)),
   ...allCatalogProjects.filter(project => project.id === 'gig-flyers'),
   ...allCatalogProjects.filter(project => project.id === 'world-environment-day'),
   ...experimentalBehanceProjects,
 ];
+
+export const orderedCatalogProjects = baseOrderedCatalogProjects.filter(project => project.id !== 'caballeros-del-futbol').flatMap(project => project.id === 'trivia-game' ? [project, ...allCatalogProjects.filter(item => item.id === 'caballeros-del-futbol')] : [project]);

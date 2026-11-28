@@ -72,7 +72,14 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
           </Fragment>
         ))}
       </div>
-
+      {project.id === 'caballeros-del-futbol' && (
+        <div className="mt-10">
+          <h2 className="mb-3 text-xs font-mono tracking-wider text-zinc-400 uppercase">{isEs ? 'Video de la aplicación' : 'App video'}</h2>
+          <iframe src="https://www-ccv.adobe.io/v1/player/ccv/9iMs7t998TZ/embed?api_key=behance1&bgcolor=%23191919"
+            title={isEs ? 'Caballeros del Fútbol: demostración de la app' : 'Caballeros del Fútbol: app demonstration'}
+            loading="lazy" allow="fullscreen" allowFullScreen className="aspect-video w-full border-0" />
+        </div>
+      )}
     </>
   );
 }

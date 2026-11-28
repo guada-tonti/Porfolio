@@ -73,5 +73,10 @@
     "src": "/images/projects/experimental/illustrated-self-portrait/cover.jpg",
     "width": 404,
     "height": 316
+  },
+  "caballeros-del-futbol": {
+    "src": "/images/projects/behance/caballeros-del-futbol/image-01.webp",
+    "width": 1672,
+    "height": 941
   }
 }

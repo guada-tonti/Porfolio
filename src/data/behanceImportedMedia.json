@@ -2506,5 +2506,168 @@
       }
     ],
     "sourceUrl": "https://www.behance.net/gallery/198989669/Brand-UI-KIt-Design-Audit-Dubai-Storage-(2020)"
+  },
+  "caballeros-del-futbol": {
+    "assets": [
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-01.webp",
+        "width": 1672,
+        "height": 941,
+        "kind": "image",
+        "originalOrder": "0"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-02.webp",
+        "width": 2172,
+        "height": 724,
+        "kind": "image",
+        "originalOrder": "1"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-03.webp",
+        "width": 512,
+        "height": 512,
+        "kind": "image",
+        "originalOrder": "2"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-04.webp",
+        "width": 1080,
+        "height": 1920,
+        "kind": "image",
+        "originalOrder": "3"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-05.webp",
+        "width": 1080,
+        "height": 1920,
+        "kind": "image",
+        "originalOrder": "4"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-06.webp",
+        "width": 1080,
+        "height": 1920,
+        "kind": "image",
+        "originalOrder": "5"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-07.webp",
+        "width": 1080,
+        "height": 1920,
+        "kind": "image",
+        "originalOrder": "6"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-08.webp",
+        "width": 1080,
+        "height": 1920,
+        "kind": "image",
+        "originalOrder": "7"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-09.webp",
+        "width": 488,
+        "height": 811,
+        "kind": "image",
+        "originalOrder": "8"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-10.webp",
+        "width": 1080,
+        "height": 1080,
+        "kind": "image",
+        "originalOrder": "9"
+      },
+      {
+        "src": "/images/projects/behance/caballeros-del-futbol/image-11.webp",
+        "width": 1080,
+        "height": 1080,
+        "kind": "image",
+        "originalOrder": "10"
+      }
+    ],
+    "elements": [
+      {
+        "order": 0,
+        "type": "ImageModule",
+        "assetIndices": [
+          1
+        ],
+        "caption": "",
+        "heading": "Identidad / Brand identity"
+      },
+      {
+        "order": 1,
+        "type": "ImageModule",
+        "assetIndices": [
+          2
+        ],
+        "caption": "",
+        "heading": "Logo"
+      },
+      {
+        "order": 2,
+        "type": "MediaCollectionModule",
+        "assetIndices": [
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "caption": "",
+        "heading": "Wireframes",
+        "layout": [
+          {
+            "flexWidth": 180,
+            "flexHeight": 320
+          },
+          {
+            "flexWidth": 180,
+            "flexHeight": 320
+          },
+          {
+            "flexWidth": 180,
+            "flexHeight": 320
+          },
+          {
+            "flexWidth": 180,
+            "flexHeight": 320
+          },
+          {
+            "flexWidth": 180,
+            "flexHeight": 320
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "type": "MediaCollectionModule",
+        "assetIndices": [
+          8,
+          9,
+          10
+        ],
+        "caption": "",
+        "heading": "App",
+        "layout": [
+          {
+            "flexWidth": 280,
+            "flexHeight": 280
+          },
+          {
+            "flexWidth": 280,
+            "flexHeight": 280
+          },
+          {
+            "flexWidth": 280,
+            "flexHeight": 280
+          }
+        ]
+      }
+    ],
+    "sourceTitle": "Caballeros del Fútbol",
+    "sourceUrl": "https://www.behance.net/gallery/259170821/UXUI-Caballeros-del-Futbol-(2018)"
   }
 }
