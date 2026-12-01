@@ -24,12 +24,16 @@ export interface CatalogProject {
   badge?: string;
   behanceGallery?: string;
   overview?: { en: string; es: string };
-  tools?: { id: string; name: string }[];
+  tools?: { id: string; name: string; display?: 'text' }[];
   caseStudy?: { role?: { en: string; es: string }; summary?: { en: string; es: string }; challenge?: { en: string; es: string }; process?: { en: string; es: string }; results?: { en: string; es: string } };
   heroDescription?: { en: string; es: string };
   sourceUrl?: string;
   youtubeVideos?: { id: string; title: { en: string; es: string } }[];
   video?: { src: string; poster: string };
+  eventMedia?: {
+    photos: { src: string; width: number; height: number; alt: { en: string; es: string } }[];
+    videos: { src: string; poster: string; width: number; height: number; alt: { en: string; es: string } }[];
+  };
   images?: { src: string; width: number; height: number; alt: { en: string; es: string } }[];
 }
 
@@ -367,13 +371,187 @@ const catalogProjects: CatalogProject[] = [
   },
   {
     id: 'goal-scream-challenge',
-    tools: [{ id: 'lovable', name: 'Lovable' }],
+    eventMedia: {
+  "photos": [
+    {
+      "src": "/images/projects/goal-scream-challenge/event/photo-01.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": {
+        "es": "Instalación de Grito de Gol en el evento de NaranjaX",
+        "en": "Grito de Gol installation at the NaranjaX event"
+      }
+    },
+    {
+      "src": "/images/projects/goal-scream-challenge/event/photo-02.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": {
+        "es": "Ranking de participantes en la pantalla del evento",
+        "en": "Player leaderboard on the event display"
+      }
+    },
+    {
+      "src": "/images/projects/goal-scream-challenge/event/photo-03.webp",
+      "width": 1200,
+      "height": 1600,
+      "alt": {
+        "es": "Detalle de la pantalla y el ranking de Grito de Gol",
+        "en": "Grito de Gol event display and leaderboard"
+      }
+    }
+  ],
+  "videos": [
+    {
+      "src": "/videos/goal-scream-challenge/event-01.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-01.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 1",
+        "en": "Grito de Gol at the NaranjaX event: video 1"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-02.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-02.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 2",
+        "en": "Grito de Gol at the NaranjaX event: video 2"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-03.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-03.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 3",
+        "en": "Grito de Gol at the NaranjaX event: video 3"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-04.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-04.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 4",
+        "en": "Grito de Gol at the NaranjaX event: video 4"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-05.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-05.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 5",
+        "en": "Grito de Gol at the NaranjaX event: video 5"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-06.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-06.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 6",
+        "en": "Grito de Gol at the NaranjaX event: video 6"
+      }
+    },
+    {
+      "src": "/videos/goal-scream-challenge/event-07.mp4",
+      "poster": "/images/projects/goal-scream-challenge/event/video-07.jpg",
+      "width": 720,
+      "height": 1280,
+      "alt": {
+        "es": "Grito de Gol en el evento de NaranjaX: video 7",
+        "en": "Grito de Gol at the NaranjaX event: video 7"
+      }
+    }
+  ]
+},
+    caseStudy: {
+  "role": {
+    "en": "Experience Design, Visual Design & AI-assisted Development.",
+    "es": "Diseño de experiencia, diseño visual y desarrollo asistido por IA."
+  },
+  "summary": {
+    "en": "An interactive game that turns the excitement of celebrating a football goal into a competitive experience through real-time audio analysis.",
+    "es": "Un juego interactivo que transforma la emoción de celebrar un gol en una experiencia competitiva mediante el análisis de audio en tiempo real."
+  },
+  "challenge": {
+    "en": "Design an engaging and intuitive experience for a live event, translating the intensity and duration of a goal celebration into a measurable score. A key technical requirement was ensuring that the game could operate independently of an internet connection.",
+    "es": "Diseñar una experiencia atractiva e intuitiva para un evento en vivo, convirtiendo la intensidad y la duración de un grito de gol en un puntaje medible. Un requisito técnico clave era que el juego pudiera funcionar sin conexión a internet."
+  },
+  "process": {
+    "en": "The game was initially designed and developed as a web application using Lovable, leveraging the Web Audio API to capture and process microphone input in real time.\n\nTo avoid relying on internet connectivity during the event, a separate static build was created and packaged as a standalone desktop application using Electron. Local data persistence was implemented to store player scores, rankings, and game settings.",
+    "es": "El juego se diseñó y desarrolló inicialmente como una aplicación web con Lovable, utilizando la Web Audio API para capturar y procesar la señal del micrófono en tiempo real.\n\nPara no depender de la conexión a internet durante el evento, se creó una versión estática independiente y se empaquetó como una aplicación de escritorio con Electron. Se implementó persistencia local de datos para guardar los puntajes, el ranking y la configuración del juego."
+  },
+  "results": {
+    "en": "The experience was used at a live corporate event, bringing together visual design, game mechanics, and real-time audio interaction.\n\nThe project allowed me to explore AI-assisted development, audio processing, and the technical challenges of adapting web-based experiences for offline, real-world environments.",
+    "es": "La experiencia se utilizó en un evento corporativo presencial, combinando diseño visual, mecánicas de juego e interacción con audio en tiempo real.\n\nEl proyecto me permitió explorar el desarrollo asistido por IA, el procesamiento de audio y los desafíos técnicos de adaptar experiencias web para funcionar sin conexión en entornos presenciales."
+  }
+},
+    slug: 'goal-scream-challenge',
+    overview: { es: 'Diseño y desarrollo de una experiencia interactiva para NaranjaX, uno de los principales bancos digitales de Argentina. En el contexto del Mundial, los empleados competían por premios dando su mejor grito de gol: el juego medía la intensidad y la duración del grito para calcular el puntaje y armar un ranking. Proyecto para la agencia Yumba Interactive.', en: 'Design and development of an interactive experience for NaranjaX, one of Argentina’s leading digital banks. As part of a World Cup-themed event, employees competed for prizes with their best goal celebration. The game measured the volume and duration of each shout to calculate a score and rank the players. Commissioned by Yumba Interactive.' },
+    images: [
+  {
+    "src": "/images/projects/goal-scream-challenge/screen-01.webp",
+    "width": 3024,
+    "height": 1638,
+    "alt": {
+      "es": "Pantalla de inicio y ranking de Grito de Gol",
+      "en": "Grito de Gol home screen and leaderboard"
+    }
+  },
+  {
+    "src": "/images/projects/goal-scream-challenge/screen-02.webp",
+    "width": 3012,
+    "height": 1640,
+    "alt": {
+      "es": "Registro del jugador con teclado en pantalla",
+      "en": "Player registration with an on-screen keyboard"
+    }
+  },
+  {
+    "src": "/images/projects/goal-scream-challenge/screen-03.webp",
+    "width": 3024,
+    "height": 1636,
+    "alt": {
+      "es": "Nombre del jugador ingresado antes de comenzar",
+      "en": "Player name entered before starting"
+    }
+  },
+  {
+    "src": "/images/projects/goal-scream-challenge/screen-04.webp",
+    "width": 3024,
+    "height": 1640,
+    "alt": {
+      "es": "Cuenta regresiva antes del desafío",
+      "en": "Countdown before the challenge"
+    }
+  },
+  {
+    "src": "/images/projects/goal-scream-challenge/screen-05.webp",
+    "width": 3024,
+    "height": 1636,
+    "alt": {
+      "es": "Medidor de volumen, tiempo restante y puntaje durante el juego",
+      "en": "Volume meter, remaining time and score during gameplay"
+    }
+  }
+],
+    tools: [{ id: 'lovable', name: 'Lovable' }, { id: 'electron', name: 'Electron' }, { id: 'react', name: 'React' }, { id: 'vite', name: 'Vite' }, { id: 'supabase', name: 'Supabase' }, { id: 'web-audio-api', name: 'Web Audio API', display: 'text' }],
     title: 'Goal Scream Challenge',
     localizedTitle: { en: 'Goal Scream Challenge', es: 'Grito de Gol' },
     year: '2025',
     description: {
-      en: 'An interactive game for real events to measure your scream.',
-      es: 'Un juego interactivo para eventos en vivo que mide la potencia de tu grito de gol.',
+      en: 'Design and development of an interactive experience for NaranjaX, commissioned by Yumba Interactive.',
+      es: 'Diseño y desarrollo de una experiencia interactiva para NaranjaX, por encargo de Yumba Interactive.',
     },
     disciplines: ['product-design', 'creative-coding'],
     types: ['game', 'interactive-experience', 'irl-experience'],
@@ -465,7 +643,7 @@ export const draftCatalogProjects = catalogProjects.filter(project => project.dr
 export const draftProjectSlugs = new Set(draftCatalogProjects.flatMap(project => project.slug ? [project.slug] : []));
 export const allCatalogProjects = catalogProjects.filter(project => !project.draft);
 
-const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'philatelist', 'goal-scream-challenge'];
+const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'goal-scream-challenge', 'philatelist'];
 const experimentalBehanceIds = new Set(experimentalBehanceProjects.map(project => project.id));
 const baseOrderedCatalogProjects = [
   ...priorityProjectIds.flatMap(id => allCatalogProjects.filter(project => project.id === id)),

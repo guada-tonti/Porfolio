@@ -113,7 +113,7 @@ export function CatalogThumb({ id, title }: { id: string; title: string }) {
       );
 
     case 'goal-scream-challenge':
-      return <Image src="/images/projects/grito-de-gol-portada.png" alt={title} width={3014} height={1638} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-contain bg-[#020915]" />;
+      return <Image src="/images/projects/goal-scream-challenge/cover-event.webp" alt={title} width={1447} height={1087} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover object-top bg-[#020915]" />;
 
     case 'ecosistema-colaborativo':
       return (

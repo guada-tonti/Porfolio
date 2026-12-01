@@ -1,4 +1,5 @@
 export const mobileProjectBackgrounds: Record<string, string> = {
+  'goal-scream-challenge': '/images/projects/title-backgrounds/mobile/goal-scream-challenge.webp',
   'caballeros-del-futbol': '/images/projects/title-backgrounds/mobile/caballeros-del-futbol.webp',
   'poap-moments-redesign': '/images/projects/title-backgrounds/mobile/poap-moments-redesign-v2.webp',
   'poap-design-system': '/images/projects/title-backgrounds/mobile/poap-design-system-v2.webp',

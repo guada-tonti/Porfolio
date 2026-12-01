@@ -6,6 +6,10 @@ import { dictionaries } from '@/data/content';
 // Optical sizes compensate for each mark's proportions and internal whitespace.
 const toolLogoSizes: Record<string, number> = {
   lovable: 21,
+  electron: 26,
+  react: 28,
+  vite: 24,
+  supabase: 22,
   'gpt-image': 32,
   chatgpt: 32,
   'gemini-image': 24,
@@ -26,7 +30,7 @@ const toolLogoSizes: Record<string, number> = {
 
 export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, challenge, process, results, links, afterFirstChallengeParagraph, afterResults, tools = [] }: {
   locale: Locale; about: string; aboutTitle?: string; role?: string; overview?: string; challenge?: string;
-  process?: string; results?: string; links?: ReactNode; afterFirstChallengeParagraph?: ReactNode; afterResults?: ReactNode; tools?: { id: string; name: string }[];
+  process?: string; results?: string; links?: ReactNode; afterFirstChallengeParagraph?: ReactNode; afterResults?: ReactNode; tools?: { id: string; name: string; display?: 'text' }[];
 }) {
   const labels = dictionaries[locale].projectDetail;
   const pending = locale === 'es' ? 'Contenido por completar.' : 'Content to be added.';
@@ -50,8 +54,8 @@ export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, 
           {tools.length > 0 ? (
             <ul className="flex flex-wrap gap-x-6 gap-y-4">
               {tools.map(tool => (
-                <li key={tool.id} tabIndex={0} aria-label={tool.name} className="group/tool relative flex h-6 w-6 shrink-0 items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4">
-                  <Image src={`/images/tools/${tool.id}.svg`} alt="" width={32} height={32} style={{ width: toolLogoSizes[tool.id] ?? 24, height: toolLogoSizes[tool.id] ?? 24 }} className={`shrink-0 max-w-none object-contain ${tool.id === 'google-flow' ? 'invert' : ''}`} />
+                <li key={tool.id} tabIndex={0} aria-label={tool.name} className={`group/tool relative flex h-6 shrink-0 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4 ${tool.display === 'text' ? 'w-auto rounded-full border border-zinc-200 px-2.5 text-[10px] text-zinc-600' : 'w-6 rounded-sm'}`}>
+                  {tool.display === 'text' ? <span>{tool.name}</span> : <Image src={`/images/tools/${tool.id}.svg`} alt={tool.name} width={32} height={32} style={{ width: toolLogoSizes[tool.id] ?? 24, height: toolLogoSizes[tool.id] ?? 24 }} className={`shrink-0 max-w-none object-contain ${tool.id === 'google-flow' ? 'invert' : ''}`} />}
                   <span aria-hidden="true" className="pointer-events-none invisible absolute top-[calc(100%+8px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded px-2 py-1 text-[11px] font-normal leading-[1.4] text-white bg-[#20202b] group-hover/tool:visible group-focus/tool:visible" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>{tool.name}</span>
                 </li>
               ))}

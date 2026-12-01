@@ -39,3 +39,13 @@ ComfyUI monochrome: https://raw.githubusercontent.com/lobehub/lobe-icons/master/
 
 - google-search-console: https://gstatic.com/search-console/scfe/logo_search_console.svg
 - bing-webmaster: https://www.bing.com/webmasters/Content/PWA/iOS/logo/bing-logo-180.png
+
+## Goal Scream Challenge technologies
+
+Official SVGs downloaded December 1, 2026; original colors retained.
+
+- electron: https://www.electronjs.org/assets/img/logo.svg
+- react: https://raw.githubusercontent.com/reactjs/react.dev/main/public/images/brand/logo_light.svg
+- vite: https://vite.dev/logo.svg
+- supabase: https://supabase.com/brand-assets/supabase-icon-green-transparent.svg
+- Lovable reuses the existing asset. Web Audio API is displayed as text.

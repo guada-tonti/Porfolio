@@ -1,3 +1,4 @@
+import { ProjectEventGallery } from './ProjectEventGallery';
 import { generatedProjectBackgrounds } from '@/data/generatedProjectBackgrounds';
 import { ProjectHero, ProjectHeroVisual } from '@/components/selected-work/ProjectHero';
 import { ProjectNavigation } from '@/components/selected-work/ProjectNavigation';
@@ -240,6 +241,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
       ) : null}
 
       </>}
+      {project.eventMedia && <ProjectEventGallery media={project.eventMedia} locale={currentLocale} />}
       <ProjectNavigation slug={project.slug!} locale={currentLocale} />
     </article>
   );
