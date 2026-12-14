@@ -1,3 +1,4 @@
+import { productDropProject } from './productDrop';
 import { experimentalBehanceProjects } from './experimentalBehanceProjects';
 import { importedBehanceProjects } from './behanceProjects';
 import type { DisciplineId, ProjectTypeId, OriginId } from './tags';
@@ -38,6 +39,7 @@ export interface CatalogProject {
 }
 
 const catalogProjects: CatalogProject[] = [
+  productDropProject,
 {
   "id": "caballeros-del-futbol",
   "slug": "caballeros-del-futbol",
@@ -643,7 +645,7 @@ export const draftCatalogProjects = catalogProjects.filter(project => project.dr
 export const draftProjectSlugs = new Set(draftCatalogProjects.flatMap(project => project.slug ? [project.slug] : []));
 export const allCatalogProjects = catalogProjects.filter(project => !project.draft);
 
-const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'goal-scream-challenge', 'philatelist'];
+const priorityProjectIds = ['poap-moments-redesign', 'poap-design-system', 'guitarravisual', 'remera-chenziqiang-argentina', 'bioy-casares', 'typography-composition', 'aerolab-home', 'poaps-design-web3-communities', 'goal-scream-challenge', 'product-drop', 'philatelist'];
 const experimentalBehanceIds = new Set(experimentalBehanceProjects.map(project => project.id));
 const baseOrderedCatalogProjects = [
   ...priorityProjectIds.flatMap(id => allCatalogProjects.filter(project => project.id === id)),

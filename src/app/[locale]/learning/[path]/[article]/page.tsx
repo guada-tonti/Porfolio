@@ -1,3 +1,4 @@
+import { IllustratedParagraphs } from '@/components/learning/IllustratedParagraphs';
 import Image from 'next/image';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
@@ -46,9 +47,9 @@ export default async function LearningArticlePage({ params }: Props) {
         <div className="space-y-12 text-base leading-relaxed text-zinc-700">
           {entry.sections.map(section => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-32">
-              <h2 id={`${section.id}-title`} className="mb-4 text-[11px] font-mono tracking-widest text-zinc-400 uppercase">{section.title[locale]}</h2>
+              <h2 id={`${section.id}-title`} className="mb-4 text-lg font-bold leading-snug text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>{section.title[locale]}</h2>
               <div className="space-y-4 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
-                {section.paragraphs[locale].map((paragraph, index) => (
+                {section.illustratedGroups ? <IllustratedParagraphs section={section} locale={locale} /> : section.paragraphs[locale].map((paragraph, index) => (
                   <div key={paragraph}>
                     {index === 0 && section.paragraphHeading && <p><strong>{section.paragraphHeading[locale]}</strong></p>}
                     {section.paragraphHeadings?.[locale][String(index)] && <p><strong>{section.paragraphHeadings[locale][String(index)]}</strong></p>}

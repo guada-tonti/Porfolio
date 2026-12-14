@@ -19,6 +19,7 @@ export interface LearningSection {
     tools: string;
     steps: { instruction: Localized<string>; prompt: Localized<string>; image?: { src: string; alt: Localized<string>; width: number; height: number }; afterImage?: Localized<string> }[];
   };
+  illustratedGroups?: { start: number; end: number; cropTopPercent?: number; cropBottomPercent?: number; image: { src: string; alt: Localized<string>; width: number; height: number } }[];
   modelGroupsVerifiedOn?: string;
   paragraphLists?: Partial<Localized<Record<string, { label: string; text: string; emphasis?: string; image?: { src: string; alt: string; width: number; height: number } }[]>>>;
   emphasizedParagraphs?: Partial<Localized<number[]>>;
@@ -168,22 +169,77 @@ export const learningPaths: LearningPath[] = [
             },
             "paragraphs": {
               "es": [
-                "No necesariamente tenemos que disponer de una computadora potente para utilizar modelos de inteligencia artificial. Podemos aportar nuestros propios recursos o utilizar los de terceros a través de internet.",
-                "**De manera local.** Podemos descargar los modelos que estén disponibles para este tipo de uso y ejecutarlos en nuestra propia computadora, siempre que contemos con el hardware y el software necesarios. Esto nos permite tener mayor control sobre el entorno de trabajo, pero puede requerir una inversión en equipamiento.",
-                "**Alquilando recursos en la nube.** Si nuestra computadora no cuenta con los recursos necesarios, podemos contratar capacidad de cómputo, memoria y almacenamiento de manera remota. Existen plataformas como Runpod que nos permiten acceder a computadoras con diferentes características de hardware, instalar software y ejecutar los modelos que queramos utilizar. De esta manera, podemos acceder a equipos potentes sin necesidad de comprarlos.",
-                "**A través de plataformas de IA.** Es la modalidad más común y, en muchos casos, la más práctica. Podemos pagar una suscripción mensual o pagar según el consumo para utilizar modelos que ya están instalados y funcionando en la infraestructura de una empresa. Cuando utilizamos servicios como ChatGPT o Gemini, enviamos nuestras instrucciones a través de internet y recibimos los resultados.",
-                "No necesitamos descargar los modelos ni disponer del hardware necesario para ejecutarlos, ya que la empresa se encarga de aportar todos esos recursos. Esto también nos permite acceder a una capacidad de cómputo que suele ser muy superior a la de nuestras computadoras personales y, por lo tanto, obtener resultados en menos tiempo.",
-                "Podemos acceder a estos servicios a través de aplicaciones, sitios web o APIs."
+                "La buena noticia es que no necesariamente tenemos que disponer de una computadora potente para utilizar modelos de inteligencia artificial. Podemos aportar nuestros propios recursos o utilizar los de terceros a través de internet.",
+                "**De manera local, si contamos con el hardware suficiente.** Podemos descargar los modelos que estén disponibles para este tipo de uso y ejecutarlos en nuestra propia computadora, siempre que contemos con el hardware y el software necesarios. Esto nos permite tener mayor control sobre el entorno de trabajo, pero puede requerir una inversión en equipamiento.",
+                "**Alquilando recursos en la nube.** Si nuestra computadora no tiene los recursos necesarios, podemos alquilar capacidad de cómputo, memoria y almacenamiento a través de internet. Plataformas como Runpod nos permiten instalar software y ejecutar modelos en equipos potentes sin tener que comprarlos. Podemos elegir la configuración según lo que necesite cada modelo.",
+                "**A través de plataformas de IA.** Es la modalidad más común y, en muchos casos, la más práctica. Podemos pagar una suscripción mensual o pagar según el consumo para utilizar modelos que ya están instalados y funcionando en la infraestructura de una empresa. Cuando utilizamos servicios como ChatGPT o Gemini, enviamos nuestras instrucciones a través de internet y recibimos los resultados."
               ],
-              "en": []
+              "en": [
+                "The good news is that we don’t necessarily need a powerful computer to use AI models. We can run them on our own hardware or access someone else’s computing resources over the internet.",
+                "**Locally, if our hardware can handle it.** We can download models that are available for local use and run them on our own computer, provided we have the right hardware and software. This gives us more control over the setup, but may mean investing in equipment.",
+                "**By renting cloud computing resources.** If our computer can’t handle the workload, we can rent processing power, memory and storage over the internet. Platforms such as Runpod let us install software and run models on powerful machines without having to buy them, choosing a hardware configuration that meets each model’s needs.",
+                "**Through AI platforms.** This is the most common approach and often the most practical. A monthly subscription or usage-based payment gives us access to models that a company has already set up and runs on its own infrastructure. When we use services such as ChatGPT or Gemini, we send our instructions over the internet and receive the results."
+              ]
             },
             "emphasizedParagraphs": {
               "es": [
                 1,
                 2,
                 3
+              ],
+              "en": [
+                1,
+                2,
+                3
               ]
-            }
+            },
+            "illustratedGroups": [
+              {
+                "start": 1,
+                "end": 2,
+                "image": {
+                  "src": "/images/learning/ai-local.png",
+                  "width": 1254,
+                  "height": 1254,
+                  "alt": {
+                    "es": "Una persona ejecutando un modelo de IA en su propia computadora.",
+                    "en": "A person running an AI model on their own computer."
+                  }
+                },
+                "cropBottomPercent": 18,
+                "cropTopPercent": 17.5
+              },
+              {
+                "start": 2,
+                "end": 3,
+                "image": {
+                  "src": "/images/learning/ai-cloud.png",
+                  "width": 1254,
+                  "height": 1254,
+                  "alt": {
+                    "es": "Una persona accediendo desde su computadora a recursos de cómputo en la nube.",
+                    "en": "A person accessing cloud computing resources from their computer."
+                  }
+                },
+                "cropBottomPercent": 13,
+                "cropTopPercent": 19.4
+              },
+              {
+                "start": 3,
+                "end": 4,
+                "image": {
+                  "src": "/images/learning/ai-platforms.png",
+                  "width": 1254,
+                  "height": 1254,
+                  "alt": {
+                    "es": "Una persona utilizando modelos a través de ChatGPT, Gemini y Claude.",
+                    "en": "A person using models through ChatGPT, Gemini and Claude."
+                  }
+                },
+                "cropBottomPercent": 13,
+                "cropTopPercent": 13.2
+              }
+            ]
           },
           {
             "id": "platforms",
@@ -497,6 +553,18 @@ export const learningPaths: LearningPath[] = [
         "summary": {
           "es": "Cómo preparar imágenes, videos y modelos 3D para que carguen más rápido en la web.",
           "en": "Preparing images, videos and 3D models for faster loading on the web."
+        },
+        "status": "coming-soon"
+      },
+      {
+        "slug": "design-systems",
+        "title": {
+          "es": "Design Systems",
+          "en": "Design Systems"
+        },
+        "summary": {
+          "es": "Crear, controlar y desarrollar sistemas de diseño UI centralizados y amigables para agentes.",
+          "en": "Creating, managing and developing centralized UI design systems that agents can work with."
         },
         "status": "coming-soon"
       }

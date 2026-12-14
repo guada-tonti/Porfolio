@@ -1,3 +1,4 @@
+import { ProductDropContent, ProductDropLinks } from './ProductDropContent';
 import { ProjectEventGallery } from './ProjectEventGallery';
 import { generatedProjectBackgrounds } from '@/data/generatedProjectBackgrounds';
 import { ProjectHero, ProjectHeroVisual } from '@/components/selected-work/ProjectHero';
@@ -192,7 +193,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
             </details>
           </>
         )}
-        links={project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm font-medium underline underline-offset-4">{isEs ? 'Ver el proyecto en Behance' : 'View the project on Behance'}</a>} />
+        links={project.id === 'product-drop' ? <ProductDropLinks locale={currentLocale} /> : project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm font-medium underline underline-offset-4">{isEs ? 'Ver el proyecto en Behance' : 'View the project on Behance'}</a>} />
       {project.youtubeVideos && (
         <div className="mx-auto mb-14 max-w-3xl space-y-8">
           {project.youtubeVideos.map(video => (
@@ -241,6 +242,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
       ) : null}
 
       </>}
+      {project.id === 'product-drop' && <ProductDropContent locale={currentLocale} />}
       {project.eventMedia && <ProjectEventGallery media={project.eventMedia} locale={currentLocale} />}
       <ProjectNavigation slug={project.slug!} locale={currentLocale} />
     </article>

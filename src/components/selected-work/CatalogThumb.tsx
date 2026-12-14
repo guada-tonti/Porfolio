@@ -10,6 +10,9 @@ export function CatalogThumb({ id, title }: { id: string; title: string }) {
   const cover = ({ ...behanceCovers, ...importedCovers } as Record<string, { src: string; width: number; height: number }>)[id];
   if (cover) return <Image src={cover.src} alt={title} width={cover.width} height={cover.height} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover" />;
   switch (id) {
+    case 'product-drop':
+      return <Image src="/images/projects/product-drop/hero.webp" alt={title} width={2048} height={1114}
+        sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="h-full w-full object-cover" />;
     case 'world-environment-day':
       return (
         <Image src="/images/projects/world-environment-day-hero-cool.png" alt={title}
