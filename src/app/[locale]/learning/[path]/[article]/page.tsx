@@ -1,4 +1,5 @@
-import { ArrowLeft } from 'lucide-react';
+import Image from 'next/image';
+import { ArrowLeft, ChevronDown } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Locale } from '@/data/types';
@@ -7,6 +8,7 @@ import { LearningHeader } from '@/components/learning/Editorial';
 import { SectionIndex } from '@/components/learning/SectionIndex';
 import { ModelFamilies } from '@/components/learning/ModelFamilies';
 import { ArticleVisual } from '@/components/learning/ArticleVisual';
+import { PromptBlock } from '@/components/learning/PromptBlock';
 
 type Props = { params: Promise<{ locale: Locale; path: string; article: string }> };
 
@@ -50,10 +52,46 @@ export default async function LearningArticlePage({ params }: Props) {
                   <div key={paragraph}>
                     {index === 0 && section.paragraphHeading && <p><strong>{section.paragraphHeading[locale]}</strong></p>}
                     {section.paragraphHeadings?.[locale][String(index)] && <p><strong>{section.paragraphHeadings[locale][String(index)]}</strong></p>}
-                    <p>{paragraph.replaceAll('**', '')}</p>
+                    {section.paragraphLists?.[locale]?.[String(index)] ? (
+                      <details className="group/hardware">
+                        <summary className="cursor-pointer list-none rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500 [&::-webkit-details-marker]:hidden">
+                          {paragraph.split(/(\*\*.*?\*\*)/g).map((part, partIndex) => part.startsWith('**') && part.endsWith('**')
+                            ? <strong key={partIndex}>{part.slice(2, -2)}</strong>
+                            : part)}
+                          <ChevronDown aria-hidden="true" className="ml-2 inline-block size-3.5 align-middle text-zinc-400 group-open/hardware:rotate-180 motion-safe:transition-transform" />
+                        </summary>
+                        <ul className="mt-4 list-disc space-y-2 pl-5">
+                          {section.paragraphLists[locale]![String(index)].map(item => (
+                            <li key={item.label}>
+                              <strong>{item.label}</strong> {item.text}{item.emphasis && <><strong>{item.emphasis}</strong>.</>}
+                              {item.image && <Image src={item.image.src} alt={item.image.alt} width={item.image.width} height={item.image.height} sizes="(max-width: 768px) calc(100vw - 68px), 780px" className="my-5 h-auto w-full" />}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    ) : (
+                      <p>{section.emphasizedParagraphs?.[locale]?.includes(index)
+                        ? paragraph.split(/(\*\*.*?\*\*)/g).map((part, partIndex) => part.startsWith('**') && part.endsWith('**')
+                          ? <strong key={partIndex}>{part.slice(2, -2)}</strong>
+                          : part)
+                        : paragraph.replaceAll('**', '')}</p>
+                    )}
                   </div>
                 ))}
               </div>
+              {section.workflow && (
+                <div className="space-y-6 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
+                  <p className="text-xs text-zinc-500">{es ? 'Herramientas' : 'Tools'}: {section.workflow.tools}</p>
+                  {section.workflow.steps.map((step, index) => (
+                    <div key={index} className="space-y-4">
+                      <p>{step.instruction[locale]}</p>
+                      {step.image && <Image src={step.image.src} alt={step.image.alt[locale]} width={step.image.width} height={step.image.height} sizes="(max-width: 768px) calc(100vw - 48px), 384px" className="h-auto w-full max-w-sm rounded-lg border border-zinc-200" />}
+                      {step.afterImage && <p>{step.afterImage[locale]}</p>}
+                      <PromptBlock prompt={step.prompt[locale]} locale={locale} />
+                    </div>
+                  ))}
+                </div>
+              )}
               {section.modelGroups && <ModelFamilies section={section} locale={locale} />}
               {section.visual && !section.modelGroups && <ArticleVisual visual={section.visual} locale={locale} />}
             </section>

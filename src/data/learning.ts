@@ -15,7 +15,13 @@ export interface LearningSection {
   title: Localized<string>;
   paragraphs: Localized<string[]>;
   modelGroups?: { title: Localized<string>; items: { name: string; description: Localized<string>; url: string }[] }[];
+  workflow?: {
+    tools: string;
+    steps: { instruction: Localized<string>; prompt: Localized<string>; image?: { src: string; alt: Localized<string>; width: number; height: number }; afterImage?: Localized<string> }[];
+  };
   modelGroupsVerifiedOn?: string;
+  paragraphLists?: Partial<Localized<Record<string, { label: string; text: string; emphasis?: string; image?: { src: string; alt: string; width: number; height: number } }[]>>>;
+  emphasizedParagraphs?: Partial<Localized<number[]>>;
   paragraphHeading?: Localized<string>;
   paragraphHeadings?: Localized<Record<string, string>>;
   visual?: 'hierarchy' | 'phases' | 'request' | 'ecosystem-models' | 'ecosystem-platforms' | 'ecosystem-control' | 'ecosystem-connections';
@@ -44,90 +50,6 @@ export const learningPaths: LearningPath[] = [
       "es": "Entender cómo funcionan los modelos generativos y explorar flujos creativos de imagen."
     },
     "articles": [
-      {
-        "slug": "how-ai-works",
-        "summary": {
-          "en": "How models learn, use what they learned, and generate content.",
-          "es": "Cómo aprenden los modelos, usan lo aprendido y generan contenido."
-        },
-        "title": {
-          "en": "How Does AI Actually Work?",
-          "es": "Qué es la IA y cómo funciona"
-        },
-        "status": "published",
-        "sections": [
-          {
-            "id": "ai",
-            "title": {
-              "en": "What counts as AI?",
-              "es": "¿Qué cuenta como IA?"
-            },
-            "paragraphs": {
-              "en": [
-                "**Artificial intelligence** is a broad field concerned with building systems that perform tasks such as recognizing speech, planning a route or generating an image. Some systems use hand-written rules. Others learn from examples.",
-                "**Machine learning** is the second approach. Instead of writing a rule for every possible input, we define a task and use data to fit a model. **Deep learning** is a branch of machine learning that uses neural networks with many layers."
-              ],
-              "es": [
-                "La **inteligencia artificial** es un campo amplio que busca construir sistemas capaces de reconocer voz, planificar rutas o generar imágenes. Algunos usan reglas escritas a mano. Otros aprenden a partir de ejemplos.",
-                "El **aprendizaje automático** sigue este segundo enfoque. En lugar de escribir una regla para cada entrada posible, definimos una tarea y usamos datos para ajustar un modelo. El **aprendizaje profundo** es una rama que usa redes neuronales con muchas capas."
-              ]
-            },
-            "visual": "hierarchy"
-          },
-          {
-            "id": "networks",
-            "title": {
-              "en": "What is a neural network?",
-              "es": "¿Qué es una red neuronal?"
-            },
-            "paragraphs": {
-              "en": [
-                "A **neural network** transforms numbers through layers. An image can start as pixel values. Each layer combines its inputs using **weights**, then applies a transformation before passing the result on.",
-                "Weights are one kind of **parameter**. Together, the learned parameters determine how the network responds to a given input."
-              ],
-              "es": [
-                "Una **red neuronal** transforma números a través de capas. Una imagen puede empezar como valores de píxeles. Cada capa combina sus entradas mediante **pesos**, aplica una transformación y pasa el resultado a la siguiente.",
-                "Los pesos son un tipo de **parámetro**. En conjunto, los parámetros aprendidos determinan cómo responde la red ante una entrada."
-              ]
-            }
-          },
-          {
-            "id": "training",
-            "title": {
-              "en": "Training and inference",
-              "es": "Entrenamiento e inferencia"
-            },
-            "paragraphs": {
-              "en": [
-                "During **training**, the model makes predictions on examples. A loss function measures how far the predictions are from the objective. An optimizer adjusts the parameters to reduce that loss over many steps.",
-                "During **inference**, the trained model receives a new input and uses those parameters to produce an output. An ordinary inference request does not update the weights."
-              ],
-              "es": [
-                "Durante el **entrenamiento**, el modelo hace predicciones sobre ejemplos. Una función de pérdida mide cuánto se alejan del objetivo. Un optimizador ajusta los parámetros durante muchos pasos para reducir esa pérdida.",
-                "Durante la **inferencia**, el modelo entrenado recibe una entrada nueva y usa esos parámetros para producir una salida. Una consulta de inferencia habitual no actualiza los pesos."
-              ]
-            },
-            "visual": "phases"
-          },
-          {
-            "id": "generation",
-            "title": {
-              "en": "What makes AI generative?",
-              "es": "¿Qué hace generativa a una IA?"
-            },
-            "paragraphs": {
-              "en": [
-                "A **generative model** learns patterns in data and uses them to produce content, such as text, images or audio. A language model can generate text by predicting one token at a time. An image diffusion model can build an image by gradually removing noise.",
-                "The **prompt** guides generation during inference. The output also depends on the model and how it samples possible results, so the same prompt can lead to different outputs."
-              ],
-              "es": [
-                "Un **modelo generativo** aprende patrones de los datos y los usa para producir contenido, como texto, imágenes o audio. Un modelo de lenguaje puede generar texto prediciendo un token a la vez. Un modelo de difusión puede construir una imagen al quitar ruido de manera gradual.",
-                "El **prompt** guía la generación durante la inferencia. La salida también depende del modelo y de cómo selecciona entre resultados posibles, así que un mismo prompt puede dar resultados distintos."
-              ]
-            }
-          }
-        ]
-      },
       {
         "slug": "ecosystem",
         "summary": {
@@ -159,7 +81,7 @@ export const learningPaths: LearningPath[] = [
             "id": "models",
             "title": {
               "en": "Models",
-              "es": "Modelos"
+              "es": "Qué es un modelo"
             },
             "paragraphs": {
               "en": [
@@ -182,10 +104,12 @@ export const learningPaths: LearningPath[] = [
             },
             "paragraphs": {
               "es": [
-                "Para generar algo que nos resulte útil, necesitamos darle una entrada que lo guíe. En muchos modelos generativos usamos instrucciones de texto, llamadas prompts. Según el modelo, también podemos aportar imágenes, audio u otras referencias.",
-                "Además, el modelo necesita software compatible que lo ponga en funcionamiento y una computadora con suficiente memoria y capacidad de cómputo para realizar los cálculos. Algunos modelos pueden correr en un procesador común (CPU); otros necesitan, o funcionan mucho más rápido con, una placa gráfica (GPU). Los recursos necesarios dependen del modelo y de lo que le pidamos generar.",
-                "Podemos ejecutarlo en nuestra propia computadora, si el modelo está disponible para descargar y tenemos los recursos necesarios, o usarlo a través de una plataforma que lo ejecuta en sus servidores. En ese caso, la capacidad de cómputo la aporta el servicio.",
-                "Usar un modelo ya entrenado para generar un resultado se llama inferencia. No hace falta volver a entrenarlo cada vez que le hacemos un pedido."
+                "Para generar algo que nos resulte útil, necesitamos darle una entrada que lo guíe. En muchos modelos generativos usamos instrucciones de texto, llamadas prompts. Según el modelo, también podemos aportar imágenes, audio u otras referencias. El cocinero recibe un pedido de una mesa y en base a eso se pone a trabajar.",
+                "Del mismo modo que nuestro cocinero necesita una cocina equipada los modelos necesitan una computadora con suficiente memoria y capacidad de cómputo para realizar los cálculos",
+                "Un modelo de IA contiene una gran cantidad de parámetros numéricos cuyos valores se ajustaron durante su entrenamiento. Estos parámetros representan parte de lo que el modelo aprendió.",
+                "Cuando le pedimos que genere una imagen, un texto o un video, el modelo utiliza esos valores para realizar una enorme cantidad de operaciones matemáticas hasta producir un resultado.",
+                "Para que esto suceda, necesitamos **hardware adecuado**, es decir, buenos componentes físicos en la computadora:",
+                "Y también necesitamos **software,** el programa encargado de organizar esas operaciones y aprovechar el hardware disponible."
               ],
               "en": [
                 "To get a useful result, we need to give the model something to work with. For many generative models, that means written instructions, known as prompts. Depending on the model, we can also provide images, audio or other reference material.",
@@ -205,7 +129,79 @@ export const learningPaths: LearningPath[] = [
               "en": {
                 "1": "Somewhere to run."
               }
+            },
+            "paragraphLists": {
+              "es": {
+                "4": [
+                  {
+                    "label": "Almacenamiento (SSD o disco rígido):",
+                    "text": "La despensa donde almacenamos todos los archivos que componen el modelo de manera persistente. Los archivos permanecen ahí, incluso cuando la computadora está apagada. En nuestras computadoras podemos clasificar el almacenamiento según dos características independientes: la tecnología que utiliza (SSD o HDD) y su ubicación (interna o externa).",
+                    "image": {
+                      "src": "/images/learning/storage-internal-external-v2.png",
+                      "alt": "Comparación de almacenamiento interno y externo: discos HDD y unidades SSD, con ejemplos de su ubicación y conexión.",
+                      "width": 2630,
+                      "height": 1056
+                    }
+                  },
+                  {
+                    "label": "Memoria (RAM o VRAM):",
+                    "text": "La mesada donde se cargan temporalmente los datos que necesitamos tener disponibles y a mano mientras el modelo trabaja. Es mucho más rápida que el almacenamiento y su espacio se ocupa y se libera según las necesidades de los programas que estamos utilizando en ese momento. Podemos distinguir entre la memoria RAM, utilizada por el procesador principal (CPU), y la memoria VRAM, destinada al procesador gráfico (GPU). En algunas computadoras, ambos procesadores comparten una misma memoria, conocida como memoria unificada."
+                  },
+                  {
+                    "label": "Capacidad de cómputo (CPU o GPU):",
+                    "text": "Los procesadores. Es el hardware encargado de realizar las operaciones matemáticas que necesita el modelo para generar un resultado. Dos tipos de procesadores especialmente relevantes para estas tareas son: la CPU, diseñada para resolver una gran variedad de tareas, y la GPU, diseñada originalmente para procesar gráficos y especialmente eficiente para realizar grandes cantidades de cálculos en simultáneo. Esta última característica hace que las GPU sean particularmente útiles para ejecutar modelos de inteligencia artificial."
+                  }
+                ]
+              }
+            },
+            "emphasizedParagraphs": {
+              "es": [
+                5
+              ]
             }
+          },
+          {
+            "id": "where-to-use-models",
+            "title": {
+              "es": "Dónde podemos usar un modelo",
+              "en": "Where can we use a model?"
+            },
+            "paragraphs": {
+              "es": [
+                "No necesariamente tenemos que disponer de una computadora potente para utilizar modelos de inteligencia artificial. Podemos aportar nuestros propios recursos o utilizar los de terceros a través de internet.",
+                "**De manera local.** Podemos descargar los modelos que estén disponibles para este tipo de uso y ejecutarlos en nuestra propia computadora, siempre que contemos con el hardware y el software necesarios. Esto nos permite tener mayor control sobre el entorno de trabajo, pero puede requerir una inversión en equipamiento.",
+                "**Alquilando recursos en la nube.** Si nuestra computadora no cuenta con los recursos necesarios, podemos contratar capacidad de cómputo, memoria y almacenamiento de manera remota. Existen plataformas como Runpod que nos permiten acceder a computadoras con diferentes características de hardware, instalar software y ejecutar los modelos que queramos utilizar. De esta manera, podemos acceder a equipos potentes sin necesidad de comprarlos.",
+                "**A través de plataformas de IA.** Es la modalidad más común y, en muchos casos, la más práctica. Podemos pagar una suscripción mensual o pagar según el consumo para utilizar modelos que ya están instalados y funcionando en la infraestructura de una empresa. Cuando utilizamos servicios como ChatGPT o Gemini, enviamos nuestras instrucciones a través de internet y recibimos los resultados.",
+                "No necesitamos descargar los modelos ni disponer del hardware necesario para ejecutarlos, ya que la empresa se encarga de aportar todos esos recursos. Esto también nos permite acceder a una capacidad de cómputo que suele ser muy superior a la de nuestras computadoras personales y, por lo tanto, obtener resultados en menos tiempo.",
+                "Podemos acceder a estos servicios a través de aplicaciones, sitios web o APIs."
+              ],
+              "en": []
+            },
+            "emphasizedParagraphs": {
+              "es": [
+                1,
+                2,
+                3
+              ]
+            }
+          },
+          {
+            "id": "platforms",
+            "title": {
+              "es": "Plataformas de IA",
+              "en": "AI platforms"
+            },
+            "paragraphs": {
+              "en": [
+                "Platforms are the apps and services where we use models. They provide the interface for writing a prompt, adding references and working with the result.",
+                "Some offer their own models. Others bring together models from different developers. One model can be available through several platforms."
+              ],
+              "es": [
+                "Las plataformas son las aplicaciones y los servicios donde usamos los modelos. Ofrecen la interfaz para escribir un prompt, agregar referencias y trabajar con el resultado.",
+                "Algunas ofrecen modelos propios. Otras reúnen modelos de distintos desarrolladores. Un mismo modelo puede estar disponible en varias plataformas."
+              ]
+            },
+            "visual": "ecosystem-platforms"
           },
           {
             "id": "popular-models",
@@ -367,24 +363,6 @@ export const learningPaths: LearningPath[] = [
             "modelGroupsVerifiedOn": "2026-11-21"
           },
           {
-            "id": "platforms",
-            "title": {
-              "en": "Platforms",
-              "es": "Plataformas"
-            },
-            "paragraphs": {
-              "en": [
-                "Platforms are the apps and services where we use models. They provide the interface for writing a prompt, adding references and working with the result.",
-                "Some offer their own models. Others bring together models from different developers. One model can be available through several platforms."
-              ],
-              "es": [
-                "Las plataformas son las aplicaciones y los servicios donde usamos los modelos. Ofrecen la interfaz para escribir un prompt, agregar referencias y trabajar con el resultado.",
-                "Algunas ofrecen modelos propios. Otras reúnen modelos de distintos desarrolladores. Un mismo modelo puede estar disponible en varias plataformas."
-              ]
-            },
-            "visual": "ecosystem-platforms"
-          },
-          {
             "id": "control",
             "title": {
               "en": "How much control do we have?",
@@ -423,64 +401,67 @@ export const learningPaths: LearningPath[] = [
         ]
       },
       {
-        "slug": "image-generation",
-        "summary": {
-          "en": "What happens between a text prompt and a generated image.",
-          "es": "Qué sucede entre un prompt de texto y una imagen generada."
-        },
+        "slug": "generative-ai-workflows",
         "title": {
-          "en": "How AI Image Generation Works",
-          "es": "Cómo funciona la generación de imágenes con IA"
+          "es": "Workflows de IA Generativa",
+          "en": "Generative AI Workflows"
         },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "ways-to-generate-images",
         "summary": {
-          "en": "Generate images in apps, in the cloud, or on your own computer.",
-          "es": "Cómo generar imágenes en plataformas, en la nube o en tu computadora."
+          "es": "Flujos de trabajo y prompts para crear con IA generativa.",
+          "en": "Practical workflows and prompts for creating with generative AI."
         },
-        "title": {
-          "en": "Ways to Generate Images",
-          "es": "Formas de generar imágenes"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "hardware",
-        "summary": {
-          "en": "What CPU, GPU, RAM and VRAM do when you run a model.",
-          "es": "Qué hacen la CPU, la GPU, la RAM y la VRAM al ejecutar un modelo."
-        },
-        "title": {
-          "en": "Understanding AI Hardware",
-          "es": "Entender el hardware para IA"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "workflows",
-        "summary": {
-          "en": "Connect nodes to build and reuse image generation workflows.",
-          "es": "Cómo conectar nodos para armar y reutilizar flujos de generación de imágenes."
-        },
-        "title": {
-          "en": "Building Generative AI Workflows",
-          "es": "Cómo armar flujos de IA generativa"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "experiments",
-        "summary": {
-          "en": "Hands-on tests with models, workflows and local performance.",
-          "es": "Pruebas prácticas con modelos, flujos de trabajo y rendimiento local."
-        },
-        "title": {
-          "en": "Experiments & Findings",
-          "es": "Experimentos y hallazgos"
-        },
-        "status": "coming-soon"
+        "status": "published",
+        "sections": [
+          {
+            "id": "instagram-brand-video",
+            "title": {
+              "es": "Video de marca para Instagram",
+              "en": "Brand video for Instagram"
+            },
+            "paragraphs": {
+              "es": [],
+              "en": []
+            },
+            "workflow": {
+              "tools": "ChatGPT + Google Flow",
+              "steps": [
+                {
+                  "instruction": {
+                    "es": "Primer paso: En ChatGPT, adjuntar una imagen de tu producto y pegar este prompt:",
+                    "en": "Step 1: In ChatGPT, attach a photo of your product and paste this prompt:"
+                  },
+                  "prompt": {
+                    "es": "/create a storyboard for a 10-second brand video",
+                    "en": "/create a storyboard for a 10-second brand video"
+                  }
+                },
+                {
+                  "instruction": {
+                    "es": "Segundo paso: En Google Flow, crear un nuevo proyecto y seleccionar estas configuraciones:",
+                    "en": "Step 2: In Google Flow, create a new project and select the settings shown below:"
+                  },
+                  "image": {
+                    "src": "/images/learning/instagram-brand-video-flow-settings-v2.png",
+                    "width": 628,
+                    "height": 678,
+                    "alt": {
+                      "es": "Captura de las configuraciones de Google Flow para el video de marca.",
+                      "en": "Google Flow settings for the brand video workflow."
+                    }
+                  },
+                  "afterImage": {
+                    "es": "Adjuntar el storyboard generado y pegar este prompt:",
+                    "en": "Attach the generated storyboard and paste this prompt:"
+                  },
+                  "prompt": {
+                    "es": "Genera un UGC basado en el storyboard adjunto para su venta en Instagram.",
+                    "en": "Create a UGC-style video based on the attached storyboard to promote the product on Instagram."
+                  }
+                }
+              ]
+            }
+          }
+        ]
       }
     ]
   },
@@ -508,181 +489,14 @@ export const learningPaths: LearningPath[] = [
         "status": "coming-soon"
       },
       {
-        "slug": "developer-tools",
-        "summary": {
-          "en": "What terminals, editors, APIs and SDKs are used for.",
-          "es": "Para qué sirven las terminales, los editores, las API y los SDK."
-        },
+        "slug": "web-asset-optimization",
         "title": {
-          "en": "Understanding Developer Tools: Apps, CLIs, IDEs & SDKs",
-          "es": "Herramientas de desarrollo: apps, CLI, IDE y SDK"
+          "es": "Optimización de assets para web (imágenes, videos, 3D)",
+          "en": "Optimizing Assets for the Web (Images, Video, 3D)"
         },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "how-web-applications-work",
         "summary": {
-          "en": "Follow a request from the browser to the server and back.",
-          "es": "El recorrido de una solicitud desde el navegador al servidor y de vuelta."
-        },
-        "title": {
-          "en": "How Web Applications Actually Work",
-          "es": "Cómo funcionan las aplicaciones web"
-        },
-        "status": "published",
-        "sections": [
-          {
-            "id": "parts",
-            "title": {
-              "en": "Frontend, backend, client and server",
-              "es": "Frontend, backend, cliente y servidor"
-            },
-            "paragraphs": {
-              "en": [
-                "The **frontend** is the part you see and interact with. In a web app, the browser runs the interface and can update it as you type, click or navigate.",
-                "The browser is a **client** when it requests something. A **server** receives the request and sends a response. The **backend** is the application code on that side that can check permissions, apply rules or work with stored data."
-              ],
-              "es": [
-                "El **frontend** es la parte que ves y con la que interactuás. En una aplicación web, el navegador ejecuta la interfaz y puede actualizarla cuando escribís, hacés clic o navegás.",
-                "El navegador actúa como **cliente** cuando pide algo. Un **servidor** recibe el pedido y devuelve una respuesta. El **backend** es el código de ese lado que puede verificar permisos, aplicar reglas o trabajar con datos guardados."
-              ]
-            }
-          },
-          {
-            "id": "request",
-            "title": {
-              "en": "Follow an HTTP request",
-              "es": "Seguí una solicitud HTTP"
-            },
-            "paragraphs": {
-              "en": [
-                "**HTTP** defines how the client describes what it wants and how the server replies. A request has a method, a destination, headers and sometimes a body. A response has a status, headers and sometimes a body.",
-                "For a remote domain, the browser normally uses **DNS** to find an address and connects to the server. **HTTPS** protects the communication in transit. The example below follows a note from the browser to the server and back."
-              ],
-              "es": [
-                "**HTTP** define cómo el cliente expresa lo que quiere y cómo responde el servidor. Una solicitud tiene un método, un destino, encabezados y, a veces, un cuerpo. Una respuesta tiene un estado, encabezados y, a veces, un cuerpo.",
-                "Para un dominio remoto, el navegador normalmente usa **DNS** para encontrar una dirección y se conecta al servidor. **HTTPS** protege la comunicación en tránsito. El ejemplo sigue una nota desde el navegador hasta el servidor y de vuelta."
-              ]
-            },
-            "visual": "request"
-          },
-          {
-            "id": "local",
-            "title": {
-              "en": "Localhost and ports",
-              "es": "Localhost y puertos"
-            },
-            "paragraphs": {
-              "en": [
-                "**Localhost** points back to your own computer. When you open http://localhost:3000, the browser looks for a server listening on port 3000 on that machine.",
-                "A **port** lets different services listen on the same address. You could run a frontend on port 3000 and a separate API on port 4000."
-              ],
-              "es": [
-                "**Localhost** apunta a tu propia computadora. Al abrir http://localhost:3000, el navegador busca un servidor que escuche en el puerto 3000 de ese equipo.",
-                "Un **puerto** permite que distintos servicios escuchen en una misma dirección. Podrías tener un frontend en el puerto 3000 y una API separada en el 4000."
-              ]
-            }
-          },
-          {
-            "id": "storage",
-            "title": {
-              "en": "Where does information go when you save?",
-              "es": "¿Dónde queda lo que guardás?"
-            },
-            "paragraphs": {
-              "en": [
-                "A shared notes app can send a note to the backend, which validates and stores it. The server can read it later when you return or sign in from another device.",
-                "A **database** is one option for persistence in that architecture. A server can also return a static file or compute an answer without querying a database. Browser storage can keep data on the current device."
-              ],
-              "es": [
-                "Una app de notas compartidas puede mandar la nota al backend, que la valida y la guarda. El servidor puede leerla más tarde cuando volvés o entrás desde otro dispositivo.",
-                "Una **base de datos** es una opción para conservar datos en esa arquitectura. Un servidor también puede devolver un archivo estático o calcular una respuesta sin consultar una base de datos. El almacenamiento del navegador puede guardar datos en el dispositivo actual."
-              ]
-            }
-          }
-        ]
-      },
-      {
-        "slug": "web-fundamentals",
-        "summary": {
-          "en": "What runs in the browser, what runs in Node.js, and where React fits.",
-          "es": "Qué se ejecuta en el navegador, qué se ejecuta en Node.js y dónde entra React."
-        },
-        "title": {
-          "en": "JavaScript, Node.js & Web Fundamentals",
-          "es": "JavaScript, Node.js y fundamentos web"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "data-flow",
-        "summary": {
-          "en": "How apps move and store data across screens, sessions and users.",
-          "es": "Cómo circulan y se guardan los datos entre pantallas, sesiones y usuarios."
-        },
-        "title": {
-          "en": "How Data Flows Through Applications",
-          "es": "Cómo circulan los datos en una aplicación"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "servers-apis-websockets",
-        "summary": {
-          "en": "How REST APIs and WebSockets exchange data.",
-          "es": "Cómo intercambian datos las API REST y los WebSockets."
-        },
-        "title": {
-          "en": "Working with Servers, APIs & WebSockets",
-          "es": "Servidores, API y WebSockets"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "ai-coding-tools",
-        "summary": {
-          "en": "How to work with coding assistants, agents and tool integrations.",
-          "es": "Cómo trabajar con asistentes de programación, agentes e integraciones."
-        },
-        "title": {
-          "en": "AI Coding Tools & Workflows",
-          "es": "Herramientas y flujos de programación con IA"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "production",
-        "summary": {
-          "en": "What it takes to publish an app you built locally.",
-          "es": "Qué hace falta para publicar una aplicación que desarrollaste en local."
-        },
-        "title": {
-          "en": "From Local Development to Production",
-          "es": "Del desarrollo local a producción"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "reliable-products",
-        "summary": {
-          "en": "Debugging, testing, accessibility, security and performance.",
-          "es": "Depuración, pruebas, accesibilidad, seguridad y rendimiento."
-        },
-        "title": {
-          "en": "Building Reliable Products",
-          "es": "Cómo construir productos confiables"
-        },
-        "status": "coming-soon"
-      },
-      {
-        "slug": "projects",
-        "summary": {
-          "en": "What I built, what went wrong, and what I learned.",
-          "es": "Qué construí, qué problemas aparecieron y qué aprendí."
-        },
-        "title": {
-          "en": "Projects & Experiments",
-          "es": "Proyectos y experimentos"
+          "es": "Cómo preparar imágenes, videos y modelos 3D para que carguen más rápido en la web.",
+          "en": "Preparing images, videos and 3D models for faster loading on the web."
         },
         "status": "coming-soon"
       }

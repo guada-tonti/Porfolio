@@ -97,6 +97,7 @@ export function Header({ currentLocale }: HeaderProps) {
     { label: dict.nav.work, href: `/${currentLocale}/work` },
     { label: dict.nav.resume, href: `/${currentLocale}/resume` },
     { label: dict.nav.about, href: `/${currentLocale}/about` },
+    { label: 'BLOG', href: `/${currentLocale}/learning` },
     { label: dict.nav.contact, href: `/${currentLocale}/contact` },
   ];
 
@@ -213,7 +214,7 @@ export function Header({ currentLocale }: HeaderProps) {
           <nav aria-label="Mobile Navigation" className="flex flex-1 flex-col items-center justify-center gap-6 py-12 sm:gap-9">
             {[{ label: 'Home', href: `/${currentLocale}` }, ...navItems].map((item, index) => {
               const active = pathname === item.href || (index > 0 && pathname?.startsWith(`${item.href}/`));
-              const labels = currentLocale === 'es' ? ['Home', 'Trabajos', 'Curriculum', 'Sobre mí', 'Contacto'] : ['Home', 'Work & Projects', 'Resume', 'About', 'Contact'];
+              const labels = currentLocale === 'es' ? ['Home', 'Trabajos', 'Curriculum', 'Sobre mí', 'Blog', 'Contacto'] : ['Home', 'Work & Projects', 'Resume', 'About', 'Blog', 'Contact'];
               return <Link key={item.href} href={item.href} prefetch={true} onClick={() => { if (pathname === item.href) closeMenu(); }} aria-current={active ? 'page' : undefined}
                 className={`relative flex items-baseline justify-center py-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 ${active ? 'text-zinc-950' : 'text-zinc-500 hover:text-zinc-950'}`}>
                 <span className="absolute right-full mr-5 text-sm font-mono text-zinc-300" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
