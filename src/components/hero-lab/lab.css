@@ -16,7 +16,7 @@
 @media(max-width:700px){.immersive .lab-role{font-size:11px;max-width:48ch}}
 
 /* Halftone texture and pointer energy live behind the hero content. */
-.immersive>.pixel-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(178,182,171,.13) .65px,transparent .8px);background-size:9px 9px}
+.immersive>.pixel-field,.portfolio-loader>.pixel-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(178,182,171,.13) .65px,transparent .8px);background-size:9px 9px}
 .pixel-field:has(canvas[data-ready=true]){background-image:none}
 .pixel-field canvas{display:block;width:100%;height:100%}
 .immersive>:not(.pixel-field){position:relative;z-index:1}
@@ -25,19 +25,19 @@
 .immersive-title-line{display:block;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
 .immersive-title-line>span{display:block}
 @media(prefers-reduced-motion:no-preference){
- .immersive-intro .lab-role{animation:immersive-enter 580ms cubic-bezier(.22,1,.36,1) both}
- .immersive-title-line>span{animation:immersive-title-enter 780ms cubic-bezier(.22,1,.36,1) both}
- .immersive-title-line:nth-of-type(2)>span{animation-delay:70ms}
- .immersive-intro .lab-actions{animation:immersive-controls-enter 650ms cubic-bezier(.22,1,.36,1) 100ms both}
- .immersive-screen.is-image-ready{animation:immersive-image-enter 850ms cubic-bezier(.22,1,.36,1) both}
- .immersive-meta{animation:immersive-controls-enter 700ms cubic-bezier(.22,1,.36,1) 170ms both}
- .immersive-index{animation:immersive-controls-enter 720ms cubic-bezier(.22,1,.36,1) 220ms both}
- .immersive>.lab-signature{animation:immersive-controls-enter 650ms cubic-bezier(.22,1,.36,1) 240ms both}
+ .immersive-intro .lab-role{animation:immersive-enter 850ms cubic-bezier(.22,1,.36,1) 40ms both}
+ .immersive-title-line>span{animation:immersive-title-enter 1150ms cubic-bezier(.22,1,.36,1) 80ms both}
+ .immersive-title-line:nth-of-type(2)>span{animation-delay:160ms}
+ .immersive-intro .lab-actions{animation:immersive-controls-enter 1000ms cubic-bezier(.22,1,.36,1) 200ms both}
+ .immersive-screen.is-image-ready{animation:immersive-image-enter 1250ms cubic-bezier(.22,1,.36,1) 240ms both}
+ .immersive-meta{animation:immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both}
+ .immersive-index{animation:immersive-controls-enter 1100ms cubic-bezier(.22,1,.36,1) 420ms both}
+ .immersive>.lab-signature{animation:immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 500ms both}
 }
 @keyframes immersive-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @keyframes immersive-title-enter{from{transform:translateY(108%)}to{transform:translateY(0)}}
-@keyframes immersive-controls-enter{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes immersive-image-enter{from{opacity:.45;clip-path:inset(3% 0 0 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+@keyframes immersive-controls-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes immersive-image-enter{from{opacity:0;clip-path:inset(3% 0 0 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
 /* Keyboard navigation can reveal every target immediately, even during entry. */
 .immersive:focus-within :is(.lab-role,.immersive-title-line>span,.lab-actions,.immersive-screen,.immersive-meta,.immersive-index,.lab-signature){animation:none!important}
 

@@ -1,0 +1,25 @@
+.portfolio-intro,.portfolio-intro-content{display:flex;flex-direction:column;min-height:100vh}
+.portfolio-intro:not([data-intro-state=complete])>.portfolio-intro-content{visibility:hidden;pointer-events:none}
+.portfolio-intro:not([data-intro-state=complete])>.portfolio-intro-content *{animation-play-state:paused!important}
+body:has(.portfolio-intro:not([data-intro-state=complete])){overflow:hidden}
+.portfolio-loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#161916;color:#eceee6;isolation:isolate;touch-action:none}
+.portfolio-loader-mark{position:relative;z-index:1;pointer-events:none}
+.portfolio-loader-mark .brand-logo{display:block;width:clamp(112px,16vw,156px);height:auto;transition:none}
+.portfolio-loader-mark :is(.brand-logo-original,.brand-logo-writing){filter:invert(1)}
+.portfolio-loader-mark .brand-logo-color{display:none}
+.portfolio-loader[data-phase=leaving]{animation:portfolio-loader-out 400ms cubic-bezier(.4,0,.2,1) both;pointer-events:none}
+.portfolio-loader-skip{position:absolute;z-index:1;right:max(24px,calc((100vw - 1344px)/2));bottom:28px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:8px 4px;color:#b5bdac;background:transparent;font:10px var(--font-geist-mono),monospace;cursor:pointer;outline-offset:5px}
+.portfolio-loader-skip:hover{color:#eceee6}
+.portfolio-loader-skip:focus-visible{outline:2px solid #cfddbb}
+@keyframes portfolio-loader-out{to{opacity:0}}
+@keyframes portfolio-header-enter{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .portfolio-intro[data-home-intro=true] .site-header-shell{animation:portfolio-header-enter 850ms ease both}
+}
+.portfolio-intro[data-intro-skipped] :is(.site-header-shell,.immersive .lab-role,.immersive-title-line>span,.immersive .lab-actions,.immersive-screen,.immersive-meta,.immersive-index,.immersive>.lab-signature){animation:none!important}
+@media(prefers-reduced-motion:reduce){
+ .portfolio-loader{display:none}
+ .portfolio-intro>.portfolio-intro-content{visibility:visible;pointer-events:auto}
+ body:has(.portfolio-intro){overflow:auto}
+ .portfolio-intro .site-header-shell{animation:none}
+}

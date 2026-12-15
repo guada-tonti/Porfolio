@@ -195,10 +195,10 @@ body:has(.site-mobile-menu-overlay:target) { overflow: hidden; }
   .brand-logo:hover .brand-logo-color { opacity: 1; }
 }
 .brand-logo[data-writing] .brand-logo-original {
-  animation: brand-original-return 1670ms steps(1, end) both;
+  animation: brand-original-return var(--brand-writing-duration, 1670ms) steps(1, end) both;
 }
 .brand-logo[data-writing] .brand-logo-writing {
-  animation: brand-writing-finish 1670ms steps(1, end) both;
+  animation: brand-writing-finish var(--brand-writing-duration, 1670ms) steps(1, end) both;
 }
 .brand-logo[data-writing] .brand-logo-writing path {
   animation: brand-write-stroke var(--stroke-duration) linear var(--stroke-delay) forwards;
@@ -218,3 +218,5 @@ body:has(.site-mobile-menu-overlay:target) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .brand-logo[data-writing] .brand-logo-color { visibility: visible; }
 }
+
+.brand-logo[data-waiting]{visibility:hidden}

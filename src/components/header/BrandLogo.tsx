@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 
 // Centerline reveal strokes follow Guada, then Tonti; the original artwork
 // supplies the visible ink so its brush texture and outline stay intact.
@@ -23,13 +23,32 @@ const strokes = [
   ['M719 289 L686 472', 3160, 180],
 ] as const;
 
-export function BrandLogo({ animateOnLoad = false }: { animateOnLoad?: boolean }) {
-  const [isWriting, setIsWriting] = useState(animateOnLoad);
+type BrandLogoProps = {
+  animateOnLoad?: boolean;
+  waitForImage?: boolean;
+  durationMs?: number;
+  onWritingComplete?: () => void;
+};
+
+export function BrandLogo({ animateOnLoad = false, waitForImage = false, durationMs = 1670, onWritingComplete }: BrandLogoProps) {
+  const [writingState, setWritingState] = useState<'waiting' | 'writing' | 'complete'>(animateOnLoad ? (waitForImage ? 'waiting' : 'writing') : 'complete');
+  const isWriting = writingState === 'writing';
+  const image = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    if (writingState !== 'waiting') return;
+    // Cached images may finish before hydration attaches the load handler.
+    const frame = requestAnimationFrame(() => {
+      if (image.current?.complete && image.current.naturalWidth > 0) setWritingState('writing');
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [writingState]);
   const maskId = useId().replace(/:/g, '');
   return (
     <span
       className="site-header-logo brand-logo"
       data-writing={isWriting || undefined}
+      data-waiting={writingState === 'waiting' || undefined}
+      style={{ '--brand-writing-duration': `${durationMs}ms` } as CSSProperties}
       onPointerMove={event => {
         const bounds = event.currentTarget.getBoundingClientRect();
         event.currentTarget.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
@@ -37,14 +56,17 @@ export function BrandLogo({ animateOnLoad = false }: { animateOnLoad?: boolean }
       }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.svg" alt="Guada Tonti" className="brand-logo-original" />
+      <img ref={image} src="/logo.svg" alt="Guada Tonti" className="brand-logo-original"
+        onLoad={() => { if (writingState === 'waiting') setWritingState('writing'); }}
+        onError={onWritingComplete}
+      />
       {isWriting && (
-        <svg className="brand-logo-writing" viewBox="0 0 780 578" aria-hidden="true" onAnimationEnd={event => { if (event.target === event.currentTarget) setIsWriting(false); }}>
+        <svg className="brand-logo-writing" viewBox="0 0 780 578" aria-hidden="true" onAnimationEnd={event => { if (event.target === event.currentTarget) { setWritingState('complete'); onWritingComplete?.(); } }}>
           <defs>
             <mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="780" height="578">
               {strokes.map(([d, delay, duration], index) => (
                 <path key={index} d={d} pathLength="1" fill="none" stroke="white" strokeWidth="68" strokeLinecap="round" strokeLinejoin="round"
-                  style={{ '--stroke-delay': `${delay / 2}ms`, '--stroke-duration': `${duration / 2}ms` } as CSSProperties} />
+                  style={{ '--stroke-delay': `${delay / 3340 * durationMs}ms`, '--stroke-duration': `${duration / 3340 * durationMs}ms` } as CSSProperties} />
               ))}
             </mask>
           </defs>

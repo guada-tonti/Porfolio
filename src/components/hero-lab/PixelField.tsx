@@ -12,7 +12,7 @@ export function PixelField() {
 
   useEffect(() => {
     const canvas = ref.current;
-    const host = canvas?.closest('section');
+    const host = canvas?.closest<HTMLElement>('[data-pixel-field-host]') ?? canvas?.closest('section');
     const ctx = canvas?.getContext('2d', { alpha: true });
     if (!canvas || !host || !ctx) return;
     const background = document.createElement('canvas');

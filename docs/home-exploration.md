@@ -62,3 +62,14 @@ The responsive poster loads first and remains behind the video. No video source 
 Rendered checks: 1440 × 900 desktop and 390 × 844 mobile; correct file selection, three-model loop, pause/resume, pause offscreen, video removal on project selection, English labels and V0 isolation. No horizontal mobile overflow. TypeScript and targeted ESLint passed. Reduced-motion/network preferences are implemented but were not emulated in browser QA. No production network or Core Web Vitals benchmark was performed; the video adds the transfer listed above plus decoding work.
 
 Research: [web.dev video performance](https://web.dev/learn/performance/video-performance) and [MDN video element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video). Deferring the source is intentional: `preload="none"` alone does not prevent loading when playback is requested.
+
+
+## V2 signature introduction — 15 December 2026
+
+Home entry now draws the existing Guada Tonti SVG using the existing centerline masks. The signature is 156 px wide on desktop and 112 px on mobile, roughly 30% smaller than the first loader proposal. The loader reuses PixelField for the hero’s halftone grid and quiet violet/pink/aqua pointer trail. PixelField accepts a marked host as well as the original hero section and disposes its listeners when the overlay leaves.
+
+The logo waits for its image, including a cached-image check after hydration, writes for 1.85 s, holds for 200 ms and fades out over 400 ms. A bounded fallback prevents an image or animation event from leaving the overlay open. The page prepares its poster underneath; CSS entrances stay paused and the video has no source until the introduction finishes. Hero entry is slower: title 1.15 s, image 1.25 s, with subsequent metadata and navigation staggered behind them. The header logo stays static so it does not repeat the signature.
+
+Skip/Omitir and Escape bypass the introduction and its entrance choreography. Reduced motion bypasses it through CSS and a preference listener. The introduction runs once per mounted locale layout; a full reload replays it. Internal pages are not covered by a loader.
+
+Rendered reviews: desktop at 1280 × 720 and mobile at 390 × 844, Spanish and English. Observed the writing in progress, full signature, grid and pointer response, transition stages and completed home. Refined the image fade to start after the title. Verified cached-logo startup, no video source during the loader, desktop/mobile video selection after completion, Skip and Escape, no mobile overflow and no browser console errors. TypeScript and targeted ESLint passed. Reduced-motion behavior is implemented but was not emulated in browser QA. V1 remains at commit `5b5252c` without changes from this work.
