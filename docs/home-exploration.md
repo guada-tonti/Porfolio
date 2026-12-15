@@ -64,12 +64,13 @@ Rendered checks: 1440 × 900 desktop and 390 × 844 mobile; correct file selecti
 Research: [web.dev video performance](https://web.dev/learn/performance/video-performance) and [MDN video element](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/video). Deferring the source is intentional: `preload="none"` alone does not prevent loading when playback is requested.
 
 
-## V2 signature introduction — 15 December 2026
+## V2 entry without loader — 15 December 2026
 
-Home entry now draws the existing Guada Tonti SVG using the existing centerline masks. The signature is 156 px wide on desktop and 112 px on mobile, roughly 30% smaller than the first loader proposal. The loader reuses PixelField for the hero’s halftone grid and quiet violet/pink/aqua pointer trail. PixelField accepts a marked host as well as the original hero section and disposes its listeners when the overlay leaves.
+The signature loader was removed at the user’s request. V2 opens directly into the home, retaining the slower staggered entrance (title 1.15 s and image 1.25 s). The hero’s halftone grid and pointer response remain. KAMPUS playback returns to its existing visibility/poster readiness rules, without an introductory gate. V1 is unchanged.
 
-The logo waits for its image, including a cached-image check after hydration, writes for 1.85 s, holds for 200 ms and fades out over 400 ms. A bounded fallback prevents an image or animation event from leaving the overlay open. The page prepares its poster underneath; CSS entrances stay paused and the video has no source until the introduction finishes. Hero entry is slower: title 1.15 s, image 1.25 s, with subsequent metadata and navigation staggered behind them. The header logo stays static so it does not repeat the signature.
 
-Skip/Omitir and Escape bypass the introduction and its entrance choreography. Reduced motion bypasses it through CSS and a preference listener. The introduction runs once per mounted locale layout; a full reload replays it. Internal pages are not covered by a loader.
+## V2 local development indicator
 
-Rendered reviews: desktop at 1280 × 720 and mobile at 390 × 844, Spanish and English. Observed the writing in progress, full signature, grid and pointer response, transition stages and completed home. Refined the image fade to start after the title. Verified cached-logo startup, no video source during the loader, desktop/mobile video selection after completion, Skip and Escape, no mobile overflow and no browser console errors. TypeScript and targeted ESLint passed. Reduced-motion behavior is implemented but was not emulated in browser QA. V1 remains at commit `5b5252c` without changes from this work.
+`devIndicators: false` remains configured, but Next 16.4 still displays the orange Insights badge. A development-only helper inserts one scoped rule inside the Next DevTools shadow root to hide `#devtools-indicator`. It does not hide the portal or change console logging or runtime/build error panels. The selector is specific to this installed Next version and should be rechecked on upgrades. V1 is unchanged.
+
+Verified on a full reload of `/es`: zero loader elements, retained 1.15 s title entrance, hidden DevTools badge, no console errors. TypeScript and targeted ESLint passed.

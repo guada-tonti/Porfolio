@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/data/types';
-import { useHomeIntroReady } from './HomeIntro';
 
 type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 type PlaybackControls = { toggle: () => void; posterReady: () => void };
@@ -19,12 +18,11 @@ export function KampusPreview({ locale, onReady }: { locale: Locale; onReady: ()
   const [hasFrame, setHasFrame] = useState(false);
   const [failed, setFailed] = useState(false);
   const es = locale === 'es';
-  const introReady = useHomeIntroReady();
 
   useEffect(() => {
     const element = video.current;
     const container = host.current;
-    if (!element || !container || !introReady) return;
+    if (!element || !container) return;
 
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const connection = (navigator as Navigator & { connection?: Connection }).connection;
@@ -100,7 +98,7 @@ export function KampusPreview({ locale, onReady }: { locale: Locale; onReady: ()
       element.removeAttribute('src');
       element.load();
     };
-  }, [introReady]);
+  }, []);
 
   return <div ref={host} className="kampus-preview">
     <Image

@@ -121,7 +121,7 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
             className="group inline-flex items-center select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded"
             aria-label="Guada Tonti Homepage"
           >
-            <BrandLogo key={pathname} />
+            <BrandLogo key={pathname} animateOnLoad={pathname === `/${currentLocale}` || pathname === `/${currentLocale}/`} />
           </Link>
         </div>
 

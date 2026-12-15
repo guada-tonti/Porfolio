@@ -16,7 +16,7 @@
 @media(max-width:700px){.immersive .lab-role{font-size:11px;max-width:48ch}}
 
 /* Halftone texture and pointer energy live behind the hero content. */
-.immersive>.pixel-field,.portfolio-loader>.pixel-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(178,182,171,.13) .65px,transparent .8px);background-size:9px 9px}
+.immersive>.pixel-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(178,182,171,.13) .65px,transparent .8px);background-size:9px 9px}
 .pixel-field:has(canvas[data-ready=true]){background-image:none}
 .pixel-field canvas{display:block;width:100%;height:100%}
 .immersive>:not(.pixel-field){position:relative;z-index:1}
