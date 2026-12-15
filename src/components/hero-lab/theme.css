@@ -1,4 +1,4 @@
-/* The immersive theme is confined to the development home. */
+/* V2 theme is confined to this checkout’s home. */
 .home-lab-shell[data-home-variant='v3']{background:#161916;color:#eceee6;color-scheme:dark;--lab-text:#eceee6;--lab-muted:#aeb6a5;--lab-line:#3a4335}
 body:has(.home-lab-shell[data-home-variant='v3']){background:#161916}
 .home-lab-shell[data-home-variant='v3'] :is(main section,footer){background:#161916;border-color:var(--lab-line)}

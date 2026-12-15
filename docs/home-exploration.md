@@ -2,7 +2,7 @@
 
 ## Current state
 
-Only V0 (original) and V3 (immersive) remain active. The other four experimental components were removed at the user’s request. The selector is now a small accessible V0/V3 switch in the header. V3 uses a dark header, mobile menu, home sections and footer, on a shared 1440px canvas. The logo aligns with the 48px content inset, including the floating/scrolled state. Production still renders V0.
+This exploration now lives in its own V2 worktree on port 3001, with the immersive home fixed as the default in development and builds. It was labelled V3 in the earlier five-option exploration. The original home lives separately in V1 on port 3000. Local header links now navigate between the independent servers. See [portfolio-versions.md](portfolio-versions.md). The sections below record earlier exploration stages and their historical checks.
 
 ## Initial exploration archive
 

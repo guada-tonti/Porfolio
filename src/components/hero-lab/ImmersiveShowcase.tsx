@@ -1,4 +1,5 @@
 'use client';
+import './lab.css';
 import { PixelField } from './PixelField';
 import { KampusPreview } from './KampusPreview';
 import { useState } from 'react';
