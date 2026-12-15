@@ -7,7 +7,7 @@ export function ProjectCard({ project, currentLocale }: { project: CatalogProjec
   return (
                 <div className="group flex flex-col h-full transition-all">
                   {/* Thumbnail */}
-                  <div data-home-artwork className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 relative shadow-xs border border-zinc-100">
+                  <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-4 relative shadow-xs border border-zinc-100">
                     <div className="relative h-full w-full transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.035] motion-reduce:transform-none motion-reduce:transition-none">
                       <CatalogThumb id={project.id} title={project.localizedTitle?.[currentLocale] ?? project.title} />
                     </div>

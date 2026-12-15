@@ -11,10 +11,10 @@ import { dictionaries } from '@/data/content';
 
 interface HeaderProps {
   currentLocale: Locale;
-  experimentalControl?: React.ReactNode;
+  localEditionControl?: React.ReactNode;
 }
 
-export function Header({ currentLocale, experimentalControl }: HeaderProps) {
+export function Header({ currentLocale, localEditionControl }: HeaderProps) {
   const dict = dictionaries[currentLocale];
   const pathname = usePathname();
   const router = useRouter();
@@ -150,7 +150,7 @@ export function Header({ currentLocale, experimentalControl }: HeaderProps) {
 
         {/* Right: Language selector EN / ES */}
         <div className="flex-1 flex items-center justify-end gap-1.5 text-[11px] font-medium tracking-wider text-zinc-700">
-          {experimentalControl}
+          {localEditionControl}
           <Link
             href={getLocalizedPath('en')}
             scroll={false}
