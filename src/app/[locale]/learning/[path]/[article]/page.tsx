@@ -1,3 +1,4 @@
+import { SoftwareDiagram } from '@/components/learning/SoftwareDiagram';
 import { IllustratedParagraphs } from '@/components/learning/IllustratedParagraphs';
 import Image from 'next/image';
 import { ArrowLeft, ChevronDown } from 'lucide-react';
@@ -80,6 +81,7 @@ export default async function LearningArticlePage({ params }: Props) {
                   </div>
                 ))}
               </div>
+              {section.softwareDiagram && <SoftwareDiagram kind={section.softwareDiagram} locale={locale} />}
               {section.workflow && (
                 <div className="space-y-6 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
                   <p className="text-xs text-zinc-500">{es ? 'Herramientas' : 'Tools'}: {section.workflow.tools}</p>

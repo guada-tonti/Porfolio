@@ -62,7 +62,7 @@ export function WhatIDo({ currentLocale }: WhatIDoProps) {
               }`}
             >
               {/* Illustration Area */}
-              <div className="w-full mb-4 flex items-center justify-center">
+              <div data-home-artwork className="w-full mb-4 flex items-center justify-center">
                 {renderIllustration(service.illustrationType)}
               </div>
 

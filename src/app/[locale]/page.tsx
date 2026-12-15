@@ -1,8 +1,9 @@
+import { HeroLab } from '@/components/hero-lab/HeroLab';
+import { heroLabProjects } from '@/data/heroLab';
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Locale } from '@/data/types';
-import { dictionaries } from '@/data/content';
 import { Hero } from '@/components/hero/Hero';
 import { SelectedWork } from '@/components/selected-work/SelectedWork';
 import { WhatIDo } from '@/components/what-i-do/WhatIDo';
@@ -53,7 +54,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   return (
     <div className="w-full">
-      <Hero currentLocale={currentLocale} />
+      {process.env.NODE_ENV === 'development' ? <HeroLab locale={currentLocale} projects={heroLabProjects(currentLocale)} original={<Hero currentLocale={currentLocale} />} /> : <Hero currentLocale={currentLocale} />}
       <SelectedWork currentLocale={currentLocale} />
       <WhatIDo currentLocale={currentLocale} />
       <Testimonials currentLocale={currentLocale} />

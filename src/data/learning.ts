@@ -1,3 +1,4 @@
+import { softwareDevelopmentSections } from './softwareDevelopment';
 import type { Locale } from '@/data/types';
 
 type Localized<T> = Record<Locale, T>;
@@ -20,6 +21,7 @@ export interface LearningSection {
     steps: { instruction: Localized<string>; prompt: Localized<string>; image?: { src: string; alt: Localized<string>; width: number; height: number }; afterImage?: Localized<string> }[];
   };
   illustratedGroups?: { start: number; end: number; cropTopPercent?: number; cropBottomPercent?: number; image: { src: string; alt: Localized<string>; width: number; height: number } }[];
+  softwareDiagram?: 'project' | 'access' | 'request' | 'ports' | 'hosting' | 'environments' | 'overview';
   modelGroupsVerifiedOn?: string;
   paragraphLists?: Partial<Localized<Record<string, { label: string; text: string; emphasis?: string; image?: { src: string; alt: string; width: number; height: number } }[]>>>;
   emphasizedParagraphs?: Partial<Localized<number[]>>;
@@ -109,7 +111,7 @@ export const learningPaths: LearningPath[] = [
                 "Del mismo modo que nuestro cocinero necesita una cocina equipada los modelos necesitan una computadora con suficiente memoria y capacidad de cómputo para realizar los cálculos",
                 "Un modelo de IA contiene una gran cantidad de parámetros numéricos cuyos valores se ajustaron durante su entrenamiento. Estos parámetros representan parte de lo que el modelo aprendió.",
                 "Cuando le pedimos que genere una imagen, un texto o un video, el modelo utiliza esos valores para realizar una enorme cantidad de operaciones matemáticas hasta producir un resultado.",
-                "Para que esto suceda, necesitamos **hardware adecuado**, es decir, buenos componentes físicos en la computadora:",
+                "Para que esto suceda, el modelo necesita **hardware adecuado**, es decir, buenos componentes físicos en la computadora:",
                 "Y también necesitamos **software,** el programa encargado de organizar esas operaciones y aprovechar el hardware disponible."
               ],
               "en": [
@@ -535,14 +537,15 @@ export const learningPaths: LearningPath[] = [
       {
         "slug": "software-development",
         "summary": {
-          "en": "How languages, runtimes and libraries work together.",
-          "es": "Cómo se combinan los lenguajes, los entornos de ejecución y las bibliotecas."
+          "en": "From project files and localhost to hosting, domains and publishing a website.",
+          "es": "De los archivos y localhost al hosting, los dominios y la publicación de un sitio."
         },
         "title": {
           "en": "Understanding Software Development",
           "es": "Entender el desarrollo de software"
         },
-        "status": "coming-soon"
+        "status": "published",
+        "sections": softwareDevelopmentSections
       },
       {
         "slug": "web-asset-optimization",

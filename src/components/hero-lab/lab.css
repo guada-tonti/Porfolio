@@ -1,0 +1,51 @@
+.lab-root{--ink:#22251f;--paper:#f4f3ee;color:var(--ink);position:relative;max-width:1440px;margin:0 auto;padding:38px 48px 24px;isolation:isolate}.lab-root *{box-sizing:border-box}.lab-root h1{font-weight:500;letter-spacing:-.065em;line-height:.98}.lab-root h1 em{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.06em}.lab-root h2{font-weight:500;letter-spacing:-.035em;line-height:1.15}.lab-role,.lab-micro{font-family:var(--font-geist-mono),monospace;font-size:10px;line-height:1.6;letter-spacing:.055em;text-transform:uppercase}.lab-role{margin-bottom:28px;max-width:42ch}.lab-description{font-size:15px;line-height:1.6;max-width:36ch;margin:24px 0}.lab-image{object-fit:cover}.lab-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:26px;font-size:13px}.lab-actions a:first-child{display:inline-flex;align-items:center;gap:20px;padding:12px 0;border-bottom:1px solid currentColor}.lab-actions a:last-child{text-decoration:underline;text-underline-offset:4px;text-decoration-color:#bbb}.lab-case{display:inline-flex;align-items:center;gap:20px;font-size:12px;border-bottom:1px solid currentColor;padding-bottom:4px;white-space:nowrap}.lab-signature{display:flex;justify-content:space-between;gap:20px;font-size:10px;line-height:1.5;margin-top:34px;padding-top:18px;border-top:1px solid #aaa5}.lab-root a,.lab-root button,.lab-root input{outline-offset:6px}.lab-root :focus-visible{outline:2px solid currentColor}.lab-root button{cursor:pointer}.lab-loading{height:calc(100svh - 100px);min-height:540px}
+.immersive{background:#161916;color:#eceee6;padding-top:34px;padding-bottom:24px}.immersive-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:45px;margin-bottom:28px}.immersive h1{font-size:clamp(42px,5vw,70px)}.immersive .lab-role{color:#b5bdac;margin-bottom:18px}.immersive-intro>div:last-child{max-width:32ch;font-size:13px;line-height:1.6}.immersive .lab-actions{margin-top:12px}.immersive-screen{position:relative;aspect-ratio:2.5;overflow:hidden;background:#252a24}.immersive-frame{position:absolute;inset:0}.immersive-frame .lab-image{object-fit:cover}.immersive-count{position:absolute;right:16px;top:16px;background:#161916;color:#fff;padding:6px 8px;font:10px monospace}.immersive-author{position:absolute;bottom:15px;left:16px;font:9px monospace;letter-spacing:.08em;background:#161916;padding:6px 8px}.immersive-meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:22px}.immersive-meta h2{font-size:29px;margin-top:5px}.immersive-meta .lab-micro{color:#a9b49d}.immersive-index{display:flex;gap:16px;margin-top:26px;border-top:1px solid #4e5746;padding-top:14px}.immersive-index button{display:flex;align-items:baseline;gap:8px;flex:1;text-align:left;font-size:11px;line-height:1.4;padding:6px 0;opacity:.55}.immersive-index button[aria-pressed=true],.immersive-index button:hover{opacity:1}.immersive-index button>span:first-child{font:9px monospace;color:#bbc6a6}.immersive-index button>span:last-child{margin-left:auto}.immersive .lab-signature{color:#b2bba8;border-color:#4e5746}
+
+.lab-version-switch{display:flex;align-items:center;gap:6px;margin-right:20px;flex-shrink:0;font:9px var(--font-geist-mono),monospace;letter-spacing:0;color:#81817b}.lab-version-switch>span[data-active=true]{color:#24251f}.lab-version-switch button{display:flex;align-items:center;width:30px;height:18px;padding:2px;border:1px solid #b5b8af;border-radius:999px;background:transparent;cursor:pointer;outline-offset:4px}.lab-version-switch button:focus-visible{outline:2px solid currentColor}.lab-version-switch button>span{width:12px;height:12px;background:#50584a;border-radius:50%;transition:transform .2s}.lab-version-switch button[aria-checked=true]>span{transform:translateX(12px)}
+@media(max-width:700px){.lab-root{padding:28px 24px 22px}.lab-role{font-size:9px;line-height:1.6;margin-bottom:20px}.lab-actions{gap:22px;margin-top:20px}.lab-signature{font-size:9px;gap:12px;margin-top:28px}.lab-signature>span{max-width:48%}.lab-case{font-size:11px;gap:10px}.immersive-intro{display:block;margin-bottom:22px}.immersive h1{font-size:48px}.immersive-intro>div:last-child{max-width:40ch;margin-top:20px;font-size:12px}.immersive-screen{height:auto;aspect-ratio:1.35;margin:0 -24px}.immersive-frame .lab-image{object-fit:contain}.immersive-count{right:12px;top:12px}.immersive-author{font-size:7px;bottom:10px;left:12px}.immersive-meta{align-items:flex-start;flex-wrap:wrap;gap:14px;margin-top:18px}.immersive-meta h2{font-size:27px}.immersive-meta .lab-micro{font-size:9px}.immersive-index{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;margin-top:22px;padding-top:8px}.immersive-index button{font-size:10px;min-height:44px}.immersive-index button:last-child{grid-column:1/-1}.lab-version-switch{margin-right:10px;gap:4px;font-size:8px}}
+@media(min-width:701px){.immersive-screen{height:clamp(320px,44vh,500px);aspect-ratio:auto}.immersive-intro h1{font-size:clamp(42px,4.6vw,66px)}}
+@media(prefers-reduced-motion:reduce){.lab-root *,.lab-version-switch button>span{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.lab-case:hover svg,.lab-actions a:hover svg{transform:translate(2px,-2px)}.lab-case svg,.lab-actions svg{transition:transform .25s}}
+/* Small visible track, with a larger touch and keyboard target. */
+.lab-version-switch button{position:relative;height:32px;border:0;padding:0}
+.lab-version-switch button::before{content:'';position:absolute;inset:7px 0;border:1px solid #b5b8af;border-radius:999px;pointer-events:none}
+.lab-version-switch button>span{position:absolute;left:3px;top:10px}
+.home-lab-shell[data-home-variant='v3'] .lab-version-switch button::before{border-color:#657456}
+
+.immersive .lab-role{font-size:14px;max-width:none}
+@media(max-width:700px){.immersive .lab-role{font-size:11px;max-width:48ch}}
+
+/* Halftone texture and pointer energy live behind the hero content. */
+.immersive>.pixel-field{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background-image:radial-gradient(rgba(178,182,171,.13) .65px,transparent .8px);background-size:9px 9px}
+.pixel-field:has(canvas[data-ready=true]){background-image:none}
+.pixel-field canvas{display:block;width:100%;height:100%}
+.immersive>:not(.pixel-field){position:relative;z-index:1}
+
+/* Entry choreography: type leads, photography follows, navigation stays usable. */
+.immersive-title-line{display:block;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
+.immersive-title-line>span{display:block}
+@media(prefers-reduced-motion:no-preference){
+ .immersive-intro .lab-role{animation:immersive-enter 580ms cubic-bezier(.22,1,.36,1) both}
+ .immersive-title-line>span{animation:immersive-title-enter 780ms cubic-bezier(.22,1,.36,1) both}
+ .immersive-title-line:nth-of-type(2)>span{animation-delay:70ms}
+ .immersive-intro .lab-actions{animation:immersive-controls-enter 650ms cubic-bezier(.22,1,.36,1) 100ms both}
+ .immersive-screen.is-image-ready{animation:immersive-image-enter 850ms cubic-bezier(.22,1,.36,1) both}
+ .immersive-meta{animation:immersive-controls-enter 700ms cubic-bezier(.22,1,.36,1) 170ms both}
+ .immersive-index{animation:immersive-controls-enter 720ms cubic-bezier(.22,1,.36,1) 220ms both}
+ .immersive>.lab-signature{animation:immersive-controls-enter 650ms cubic-bezier(.22,1,.36,1) 240ms both}
+}
+@keyframes immersive-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes immersive-title-enter{from{transform:translateY(108%)}to{transform:translateY(0)}}
+@keyframes immersive-controls-enter{from{opacity:.45;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes immersive-image-enter{from{opacity:.45;clip-path:inset(3% 0 0 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
+/* Keyboard navigation can reveal every target immediately, even during entry. */
+.immersive:focus-within :is(.lab-role,.immersive-title-line>span,.lab-actions,.immersive-screen,.immersive-meta,.immersive-index,.lab-signature){animation:none!important}
+
+/* Silent KAMPUS preview shares the image frame and keeps a stable poster beneath it. */
+.kampus-preview{position:absolute;inset:0}
+.kampus-preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
+.kampus-preview-video.has-frame{opacity:1}
+.kampus-preview-control{position:absolute;right:12px;bottom:10px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:36px;padding:8px 12px;background:#161916e6;color:#eceee6;font:10px var(--font-geist-mono),monospace}
+.kampus-preview-control:hover{background:#161916}
+.kampus-preview-control:focus-visible{outline:2px solid #eceee6;outline-offset:-4px}
+@media(max-width:700px){.kampus-preview-video{object-fit:contain}.kampus-preview-control{right:8px;bottom:4px;min-height:44px}}
