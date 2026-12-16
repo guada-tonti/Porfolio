@@ -74,3 +74,14 @@ The signature loader was removed at the user’s request. V2 opens directly into
 `devIndicators: false` remains configured, but Next 16.4 still displays the orange Insights badge. A development-only helper inserts one scoped rule inside the Next DevTools shadow root to hide `#devtools-indicator`. It does not hide the portal or change console logging or runtime/build error panels. The selector is specific to this installed Next version and should be rechecked on upgrades. V1 is unchanged.
 
 Verified on a full reload of `/es`: zero loader elements, retained 1.15 s title entrance, hidden DevTools badge, no console errors. TypeScript and targeted ESLint passed.
+
+
+## V2 featured-project carousel
+
+The hero’s portfolio/resume actions are replaced by 44 px previous/next chevron buttons. They loop through the same selection as the project index and accept Left/Right keys while focused. The media moves horizontally over 700 ms: next enters from the right as the current project leaves left; previous reverses direction. Reduced motion switches immediately. Title, count, case link and the white index-rule segment use the same active selection.
+
+KAMPUS Product Drop is now first and initially selected, followed by Moments, the design system, Goal Scream Challenge and GuitarraVisual. The previous/next previews use static images at 24% opacity with 2 px blur, avoiding additional video playback.
+
+The selected rectangle preserves its original content width. A viewport-wide gallery places the neighboring panels outside that container, reaching the page edges with a 16 px gap. Container units derive the central width from the actual hero content, including its 1344 px maximum. At mobile widths the original full-width media remains, so the outside previews are offscreen/hidden. The chevrons align to the right content edge.
+
+Verified at 1280 px: central media remains 1184 px wide with 48 px side margins. At 1680 px it remains 1344 px wide while the gallery spans 0–1680 px. At 390 px the central media remains 390 px wide with no horizontal page overflow. Tested both slide directions, circular navigation, rapid changes, keyboard input, index synchronization and KAMPUS first in Spanish and English. Browser console has no errors. TypeScript and targeted ESLint passed. Changes are confined to V2.
