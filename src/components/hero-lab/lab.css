@@ -67,9 +67,9 @@
 .immersive-intro>div.immersive-controls-wrap{max-width:none}
 .immersive{container-type:inline-size}
 .home-lab-shell[data-home-variant='v3']{overflow-x:clip}
-.immersive-gallery{--gallery-main-width:100cqw;--gallery-gap:16px;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
+.immersive-gallery{--gallery-main-width:100cqw;--gallery-gap:24px;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
 .immersive-gallery .immersive-screen{width:var(--gallery-main-width);margin-inline:auto;z-index:1}
-.immersive-neighbor{position:absolute;top:0;bottom:0;width:var(--gallery-main-width);background:#252a24;opacity:.24;filter:blur(2px);pointer-events:none}
+.immersive-neighbor{position:absolute;top:10%;bottom:10%;width:var(--gallery-main-width);background:#252a24;opacity:.24;filter:blur(2px);pointer-events:none}
 .immersive-neighbor-previous{right:calc((100% + var(--gallery-main-width)) / 2 + var(--gallery-gap))}
 .immersive-neighbor-next{left:calc((100% + var(--gallery-main-width)) / 2 + var(--gallery-gap))}
 .immersive-neighbor-frame{position:absolute;inset:0}
