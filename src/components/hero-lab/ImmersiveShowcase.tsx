@@ -56,8 +56,8 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       <div>
         <Role locale={locale} />
         <h1>
-          <span className="immersive-title-line"><span>{es ? 'Las ideas merecen' : 'Ideas deserve'}</span></span>{' '}
-          <span className="immersive-title-line"><span><em>{es ? 'cobrar vida.' : 'to come alive.'}</em></span></span>
+          <span className="immersive-title-line"><span>{es ? 'Contratame, no te vas a arrepentir' : 'hire me, I am a good designer'}</span></span>{' '}
+          <span className="immersive-title-line"><span><em>{es ? 'De Buenos Aires para el mundo' : 'from Buenos Aires to the world'}</em></span></span>
         </h1>
       </div>
       <div className="immersive-controls-wrap">
