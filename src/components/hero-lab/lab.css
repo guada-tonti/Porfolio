@@ -49,3 +49,10 @@
 .kampus-preview-control:hover{background:#161916}
 .kampus-preview-control:focus-visible{outline:2px solid #eceee6;outline-offset:-4px}
 @media(max-width:700px){.kampus-preview-video{object-fit:contain}.kampus-preview-control{right:8px;bottom:4px;min-height:44px}}
+
+/* The selected project brightens its own segment of the index rule. */
+.immersive-index button{position:relative}
+.immersive-index button::before{content:'';position:absolute;left:0;right:0;top:-15px;height:1px;background:#fff;opacity:0;pointer-events:none;transition:opacity 180ms ease}
+.immersive-index button[aria-pressed=true]::before{opacity:1}
+@media(max-width:700px){.immersive-index{border-top:0;padding-top:0;row-gap:4px}.immersive-index button{border-top:1px solid #4e5746;padding-top:12px}.immersive-index button::before{top:-1px}}
+@media(prefers-reduced-motion:reduce){.immersive-index button::before{transition:none}}
