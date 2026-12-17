@@ -2,7 +2,7 @@
 .pixel-field {
   overflow: hidden;
   pointer-events: none;
-  background-image: radial-gradient(rgba(178, 182, 171, .13) .65px, transparent .8px);
+  background-image: radial-gradient(color-mix(in srgb, var(--lab-grid-ink, #b2b6ab) 13%, transparent) .65px, transparent .8px);
   background-size: 9px 9px;
 }
 .pixel-field:has(canvas[data-ready='true']) { background-image: none; }

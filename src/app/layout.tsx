@@ -21,8 +21,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-color-mode="dark"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var mode=localStorage.getItem("portfolio-v2-color-mode");if(mode==="light"||mode==="dark")document.documentElement.dataset.colorMode=mode}catch(e){}})()` }} />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

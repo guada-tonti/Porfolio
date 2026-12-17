@@ -1,35 +1,54 @@
-/* The V2 top-level pages share the home’s dark palette and wide header. */
-.home-lab-shell[data-site-theme='immersive']{background:#161916;color:#eceee6;color-scheme:dark;--immersive-canvas-width:1440px;--lab-text:#eceee6;--lab-muted:#aeb6a5;--lab-line:#3a4335}
+/* One palette for the V2 layout, independent of the selected color mode. */
+.home-lab-shell {
+ --lab-background: #161916; --lab-background-rgb: 22 25 22;
+ --lab-text: #eceee6; --lab-secondary: #c5cdbd; --lab-muted: #aeb6a5;
+ --lab-line: #3a4335; --lab-border: #49513f; --lab-soft: #89957d;
+ --lab-filter-hover: #111410; --lab-panel: #111410; --lab-hover: #242b20; --lab-media: #222820;
+ --lab-control: #d8e2cb; --lab-control-ink: #161916; --lab-control-hover: #eceee6;
+ --lab-focus: #cfddbb; --lab-logo-filter: invert(1); --lab-color-scheme: dark;
+ --lab-grid-ink: #b2b6ab; --lab-trace-pink: #b45e86; --lab-trace-violet: #7c65bd; --lab-trace-aqua: #459d99; --lab-success: #8cd6ad; --lab-error: #ef9a9a;
+}
+html[data-color-mode='light'] .home-lab-shell {
+ --lab-background: #fff; --lab-background-rgb: 255 255 255;
+ --lab-text: #111; --lab-secondary: #444942; --lab-muted: #626660;
+ --lab-line: #d9dcd6; --lab-border: #bcc2b6; --lab-soft: #6c7367;
+ --lab-filter-hover: #fff; --lab-panel: #f4f5f2; --lab-hover: #e8ece3; --lab-media: #eff1ed;
+ --lab-control: #20251c; --lab-control-ink: #fff; --lab-control-hover: #3a4335;
+ --lab-focus: #596d4e; --lab-logo-filter: none; --lab-color-scheme: light;
+ --lab-grid-ink: #515a4b; --lab-trace-pink: #d09bb5; --lab-trace-violet: #b2a3dc; --lab-trace-aqua: #8fc9c4; --lab-success: #197548; --lab-error: #b4232b;
+}
+.home-lab-shell[data-site-theme='immersive']{background:var(--lab-background);color:var(--lab-text);color-scheme:var(--lab-color-scheme);--immersive-canvas-width:1440px}
 body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
-.home-lab-shell[data-site-theme='immersive'] :is(main section,footer){background:#161916;border-color:var(--lab-line)}
+html[data-color-mode='light'] body:has(.home-lab-shell[data-site-theme='immersive']){background:#fff}
+.home-lab-shell[data-site-theme='immersive'] :is(main section,footer){background:var(--lab-background);border-color:var(--lab-line)}
 .home-lab-shell[data-site-theme='immersive'] :is(main section,footer)>.max-w-7xl{max-width:1440px}
 .home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(.text-zinc-950,.text-zinc-900,.text-black):not([data-home-artwork],[data-home-artwork] *){color:var(--lab-text)}
-.home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(.text-zinc-800,.text-zinc-700,.text-zinc-600):not([data-home-artwork],[data-home-artwork] *){color:#c5cdbd}
+.home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(.text-zinc-800,.text-zinc-700,.text-zinc-600):not([data-home-artwork],[data-home-artwork] *){color:var(--lab-secondary)}
 .home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(.text-zinc-500,.text-zinc-400):not([data-home-artwork],[data-home-artwork] *){color:var(--lab-muted)}
 .home-lab-shell[data-site-theme='immersive'] :is(main,footer) [class*='border-zinc-']:not([data-home-artwork],[data-home-artwork] *){border-color:var(--lab-line)}
-.home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(span.bg-white,.bg-zinc-200):not([data-home-artwork],[data-home-artwork] *){background:#242b20}
-.home-lab-shell[data-site-theme='immersive'] :is(main,footer) .bg-zinc-900:not([data-home-artwork],[data-home-artwork] *){background:#d4e1be}
-.home-lab-shell[data-site-theme='immersive'] footer img[src='/logo.svg']{filter:invert(1)}
+.home-lab-shell[data-site-theme='immersive'] :is(main,footer) :is(span.bg-white,.bg-zinc-200):not([data-home-artwork],[data-home-artwork] *){background:var(--lab-hover)}
+.home-lab-shell[data-site-theme='immersive'] :is(main,footer) .bg-zinc-900:not([data-home-artwork],[data-home-artwork] *){background:var(--lab-control)}
+.home-lab-shell[data-site-theme='immersive'] footer img[src='/logo.svg']{filter:var(--lab-logo-filter)}
 .home-lab-shell[data-site-theme='immersive'] .tools-marquee-logo{background:#f1f2ec;border-radius:6px;padding:7px}
-.home-lab-shell[data-site-theme='immersive'] :focus-visible{outline:2px solid #cfddbb;outline-offset:4px}
+.home-lab-shell[data-site-theme='immersive'] :focus-visible{outline:2px solid var(--lab-focus);outline-offset:4px}
 /* Header shares the same 1440px canvas and 48px inset as the immersive content. */
-.home-lab-shell[data-site-theme='immersive'] .site-header-surface{background:#161916}
-.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface{background:rgb(22 25 22 / 94%);border-color:#394132}
-.home-lab-shell[data-site-theme='immersive'] .site-header-shell::before{background:linear-gradient(to bottom,rgb(22 25 22 / 94%),rgb(22 25 22 / 0%))}
+.home-lab-shell[data-site-theme='immersive'] .site-header-surface{background:var(--lab-background)}
+.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface{background:rgb(var(--lab-background-rgb) / 94%);border-color:var(--lab-line)}
+.home-lab-shell[data-site-theme='immersive'] .site-header-shell::before{background:linear-gradient(to bottom,rgb(var(--lab-background-rgb) / 94%),rgb(var(--lab-background-rgb) / 0%))}
 .home-lab-shell[data-site-theme='immersive'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
 .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-inner{padding-inline:11px}
-.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-black,.text-zinc-950,.text-zinc-900,.text-zinc-800){color:#eceee6}
-.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-zinc-700,.text-zinc-600,.text-zinc-500,.text-zinc-400){color:#b0baa4}
-.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) .text-zinc-300{color:#78846d}
-.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) [class*='border-black']{border-color:#eceee6}
-.home-lab-shell[data-site-theme='immersive'] .site-header-nav-inactive:hover{color:#fff}
-.home-lab-shell[data-site-theme='immersive'] :is(.brand-logo-original,.brand-logo-writing,.site-mobile-menu-logo){filter:invert(1)}
-.home-lab-shell[data-site-theme='immersive'] .site-mobile-menu-toggle{color:#eceee6}
-.home-lab-shell[data-site-theme='immersive'] .site-mobile-menu-overlay>div{background:#161916;color:#eceee6}
-.home-lab-shell[data-site-theme='immersive'] .lab-version-switch{color:#89957d}
-.home-lab-shell[data-site-theme='immersive'] .lab-version-switch>span[data-active=true]{color:#eceee6}
-.home-lab-shell[data-site-theme='immersive'] .lab-version-switch button{border-color:#657456}
-.home-lab-shell[data-site-theme='immersive'] .lab-version-switch button>span{background:#cfddbb}
+.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-black,.text-zinc-950,.text-zinc-900,.text-zinc-800){color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-zinc-700,.text-zinc-600,.text-zinc-500,.text-zinc-400){color:var(--lab-secondary)}
+.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) .text-zinc-300{color:var(--lab-soft)}
+.home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) [class*='border-black']{border-color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] .site-header-nav-inactive:hover{color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] :is(.brand-logo-original,.brand-logo-writing,.site-mobile-menu-logo){filter:var(--lab-logo-filter)}
+.home-lab-shell[data-site-theme='immersive'] .site-mobile-menu-toggle{color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] .site-mobile-menu-overlay>div{background:var(--lab-background);color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] .lab-version-switch{color:var(--lab-soft)}
+.home-lab-shell[data-site-theme='immersive'] .lab-version-switch>span[data-active=true]{color:var(--lab-text)}
+.home-lab-shell[data-site-theme='immersive'] .lab-version-switch button{border-color:var(--lab-border)}
+.home-lab-shell[data-site-theme='immersive'] .lab-version-switch button>span{background:var(--lab-control)}
 @media(min-width:768px){
  .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface{width:calc(100% - 32px);max-width:1408px}
  .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px);padding-inline:31px}
@@ -38,20 +57,20 @@ body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
 /* Override the original floating-header canvas at rest as well as while scrolled. */
 .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
 .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 26px),1150px)}
-.home-lab-shell[data-site-theme='immersive'] main section.bg-white{background:#161916}
-.home-lab-shell[data-site-theme='immersive'] [data-home-artwork]{border-color:#3a4335}
+.home-lab-shell[data-site-theme='immersive'] main section.bg-white{background:var(--lab-background)}
+.home-lab-shell[data-site-theme='immersive'] [data-home-artwork]{border-color:var(--lab-line)}
 @media(min-width:768px){.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px)}}
-/* Keep the dark surface stable while the hero enters; retain only the scroll geometry transitions. */
+/* Keep the surface stable while the hero enters; retain only the scroll geometry transitions. */
 .home-lab-shell[data-site-theme='immersive'] .site-header-surface{transition-property:width,max-width,top,border-radius,border-color,box-shadow,backdrop-filter}
 
-/* Editorial pages keep the same dark canvas instead of the V1 illustration. */
+/* Editorial pages share the selected palette instead of the V1 illustration. */
 .home-lab-shell[data-site-theme='immersive'] .section-home-background::before { display: none; }
 .home-lab-shell[data-site-theme='immersive'] main [class*='divide-zinc-'] > * { border-color: var(--lab-line); }
-.home-lab-shell[data-site-theme='immersive'] main [class*='hover:bg-zinc-100']:hover { background: #242b20; }
-.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950 { background: #d8e2cb; color: #161916; }
-.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950:hover { background: #eceee6; color: #161916; }
-.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select) { background: #111410; color: var(--lab-text); border-color: #49513f; }
-.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea)::placeholder { color: #89957d; }
-.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select):focus { border-color: #cfddbb; }
-.home-lab-shell[data-site-theme='immersive'] main .text-emerald-700 { color: #8cd6ad; }
-.home-lab-shell[data-site-theme='immersive'] main .text-red-700 { color: #ef9a9a; }
+.home-lab-shell[data-site-theme='immersive'] main [class*='hover:bg-zinc-100']:hover { background: var(--lab-hover); }
+.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950 { background: var(--lab-control); color: var(--lab-control-ink); }
+.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950:hover { background: var(--lab-control-hover); color: var(--lab-control-ink); }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select) { background: var(--lab-panel); color: var(--lab-text); border-color: var(--lab-border); }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea)::placeholder { color: var(--lab-soft); }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select):focus { border-color: var(--lab-focus); }
+.home-lab-shell[data-site-theme='immersive'] main .text-emerald-700 { color: var(--lab-success); }
+.home-lab-shell[data-site-theme='immersive'] main .text-red-700 { color: var(--lab-error); }

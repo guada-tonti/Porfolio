@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import './PixelField.css';
+import { useColorMode } from './colorMode';
 
 const STEP = 9;
 const LIFETIME = 2200;
@@ -10,6 +11,7 @@ type Trace = { x: number; y: number; time: number };
 /** A static halftone field with short-lived, grid-aligned pointer impulses. */
 export function PixelField({ viewport = false }: { viewport?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const mode = useColorMode();
 
   useEffect(() => {
     const canvas = ref.current;
@@ -17,6 +19,10 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
     const surface = viewport ? canvas?.parentElement : host;
     const ctx = canvas?.getContext('2d', { alpha: true });
     if (!canvas || !host || !surface || !ctx) return;
+    const palette = getComputedStyle(canvas);
+    const pink = palette.getPropertyValue('--lab-trace-pink').trim() || '#b45e86';
+    const violet = palette.getPropertyValue('--lab-trace-violet').trim() || '#7c65bd';
+    const aqua = palette.getPropertyValue('--lab-trace-aqua').trim() || '#459d99';
     const background = document.createElement('canvas');
     const ink = background.getContext('2d');
     if (!ink) return;
@@ -72,9 +78,9 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
       // Muted relatives of the logo's pink, violet and aqua hover colors.
       const anchor = last ?? trace[trace.length - 1];
       const tint = ctx.createLinearGradient(anchor.x - 100, anchor.y - 40, anchor.x + 100, anchor.y + 40);
-      tint.addColorStop(0, '#b45e86');
-      tint.addColorStop(0.48, '#7c65bd');
-      tint.addColorStop(1, '#459d99');
+      tint.addColorStop(0, pink);
+      tint.addColorStop(0.48, violet);
+      tint.addColorStop(1, aqua);
       ctx.fillStyle = tint;
       ctx.strokeStyle = tint;
       ctx.lineWidth = 0.75;
@@ -107,7 +113,8 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       ink.setTransform(ratio, 0, 0, ratio, 0, 0);
       ink.clearRect(0, 0, width, height);
-      ink.fillStyle = '#b2b6ab'; ink.strokeStyle = '#b2b6ab'; ink.lineWidth = 0.6;
+      const gridInk = getComputedStyle(canvas).getPropertyValue('--lab-grid-ink').trim() || '#b2b6ab';
+      ink.fillStyle = gridInk; ink.strokeStyle = gridInk; ink.lineWidth = 0.6;
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < columns; col++) {
           const x = col * STEP + STEP / 2;
@@ -158,7 +165,7 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
       observer.disconnect(); visibility.disconnect(); abort.abort();
       reduced.removeEventListener('change', stop); fine.removeEventListener('change', stop);
     };
-  }, [viewport]);
+  }, [viewport, mode]);
 
   return <div className="pixel-field" aria-hidden="true"><canvas ref={ref} /></div>;
 }

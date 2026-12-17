@@ -92,7 +92,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
             <div className="work-card-style-switch" role="group" aria-label={es ? 'Estilo de las tarjetas' : 'Card style'}>
               <span data-active={!cardBackground}>{es ? 'Sin fondo' : 'Plain'}</span>
               <button type="button" role="switch" aria-checked={cardBackground}
-                aria-label={es ? 'Fondo oscuro en las tarjetas' : 'Dark card backgrounds'}
+                aria-label={es ? 'Fondo en las tarjetas' : 'Card backgrounds'}
                 onClick={() => setCardBackground(value => !value)}>
                 <span aria-hidden="true" />
               </button>

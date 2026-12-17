@@ -133,7 +133,7 @@
 .site-mobile-menu-toggle::-webkit-details-marker { display: none; }
 .site-mobile-menu[open] .site-mobile-menu-toggle { visibility: hidden; }
 body:has(.site-mobile-menu[open]) { overflow: hidden; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   body:has(.site-mobile-menu[open]) { overflow: auto; }
 }
 
@@ -142,7 +142,7 @@ body:has(.site-mobile-menu[open]) { overflow: hidden; }
 .site-mobile-menu-overlay:target { display: flex; }
 body:has(.site-mobile-menu-overlay:target) { overflow: hidden; }
 .site-mobile-menu:has(+ .site-mobile-menu-overlay:target) .site-mobile-menu-toggle { visibility: hidden; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .site-mobile-menu[open] + .site-mobile-menu-overlay,
   .site-mobile-menu-overlay:target { display: none; }
   body:has(.site-mobile-menu-overlay:target) { overflow: auto; }
@@ -217,4 +217,9 @@ body:has(.site-mobile-menu-overlay:target) { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .brand-logo[data-writing] .brand-logo-color { visibility: visible; }
+}
+
+/* Leave room for the color-mode control before exposing the full desktop nav. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-mobile-menu-toggle, .site-mobile-menu-close { right: 48px; }
 }

@@ -2,6 +2,7 @@
 
 import './Header.css';
 import { BrandLogo } from './BrandLogo';
+import { ColorModeSwitch } from '@/components/hero-lab/ColorModeSwitch';
 import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import Link from 'next/link';
@@ -128,7 +129,7 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
         {/* Center: Mathematically Centered Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-[11px] font-medium tracking-wider text-zinc-800"
+          className="hidden lg:flex items-center gap-7 text-[11px] font-medium tracking-wider text-zinc-800"
         >
           {navItems.map((item) => {
             const isActive = pathname ? pathname === item.href || pathname.startsWith(`${item.href}/`) : false;
@@ -149,7 +150,8 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
         </nav>
 
         {/* Right: Language selector EN / ES */}
-        <div className="flex-1 flex items-center justify-end gap-1.5 text-[11px] font-medium tracking-wider text-zinc-700">
+        <div className="site-header-controls flex-1 flex items-center justify-end gap-1.5 text-[11px] font-medium tracking-wider text-zinc-700">
+          <ColorModeSwitch locale={currentLocale} />
           {localEditionControl}
           <Link
             href={getLocalizedPath('en')}
@@ -188,7 +190,7 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
           >
             ES
           </Link>
-          <span className="md:hidden ml-3 h-10 w-10 shrink-0" aria-hidden="true" />
+          <span className="lg:hidden ml-3 h-10 w-10 shrink-0" aria-hidden="true" />
         </div>
       </div>
 
@@ -196,7 +198,7 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
       </div>
       </div>
     </header>
-    <details ref={mobileMenu} className="site-mobile-menu group/mobile md:hidden" onKeyDown={event => { if (event.key === 'Escape') closeMenu(); }}>
+    <details ref={mobileMenu} className="site-mobile-menu group/mobile lg:hidden" onKeyDown={event => { if (event.key === 'Escape') closeMenu(); }}>
       <summary aria-label={currentLocale === 'es' ? 'Abrir o cerrar menú' : 'Open or close menu'} className="site-mobile-menu-toggle list-none flex h-10 w-10 items-center justify-center rounded-sm text-zinc-800 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2">
         <Menu className="h-5 w-5 group-open/mobile:hidden" strokeWidth={1.5} aria-hidden="true" />
         <X className="hidden h-5 w-5 group-open/mobile:block" strokeWidth={1.5} aria-hidden="true" />
