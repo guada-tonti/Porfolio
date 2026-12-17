@@ -1,4 +1,4 @@
-/* V2 shares the immersive theme between its home and project catalog. */
+/* The V2 top-level pages share the home’s dark palette and wide header. */
 .home-lab-shell[data-site-theme='immersive']{background:#161916;color:#eceee6;color-scheme:dark;--immersive-canvas-width:1440px;--lab-text:#eceee6;--lab-muted:#aeb6a5;--lab-line:#3a4335}
 body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
 .home-lab-shell[data-site-theme='immersive'] :is(main section,footer){background:#161916;border-color:var(--lab-line)}
@@ -43,3 +43,15 @@ body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
 @media(min-width:768px){.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px)}}
 /* Keep the dark surface stable while the hero enters; retain only the scroll geometry transitions. */
 .home-lab-shell[data-site-theme='immersive'] .site-header-surface{transition-property:width,max-width,top,border-radius,border-color,box-shadow,backdrop-filter}
+
+/* Editorial pages keep the same dark canvas instead of the V1 illustration. */
+.home-lab-shell[data-site-theme='immersive'] .section-home-background::before { display: none; }
+.home-lab-shell[data-site-theme='immersive'] main [class*='divide-zinc-'] > * { border-color: var(--lab-line); }
+.home-lab-shell[data-site-theme='immersive'] main [class*='hover:bg-zinc-100']:hover { background: #242b20; }
+.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950 { background: #d8e2cb; color: #161916; }
+.home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950:hover { background: #eceee6; color: #161916; }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select) { background: #111410; color: var(--lab-text); border-color: #49513f; }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea)::placeholder { color: #89957d; }
+.home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select):focus { border-color: #cfddbb; }
+.home-lab-shell[data-site-theme='immersive'] main .text-emerald-700 { color: #8cd6ad; }
+.home-lab-shell[data-site-theme='immersive'] main .text-red-700 { color: #ef9a9a; }
