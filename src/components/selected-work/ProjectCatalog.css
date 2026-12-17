@@ -70,6 +70,7 @@
 .work-filter-tags button span { font: 9px var(--font-geist-mono), monospace; opacity: .6; }
 .work-filter-tags button[aria-pressed='true'] { background: #d8e2cb; border-color: #d8e2cb; color: #161916; }
 .work-filter-tags button:hover { border-color: #aeb6a5; color: #eceee6; }
+.work-filter-tags button:not([aria-pressed='true']):hover { background: #111410; }
 .work-filter-tags button[aria-pressed='true']:hover { color: #161916; }
 .work-filter-toggle { display: none; }
 .work-filter-reset {
