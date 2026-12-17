@@ -6,7 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { KampusPreview } from './KampusPreview';
-import { CaseLink, ProjectImage, Role, Signature } from './Shared';
+import { CaseLink, ProjectImage, Signature } from './Shared';
 import type { LabProps, LabProject } from './types';
 
 type Direction = -1 | 1;
@@ -54,10 +54,10 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     <PixelField />
     <div className="immersive-intro">
       <div>
-        <Role locale={locale} />
+        <p className="lab-role">WORKING WORLDWIDE FROM BUENOS AIRES, ARGENTINA</p>
         <h1>
-          <span className="immersive-title-line"><span>{es ? 'Contratame, no te vas a arrepentir' : 'hire me, I am a good designer'}</span></span>{' '}
-          <span className="immersive-title-line"><span><em>{es ? 'De Buenos Aires para el mundo' : 'from Buenos Aires to the world'}</em></span></span>
+          <span className="immersive-title-line"><span>Senior UX/UI &amp; Visual Designer</span></span>{' '}
+          <span className="immersive-title-line"><span><em>AI-fluent</em></span></span>
         </h1>
       </div>
       <div className="immersive-controls-wrap">
