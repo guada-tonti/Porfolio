@@ -42,6 +42,7 @@ function WorkProject({ project, locale, first }: { project: CatalogProject; loca
 function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [cardBackground, setCardBackground] = useState(true);
   const [entering, setEntering] = useState(true);
   useEffect(() => {
     // Finish the entry once; changing filters or moving focus must not replay it.
@@ -69,7 +70,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
     <PixelField viewport />
-    <div className="work-catalog" data-entering={entering} onPointerDownCapture={() => setEntering(false)} onFocusCapture={() => setEntering(false)}>
+    <div className="work-catalog" data-entering={entering} data-card-background={cardBackground} onPointerDownCapture={() => setEntering(false)} onFocusCapture={() => setEntering(false)}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>
         <h1 id="work-catalog-title"><span className="immersive-title-line"><span>Work &amp;</span></span>{' '}<span className="immersive-title-line"><span><em>projects</em></span></span></h1>
@@ -87,6 +88,15 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
               {catalogCategories.map(tag => <button key={tag.id} type="button" aria-pressed={selectedCategory === tag.id} onClick={() => selectCategory(tag.id)}>
                 {tag.label[currentLocale]}<span>{countCategory(orderedCatalogProjects, filters, tag.id)}</span>
               </button>)}
+            </div>
+            <div className="work-card-style-switch" role="group" aria-label={es ? 'Estilo de las tarjetas' : 'Card style'}>
+              <span data-active={!cardBackground}>{es ? 'Sin fondo' : 'Plain'}</span>
+              <button type="button" role="switch" aria-checked={cardBackground}
+                aria-label={es ? 'Fondo oscuro en las tarjetas' : 'Dark card backgrounds'}
+                onClick={() => setCardBackground(value => !value)}>
+                <span aria-hidden="true" />
+              </button>
+              <span data-active={cardBackground}>{es ? 'Con fondo' : 'With background'}</span>
             </div>
           </fieldset>
           <fieldset className="work-filter-group">
