@@ -6,42 +6,47 @@ import importedCovers from '@/data/behanceImportedCovers.json';
 import Image from 'next/image';
 import { SaturnOVThumbnail, GuitarraVisualThumbnail } from './ProjectThumbnails';
 
-export function CatalogThumb({ id, title }: { id: string; title: string }) {
+export function CatalogThumb({ id, title, sizes = '(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw', loading = 'lazy' }: {
+  id: string;
+  title: string;
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+}) {
   const cover = ({ ...behanceCovers, ...importedCovers } as Record<string, { src: string; width: number; height: number }>)[id];
-  if (cover) return <Image src={cover.src} alt={title} width={cover.width} height={cover.height} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover" />;
+  if (cover) return <Image loading={loading} src={cover.src} alt={title} width={cover.width} height={cover.height} sizes={sizes} className="w-full h-full object-cover" />;
   switch (id) {
     case 'product-drop':
-      return <Image src="/images/projects/product-drop/hero.webp" alt={title} width={2048} height={1114}
-        sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="h-full w-full object-cover" />;
+      return <Image loading={loading} src="/images/projects/product-drop/hero.webp" alt={title} width={2048} height={1114}
+        sizes={sizes} className="h-full w-full object-cover" />;
     case 'world-environment-day':
       return (
-        <Image src="/images/projects/world-environment-day-hero-cool.png" alt={title}
-          width={1613} height={975} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw"
+        <Image loading={loading} src="/images/projects/world-environment-day-hero-cool.png" alt={title}
+          width={1613} height={975} sizes={sizes}
           className="h-full w-full bg-zinc-100 object-contain" />
       );
 
     case 'gig-flyers':
-      return <Image src="/images/projects/gig-flyers/quinto-sueno.png" alt={title} width={1651} height={2184} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-contain bg-[#26112e]" />;
+      return <Image loading={loading} src="/images/projects/gig-flyers/quinto-sueno.png" alt={title} width={1651} height={2184} sizes={sizes} className="w-full h-full object-contain bg-[#26112e]" />;
     case 'poap-moments-redesign':
-      return <Image src="/images/projects/poap-moments-portada.png" alt={title} width={1404} height={881} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover bg-white" />;
+      return <Image loading={loading} src="/images/projects/poap-moments-portada.png" alt={title} width={1404} height={881} sizes={sizes} className="w-full h-full object-cover bg-white" />;
     case 'philatelist':
       return (
-        <Image
+        <Image loading={loading}
           src="/images/projects/philatelist-portada.png"
           alt={title}
           width={2996}
           height={1638}
-          sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           className="w-full h-full object-contain bg-[#f5f1e8]"
         />
       );
     case 'remera-chenziqiang-argentina':
       return (
-        <Image
+        <Image loading={loading}
           src="/images/projects/remera-chenziqiang-argentina-portada.png"
           alt={title}
           fill
-          sizes="(min-width: 1280px) 373px, (min-width: 1024px) calc((100vw - 160px) / 3), (min-width: 768px) calc((100vw - 128px) / 2), calc(100vw - 48px)"
+          sizes={sizes}
           className="object-cover bg-[#303030]"
         />
       );
@@ -49,16 +54,16 @@ export function CatalogThumb({ id, title }: { id: string; title: string }) {
       return <GuitarraVisualThumbnail />;
 
     case 'bigotes':
-      return <Image src="/images/projects/bigotes-cover-mockup-v3.jpg" alt={title} width={1556} height={992} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover" />;
+      return <Image loading={loading} src="/images/projects/bigotes-cover-mockup-v3.jpg" alt={title} width={1556} height={992} sizes={sizes} className="w-full h-full object-cover" />;
 
     case 'health-clarity':
       return (
-        <Image
+        <Image loading={loading}
           src="/images/projects/health-clarity-portada.png"
           alt={title}
           width={3016}
           height={1640}
-          sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           className="w-full h-full object-contain bg-[#faf9f7]"
         />
       );
@@ -116,7 +121,7 @@ export function CatalogThumb({ id, title }: { id: string; title: string }) {
       );
 
     case 'goal-scream-challenge':
-      return <Image src="/images/projects/goal-scream-challenge/cover-event.webp" alt={title} width={1447} height={1087} sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw" className="w-full h-full object-cover object-top bg-[#020915]" />;
+      return <Image loading={loading} src="/images/projects/goal-scream-challenge/cover-event.webp" alt={title} width={1447} height={1087} sizes={sizes} className="w-full h-full object-cover object-top bg-[#020915]" />;
 
     case 'ecosistema-colaborativo':
       return (
@@ -140,12 +145,12 @@ export function CatalogThumb({ id, title }: { id: string; title: string }) {
 
     case 'flete-express':
       return (
-        <Image
+        <Image loading={loading}
           src="/images/projects/flete-express-portada-puzzle.png"
           alt={title}
           width={1498}
           height={1050}
-          sizes="(min-width: 1280px) 373px, (min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           className="w-full h-full object-contain bg-[#24292f]"
         />
       );
