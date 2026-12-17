@@ -82,6 +82,16 @@ export default async function LearningArticlePage({ params }: Props) {
                 ))}
               </div>
               {section.softwareDiagram && <SoftwareDiagram kind={section.softwareDiagram} locale={locale} />}
+              {section.references && (
+                <details className="mt-5 text-xs leading-relaxed text-zinc-500" style={{ fontFamily: 'Arial, sans-serif' }}>
+                  <summary className="cursor-pointer underline underline-offset-4">{es ? 'Fuentes de esta sección' : 'Section sources'}</summary>
+                  <ul className="mt-3 space-y-2">
+                    {section.references.map(reference => (
+                      <li key={reference.url}><a className="underline underline-offset-4" href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title[locale]}</a></li>
+                    ))}
+                  </ul>
+                </details>
+              )}
               {section.workflow && (
                 <div className="space-y-6 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
                   <p className="text-xs text-zinc-500">{es ? 'Herramientas' : 'Tools'}: {section.workflow.tools}</p>

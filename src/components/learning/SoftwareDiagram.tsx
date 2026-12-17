@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import type { LearningSection } from '@/data/learning';
 import type { Locale } from '@/data/types';
 
-type IconKind = 'folder' | 'browser' | 'server' | 'computer' | 'person' | 'globe';
+type IconKind = 'folder' | 'browser' | 'server' | 'computer' | 'person' | 'globe' | 'database';
 
 // Shared shapes keep computers, browsers and servers recognizable across diagrams.
 function Drawing({ kind, className = '' }: { kind: IconKind; className?: string }) {
@@ -27,6 +27,11 @@ function Drawing({ kind, className = '' }: { kind: IconKind; className?: string 
     </>}
     {kind === 'server' && <>
       {[10,35,60].map(y=><g key={y}><rect x="23" y={y} width="74" height="21" rx="5" fill="#f5f1fa" /><path d={`M34 ${y+10}h31`} /><circle cx="85" cy={y+10} r="2" /></g>)}
+    </>}
+    {kind === 'database' && <>
+      <path d="M25 22v46c0 8 16 14 35 14s35-6 35-14V22" fill="#f5f1fa" />
+      <ellipse cx="60" cy="22" rx="35" ry="14" />
+      <path d="M25 44c0 8 16 14 35 14s35-6 35-14M25 66c0 8 16 14 35 14s35-6 35-14" />
     </>}
     {kind === 'person' && <>
       <circle cx="43" cy="24" r="12" /><path d="M24 77V60c0-18 39-18 39 0v17" fill="#f5f1fa" />
@@ -125,6 +130,112 @@ export function SoftwareDiagram({ kind, locale }: { kind: NonNullable<LearningSe
       ].map(([title,detail,icon],i)=><li key={title} className="relative"><p className="mb-1 text-center text-xs text-zinc-400">0{i+1}<span aria-hidden="true">{i < 3 ? ' →' : ''}</span></p><Node icon={icon as IconKind} title={title} detail={detail} /></li>)}
     </ol>
   </Figure>;
+  if (kind === 'platform-roles') return <Figure caption={es ? 'Tres responsabilidades distintas que podemos combinar en una aplicación.' : 'Three different responsibilities we can bring together in one app.'}>
+    <div className="grid grid-cols-1 gap-6 min-[480px]:grid-cols-3 min-[480px]:gap-4">
+      <Node icon="folder" title="GitHub" detail={es ? 'Código e historial del proyecto' : 'Project code and version history'} />
+      <Node icon="server" title="Vercel" detail={es ? 'Publicación y ejecución de la app' : 'App deployment and hosting'} />
+      <Node icon="database" title="Supabase" detail={es ? 'Datos, usuarios y sesiones' : 'Data, users and sessions'} />
+    </div>
+  </Figure>;
+  if (kind === 'platform-connections') return <Figure caption={es ? 'Arriba viaja el código para publicar una versión. Abajo viajan las solicitudes y los datos durante el uso de la app.' : 'The top flow moves code into a deployment. The bottom flow moves requests and data while someone uses the app.'}>
+    <div className="space-y-8">
+      <div>
+        <p className="mb-4 text-sm font-bold">{es ? '01 · Publicar un cambio' : '01 · Publish a change'}</p>
+        <Flow>
+          <Node icon="folder" title="GitHub" detail={es ? 'Recibe nuestro push' : 'Receives our push'} />
+          <Arrow label={es ? 'Build y despliegue' : 'Build and deploy'} />
+          <Node icon="server" title="Vercel" detail={es ? 'Nueva versión disponible' : 'New version available'} />
+        </Flow>
+      </div>
+      <div>
+        <p className="mb-4 text-sm font-bold">{es ? '02 · Consultar los favoritos' : '02 · Load saved favourites'}</p>
+        <div className="grid grid-cols-1 items-start gap-3 min-[640px]:grid-cols-[1fr_48px_1fr_48px_1fr] min-[640px]:gap-2">
+          <Node icon="browser" title={es ? 'Navegador' : 'Browser'} detail={es ? 'Interfaz que usa la persona' : 'The interface someone uses'} />
+          <div className="flex justify-center self-center text-xl text-zinc-400" aria-hidden="true"><span className="min-[640px]:hidden">↕</span><span className="hidden min-[640px]:inline">⇄</span></div>
+          <Node icon="server" title={es ? 'App en Vercel' : 'App on Vercel'} detail={es ? 'Backend que procesa la solicitud' : 'Backend handling the request'} />
+          <div className="flex justify-center self-center text-xl text-zinc-400" aria-hidden="true"><span className="min-[640px]:hidden">↕</span><span className="hidden min-[640px]:inline">⇄</span></div>
+          <Node icon="database" title="Supabase" detail={es ? 'Base de datos y permisos del usuario' : 'Database and user permissions'} />
+        </div>
+      </div>
+    </div>
+  </Figure>;
+  if (kind === 'google-login') {
+    const steps = es ? [
+      {
+        title: 'La persona elige «Continuar con Google»',
+        route: 'Navegador → Supabase Auth → Google',
+        text: 'La app inicia el login con Supabase Auth, que redirige el navegador a Google. Allí la persona elige su cuenta y autoriza el acceso solicitado. Si tiene que escribir su contraseña, lo hace en Google.'
+      },
+      {
+        title: 'Google devuelve una respuesta a Supabase',
+        route: 'Google → Supabase Auth · a través del navegador',
+        text: 'Google envía un código de autorización a la dirección de retorno de Supabase. Supabase lo intercambia con Google, verifica la identidad y vincula o crea el usuario correspondiente.'
+      },
+      {
+        title: 'Supabase devuelve el navegador a nuestra app',
+        route: 'Supabase Auth → App en Vercel · a través del navegador',
+        text: 'El navegador llega a la ruta de retorno de nuestra aplicación con un código de Supabase. Es un código diferente del que Google le entregó antes a Supabase.'
+      },
+      {
+        title: 'Nuestra app obtiene su sesión',
+        route: 'App en Vercel ⇄ Supabase Auth',
+        text: 'El código de esa ruta se ejecuta en Vercel e intercambia el código recibido por una sesión con Supabase Auth. La sesión incluye tokens: credenciales que permiten acreditar el acceso, sin usar la contraseña de Google.'
+      },
+      {
+        title: 'El navegador conserva la sesión',
+        route: 'App en Vercel → Navegador',
+        text: 'En esta implementación, la app guarda la sesión en cookies: pequeños datos que el navegador conserva para este sitio. El navegador las envía en las siguientes solicitudes a nuestra app; el servidor valida la identidad antes de responder con contenido privado.'
+      },
+      {
+        title: 'La persona puede consultar sus favoritos',
+        route: 'App en Vercel ⇄ Base de datos de Supabase',
+        text: 'Nuestro backend consulta los favoritos usando la identidad del usuario. Configuramos permisos por fila, conocidos como RLS, para que cada persona pueda acceder a sus propios registros. La app recibe los datos y los muestra en el navegador.'
+      }
+    ] : [
+      {
+        title: 'Someone chooses “Continue with Google”',
+        route: 'Browser → Supabase Auth → Google',
+        text: 'The app starts sign-in through Supabase Auth, which redirects the browser to Google. The person chooses an account and approves the requested access. If they need to enter a password, they do so on Google.'
+      },
+      {
+        title: 'Google sends a response back to Supabase',
+        route: 'Google → Supabase Auth · via the browser',
+        text: 'Google sends an authorization code to Supabase’s callback address. Supabase exchanges it with Google, verifies the identity and links or creates the corresponding user.'
+      },
+      {
+        title: 'Supabase sends the browser back to our app',
+        route: 'Supabase Auth → App on Vercel · via the browser',
+        text: 'The browser reaches our app’s callback route with a Supabase code. This is a different code from the one Google sent to Supabase earlier.'
+      },
+      {
+        title: 'Our app gets its own session',
+        route: 'App on Vercel ⇄ Supabase Auth',
+        text: 'Our callback code runs on Vercel and exchanges the code it received for a session with Supabase Auth. The session includes tokens: credentials that establish access without using the person’s Google password.'
+      },
+      {
+        title: 'The browser keeps the session',
+        route: 'App on Vercel → Browser',
+        text: 'In this setup, the app stores the session in cookies: small pieces of data the browser keeps for this site. The browser sends them with subsequent requests to our app; the server verifies the user’s identity before returning private content.'
+      },
+      {
+        title: 'The person can load their saved favourites',
+        route: 'App on Vercel ⇄ Supabase database',
+        text: 'Our backend queries favourites using the signed-in user’s identity. We configure Row Level Security, or RLS, so each person can access their own records. The app receives the data and displays it in the browser.'
+      }
+    ];
+    return <Figure caption={es ? 'Autenticación es comprobar quién es la persona. Autorización es decidir a qué puede acceder. Iniciar sesión no da permiso para leer todos los datos. GitHub no participa en este recorrido.' : 'Authentication checks who someone is. Authorization determines what they can access. Signing in doesn’t grant access to everyone’s data. GitHub isn’t part of this flow.'}>
+      <ol className="divide-y divide-zinc-200/70">
+        {steps.map((step, index) => <li key={step.title} className="flex gap-3 py-5 first:pt-0 sm:gap-5">
+          <span aria-hidden="true" className="w-5 shrink-0 pt-0.5 font-mono text-xs text-zinc-400">0{index + 1}</span>
+          <div className="min-w-0">
+            <h3 className="text-sm font-bold leading-relaxed">{step.title}</h3>
+            <p className="mt-1 text-xs leading-relaxed text-zinc-500">{step.route}</p>
+            <p className="mt-2 text-sm leading-relaxed">{step.text}</p>
+          </div>
+        </li>)}
+      </ol>
+    </Figure>;
+  }
   return <><Figure caption={es ? 'El ciclo se repite con cada mejora. El repositorio es opcional y guardar código no equivale a publicar la aplicación.' : 'The cycle repeats with each improvement. A repository is optional, and saving code is different from publishing the app.'}>
     <ol className="space-y-0">
       {[

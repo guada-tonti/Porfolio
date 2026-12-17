@@ -21,7 +21,8 @@ export interface LearningSection {
     steps: { instruction: Localized<string>; prompt: Localized<string>; image?: { src: string; alt: Localized<string>; width: number; height: number }; afterImage?: Localized<string> }[];
   };
   illustratedGroups?: { start: number; end: number; cropTopPercent?: number; cropBottomPercent?: number; image: { src: string; alt: Localized<string>; width: number; height: number } }[];
-  softwareDiagram?: 'project' | 'access' | 'request' | 'ports' | 'hosting' | 'environments' | 'overview';
+  softwareDiagram?: 'project' | 'access' | 'request' | 'ports' | 'hosting' | 'environments' | 'platform-roles' | 'platform-connections' | 'google-login' | 'overview';
+  references?: { title: Localized<string>; url: string }[];
   modelGroupsVerifiedOn?: string;
   paragraphLists?: Partial<Localized<Record<string, { label: string; text: string; emphasis?: string; image?: { src: string; alt: string; width: number; height: number } }[]>>>;
   emphasizedParagraphs?: Partial<Localized<number[]>>;
@@ -537,8 +538,8 @@ export const learningPaths: LearningPath[] = [
       {
         "slug": "software-development",
         "summary": {
-          "en": "From project files and localhost to hosting, domains and publishing a website.",
-          "es": "De los archivos y localhost al hosting, los dominios y la publicación de un sitio."
+          "en": "From project files and localhost to GitHub, Vercel and Supabase, with a Google sign-in walkthrough.",
+          "es": "De los archivos y localhost a GitHub, Vercel y Supabase, con un ejemplo de login con Google."
         },
         "title": {
           "en": "Understanding Software Development",

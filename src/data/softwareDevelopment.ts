@@ -265,6 +265,175 @@ export const softwareDevelopmentSections: LearningSection[] = [
     "softwareDiagram": "environments"
   },
   {
+    "id": "github-vercel-supabase",
+    "title": {
+      "es": "GitHub, Vercel y Supabase: qué hace cada uno",
+      "en": "GitHub, Vercel and Supabase: who does what?"
+    },
+    "paragraphs": {
+      "es": [
+        "Imaginemos una nueva función para nuestro portfolio: los visitantes pueden iniciar sesión y guardar sus proyectos favoritos. Para construirla, podríamos combinar estas tres herramientas, cada una con un papel diferente.",
+        "**GitHub guarda el código y su historia.** Allí alojamos el repositorio: los archivos del proyecto y sus cambios. Con Git, un commit registra un cambio en nuestra copia local; un push envía esos commits a GitHub. Esto nos permite compartir el trabajo y recuperar versiones anteriores. Los favoritos de los visitantes no se guardan en el repositorio.",
+        "**Vercel publica y ejecuta nuestra aplicación.** Prepara el proyecto para su publicación y entrega al navegador los archivos de la interfaz, el frontend. También puede ejecutar código del lado del servidor, el backend, para procesar solicitudes y comunicarse con otros servicios.",
+        "**Supabase aporta servicios de backend.** Incluye una base de datos PostgreSQL para guardar información, un servicio de autenticación llamado Auth para gestionar usuarios y sesiones, y almacenamiento de archivos. En este ejemplo, Auth nos ayuda con el login y la base de datos conserva los favoritos de cada persona. Tenemos que construir la función y configurar sus permisos: estas herramientas no lo resuelven por sí solas."
+      ],
+      "en": [
+        "Imagine adding a feature to our portfolio: visitors can sign in and save their favourite projects. We could build it with these three tools, each handling a different part of the job.",
+        "**GitHub keeps our code and its history.** It hosts the repository: the project files and a record of changes. With Git, a commit records a change locally; a push sends those commits to GitHub. We can share our work and recover earlier versions. Visitors’ saved favourites don’t belong in this repository.",
+        "**Vercel deploys and runs our app.** It builds the project for deployment and serves the interface files—the frontend—to the browser. It can also run server-side code, or backend logic, to handle requests and communicate with other services.",
+        "**Supabase provides backend services.** These include a PostgreSQL database, Auth for managing users and sessions, and file storage. In our example, Auth helps people sign in and the database stores their favourites. We still need to build the feature and configure its permissions; connecting these tools won’t do that work for us."
+      ]
+    },
+    "emphasizedParagraphs": {
+      "es": [
+        1,
+        2,
+        3
+      ],
+      "en": [
+        1,
+        2,
+        3
+      ]
+    },
+    "softwareDiagram": "platform-roles",
+    "references": [
+      {
+        "title": {
+          "es": "GitHub · Repositorios",
+          "en": "GitHub · Repositories"
+        },
+        "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+      },
+      {
+        "title": {
+          "es": "Vercel · Funciones de servidor",
+          "en": "Vercel · Server-side functions"
+        },
+        "url": "https://vercel.com/docs/functions"
+      },
+      {
+        "title": {
+          "es": "Supabase · Arquitectura y servicios",
+          "en": "Supabase · Architecture and services"
+        },
+        "url": "https://supabase.com/docs/guides/getting-started/architecture"
+      }
+    ]
+  },
+  {
+    "id": "platform-connections",
+    "title": {
+      "es": "Cómo se conectan estas herramientas",
+      "en": "How these tools work together"
+    },
+    "paragraphs": {
+      "es": [
+        "**Al publicar un cambio.** Editamos el código, guardamos los commits y hacemos push a GitHub. Si conectamos ese repositorio con Vercel, la integración puede detectar el cambio, preparar una nueva versión y desplegarla. Según la rama y la configuración del proyecto, el resultado puede ser una preview o una actualización de producción.",
+        "**Cuando alguien usa el sitio.** Su navegador recibe la interfaz desde Vercel. Si pide ver sus favoritos, en este ejemplo la solicitud llega a nuestro backend en Vercel. Ese código comprueba la identidad del usuario y consulta Supabase en su nombre; luego devuelve los datos para mostrarlos en la página. GitHub no interviene en esta consulta: su papel fue aportar el código que desplegamos.",
+        "**La conexión con Supabase se programa y se configura.** Nuestra aplicación necesita saber a qué proyecto de Supabase conectarse y con qué credenciales y permisos. Esos ajustes suelen definirse mediante variables de entorno. Conectar GitHub con Vercel no conecta automáticamente nuestra interfaz con la base de datos.",
+        "Este es un recorrido posible. También podemos comunicar el navegador directamente con las API de Supabase, siempre con los permisos correspondientes. Lo importante es distinguir el recorrido del código hasta su publicación del recorrido de las solicitudes y los datos cuando usamos la aplicación."
+      ],
+      "en": [
+        "**When we publish a change.** We edit the code, commit our changes and push them to GitHub. Once the repository is connected to Vercel, the integration can detect the update, build a new version and deploy it. The branch and project settings determine whether that produces a preview or updates production.",
+        "**When someone uses the site.** Their browser gets the interface from Vercel. In this example, a request to view saved favourites goes to our backend running on Vercel. That code verifies the user’s identity and queries Supabase on their behalf, then returns the data to display. GitHub isn’t involved in that request; it supplied the code we deployed.",
+        "**Connecting to Supabase takes code and configuration.** The app needs to know which Supabase project to use, along with the appropriate credentials and permissions. These settings are often provided through environment variables. Linking GitHub to Vercel doesn’t automatically wire our interface up to a database.",
+        "This is one possible setup. A browser can also call Supabase APIs directly, with the right access controls. The useful distinction is between the journey our code takes to get published and the requests and data that move between services while someone uses the app."
+      ]
+    },
+    "emphasizedParagraphs": {
+      "es": [
+        0,
+        1,
+        2
+      ],
+      "en": [
+        0,
+        1,
+        2
+      ]
+    },
+    "softwareDiagram": "platform-connections",
+    "references": [
+      {
+        "title": {
+          "es": "Vercel · Integración con GitHub",
+          "en": "Vercel · GitHub integration"
+        },
+        "url": "https://vercel.com/docs/git/vercel-for-github"
+      },
+      {
+        "title": {
+          "es": "Vercel · Variables de entorno",
+          "en": "Vercel · Environment variables"
+        },
+        "url": "https://vercel.com/docs/environment-variables"
+      },
+      {
+        "title": {
+          "es": "Supabase · API y permisos de acceso",
+          "en": "Supabase · API access controls"
+        },
+        "url": "https://supabase.com/docs/guides/api/securing-your-api"
+      }
+    ]
+  },
+  {
+    "id": "google-login",
+    "title": {
+      "es": "Un ejemplo: iniciar sesión con Google",
+      "en": "An example: signing in with Google"
+    },
+    "paragraphs": {
+      "es": [
+        "Sigamos con nuestro portfolio de ejemplo. Elegimos Supabase Auth para gestionar las sesiones y Google para confirmar la identidad de la persona. Configuramos el proveedor Google y las direcciones de retorno, llamadas callbacks, para que cada servicio sepa dónde continuar el proceso.",
+        "En este ejemplo, el navegador vuelve a una ruta de nuestro servidor, alojado en Vercel, para completar el login. Google confirma quién somos; Supabase Auth gestiona la sesión con la que entramos a nuestra app. Son funciones relacionadas, pero diferentes."
+      ],
+      "en": [
+        "Back to our example portfolio. We choose Supabase Auth to manage sessions and Google to verify people’s identities. We configure Google as a sign-in provider and set up the return addresses, or callbacks, so each service knows where to send the browser next.",
+        "In this example, the browser returns to a callback on our app’s server, hosted on Vercel, to complete sign-in. Google verifies who we are; Supabase Auth manages the session we use to access our app. Those are connected but distinct jobs."
+      ]
+    },
+    "softwareDiagram": "google-login",
+    "references": [
+      {
+        "title": {
+          "es": "Supabase · Login con Google",
+          "en": "Supabase · Sign in with Google"
+        },
+        "url": "https://supabase.com/docs/guides/auth/social-sign-in/auth-google"
+      },
+      {
+        "title": {
+          "es": "Google · Flujo de autorización para aplicaciones web",
+          "en": "Google · Authorization flow for web apps"
+        },
+        "url": "https://developers.google.com/identity/protocols/oauth2/web-server"
+      },
+      {
+        "title": {
+          "es": "Supabase · Intercambio de código y sesión con PKCE",
+          "en": "Supabase · PKCE code exchange and sessions"
+        },
+        "url": "https://supabase.com/docs/guides/auth/sessions/pkce-flow"
+      },
+      {
+        "title": {
+          "es": "Supabase · Sesiones del lado del servidor",
+          "en": "Supabase · Server-side sessions"
+        },
+        "url": "https://supabase.com/docs/guides/auth/server-side"
+      },
+      {
+        "title": {
+          "es": "Supabase · Permisos por fila (RLS)",
+          "en": "Supabase · Row Level Security"
+        },
+        "url": "https://supabase.com/docs/guides/database/postgres/row-level-security"
+      }
+    ]
+  },
+  {
     "id": "connecting-everything",
     "title": {
       "es": "Cómo se conecta todo",
@@ -276,14 +445,14 @@ export const softwareDevelopmentSections: LearningSection[] = [
         "Podemos guardar el código y su historial en un **repositorio**, por ejemplo en GitHub. Es una forma de conservar y compartir el trabajo; no significa que la aplicación ya esté publicada.",
         "Después desplegamos una versión en un servicio de hosting. Si primero creamos una preview, podemos compartirla, probarla y corregir problemas antes de pasar a producción. En proyectos pequeños, estos pasos pueden ser mucho más directos.",
         "Finalmente publicamos la versión para los visitantes y volvemos a comprobar que funcione. **Lo que vemos localmente y lo que está publicado son versiones que tenemos que mantener en sintonía**, no la misma pantalla conectada mágicamente.",
-        "GitHub, Vercel y las otras herramientas mencionadas son ejemplos, no requisitos universales. Entender qué papel cumple cada pieza nos ayuda a decidir qué necesitamos, pedir cambios con más claridad y reconocer qué está haciendo un agente cuando desarrolla con nosotros."
+        "GitHub, Vercel, Supabase y las otras herramientas mencionadas son ejemplos, no requisitos universales. Entender qué papel cumple cada pieza nos ayuda a decidir qué necesitamos, pedir cambios con más claridad y reconocer qué está haciendo un agente cuando desarrolla con nosotros."
       ],
       "en": [
         "Back to our portfolio. We start with a folder of files, change the code—ourselves or with a coding agent—and view the result in a browser through a local server.",
         "We can keep the code and its history in a **repository**, for example on GitHub. That helps us preserve and share the work; it doesn’t mean the app is already published.",
         "Next, we deploy a version to a hosting service. If we create a preview first, we can share it, test it and fix problems before releasing to production. Small projects may follow a much more direct route.",
         "Finally, we release the version for visitors and check it again. **The local and published sites are versions we need to keep in sync**, rather than one screen that updates everywhere automatically.",
-        "GitHub, Vercel and the other tools mentioned here are examples, not universal requirements. Understanding each piece’s role helps us choose what we need, ask for changes more clearly, and follow what an agent is doing as it builds with us."
+        "GitHub, Vercel, Supabase and the other tools mentioned here are examples, not universal requirements. Understanding each piece’s role helps us choose what we need, ask for changes more clearly, and follow what an agent is doing as it builds with us."
       ]
     },
     "emphasizedParagraphs": {
