@@ -66,7 +66,8 @@ const catalogProjects: CatalogProject[] = [
   },
   "disciplines": [
     "product-design",
-    "graphic-design"
+    "graphic-design",
+    "branding"
   ],
   "types": [
     "game"

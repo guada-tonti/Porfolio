@@ -16,7 +16,8 @@ export interface TagConfig {
 export const catalogTags = [
   // A. Disciplines
   { id: 'product-design', dimension: 'discipline', label: { en: 'Product Design', es: 'Product Design' }, background: '#E9DDFF', color: '#20202B', order: 0 },
-  { id: 'graphic-design', dimension: 'discipline', label: { en: 'Graphic Design', es: 'Diseño Gráfico' }, background: '#FFDCC5', color: '#20202B', order: 1 },
+  { id: 'branding', dimension: 'discipline', label: { en: 'Branding', es: 'Branding' }, background: '#FBD9E8', color: '#20202B', order: 1 },
+  { id: 'graphic-design', dimension: 'discipline', label: { en: 'Graphic Design', es: 'Diseño Gráfico' }, background: '#FFDCC5', color: '#20202B', order: 2 },
   { id: 'web-design', dimension: 'discipline', label: { en: 'Web Design', es: 'Web Design' }, background: '#FBD9E8', color: '#20202B', order: 2 },
   { id: 'illustration', dimension: 'discipline', label: { en: 'Illustration', es: 'Ilustración' }, background: '#FFF0B8', color: '#20202B', order: 3 },
   { id: 'creative-coding', dimension: 'discipline', label: { en: 'Creative Coding', es: 'Creative Coding' }, background: '#D5F5E8', color: '#20202B', order: 4 },
@@ -54,6 +55,7 @@ export type CategoryId = DisciplineId | ProjectTypeId;
 // Note: Per user request to unify Product Design and Web Design, we show Product Design and exclude web-design from main filter pills.
 const primaryCategoryFilterIds: CategoryId[] = [
   'product-design',
+  'branding',
   'graphic-design',
   'illustration',
   'creative-coding',
