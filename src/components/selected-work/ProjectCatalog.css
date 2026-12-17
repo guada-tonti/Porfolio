@@ -1,5 +1,10 @@
+/* A viewport-sized field keeps the long catalog lightweight and the sidebar sticky. */
+.work-catalog-surface { position: relative; isolation: isolate; width: 100%; max-width: var(--immersive-canvas-width, 1440px); margin-inline: auto; }
+.work-catalog-surface > .pixel-field { position: fixed; inset: 0; z-index: 0; width: 100%; max-width: var(--immersive-canvas-width, 1440px); margin-inline: auto; }
 /* A shared canvas with the V2 home; the document scrolls around the sticky index. */
 .work-catalog {
+  position: relative;
+  z-index: 1;
   --work-ink: #eceee6;
   --work-muted: #aeb6a5;
   --work-line: #3a4335;
@@ -8,7 +13,7 @@
   align-items: start;
   gap: 56px;
   width: 100%;
-  max-width: 1440px;
+  max-width: var(--immersive-canvas-width, 1440px);
   margin-inline: auto;
   padding: 40px 48px 96px;
   color: var(--work-ink);
@@ -102,7 +107,7 @@
   .work-catalog { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 32px; }
   .work-catalog-sidebar { position: static; max-height: none; overflow: visible; padding: 0; }
   .work-catalog h1 { margin: 18px 0 28px; }
-  .work-catalog h1 br { display: none; }
+  .work-catalog h1 .immersive-title-line { display: inline-block; vertical-align: top; }
   .work-filter-toggle { display: flex; justify-content: space-between; align-items: center; gap: 16px; width: 100%; min-height: 48px; border-top: 1px solid var(--work-line); border-bottom: 1px solid var(--work-line); color: var(--work-ink); text-align: left; font-size: 12px; cursor: pointer; }
   .work-filter-toggle > span { display: flex; align-items: center; gap: 10px; }
   .work-filter-toggle svg { transition: transform 180ms ease; }
@@ -130,4 +135,18 @@
 @media (prefers-reduced-motion: reduce) {
   .work-filter-tags button, .work-filter-toggle svg, .work-project-media > img, .work-project-arrow { transition: none; }
   a.work-project-link:hover .work-project-media > img, a.work-project-link:hover .work-project-arrow { transform: none; }
+}
+
+/* Same easing, durations and reveal order as the immersive home. */
+@media (prefers-reduced-motion: no-preference) {
+  .work-catalog[data-entering='true'] .work-catalog-eyebrow { animation: immersive-enter 850ms cubic-bezier(.22,1,.36,1) 40ms both; }
+  .work-catalog[data-entering='true'] h1 .immersive-title-line > span { animation: immersive-title-enter 1150ms cubic-bezier(.22,1,.36,1) 80ms both; }
+  .work-catalog[data-entering='true'] h1 .immersive-title-line:nth-of-type(2) > span { animation-delay: 160ms; }
+  .work-catalog[data-entering='true'] .work-filter-toggle { animation: immersive-controls-enter 1000ms cubic-bezier(.22,1,.36,1) 200ms both; }
+  .work-catalog[data-entering='true'] .work-filter-panel, .work-catalog[data-entering='true'] .work-filter-reset { animation: immersive-controls-enter 1100ms cubic-bezier(.22,1,.36,1) 420ms both; }
+  .work-catalog[data-entering='true'] .work-results-count { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both; }
+  .work-catalog[data-entering='true'] .work-project-media { animation: immersive-image-enter 1250ms cubic-bezier(.22,1,.36,1) 240ms both; }
+  .work-catalog[data-entering='true'] .work-project-caption { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both; }
+  .work-catalog[data-entering='true'] .work-project-list > li:nth-child(2) .work-project-media { animation-delay: 320ms; }
+  .work-catalog[data-entering='true'] .work-project-list > li:nth-child(2) .work-project-caption { animation-delay: 420ms; }
 }

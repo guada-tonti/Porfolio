@@ -1,20 +1,22 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import './PixelField.css';
 
 const STEP = 9;
 const LIFETIME = 2200;
 type Trace = { x: number; y: number; time: number };
 
 /** A static halftone field with short-lived, grid-aligned pointer impulses. */
-export function PixelField() {
+export function PixelField({ viewport = false }: { viewport?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = ref.current;
     const host = canvas?.closest('section');
+    const surface = viewport ? canvas?.parentElement : host;
     const ctx = canvas?.getContext('2d', { alpha: true });
-    if (!canvas || !host || !ctx) return;
+    if (!canvas || !host || !surface || !ctx) return;
     const background = document.createElement('canvas');
     const ink = background.getContext('2d');
     if (!ink) return;
@@ -24,7 +26,7 @@ export function PixelField() {
     const abort = new AbortController();
     let width = 0, height = 0, columns = 0, rows = 0;
     let ratio = 1;
-    let bounds = host.getBoundingClientRect();
+    let bounds = surface.getBoundingClientRect();
     let heat = new Float32Array(0);
     let trace: Trace[] = [];
     let frame = 0;
@@ -92,7 +94,7 @@ export function PixelField() {
       frame = requestAnimationFrame(render);
     };
     const resize = () => {
-      bounds = host.getBoundingClientRect();
+      bounds = surface.getBoundingClientRect();
       const nextWidth = Math.round(bounds.width);
       const nextHeight = Math.round(bounds.height);
       const nextRatio = Math.min(devicePixelRatio || 1, 1.5);
@@ -126,7 +128,7 @@ export function PixelField() {
     };
     const move = (event: PointerEvent) => {
       if (event.pointerType !== 'mouse' || reduced.matches || !fine.matches || !visible || document.hidden) return;
-      bounds = host.getBoundingClientRect();
+      bounds = surface.getBoundingClientRect();
       const point = { x: event.clientX - bounds.left, y: event.clientY - bounds.top, time: performance.now() };
       const distance = last ? Math.hypot(point.x - last.x, point.y - last.y) : 0;
       // Interpolate fast movement to make a continuous stroke, without an unbounded history.
@@ -139,7 +141,7 @@ export function PixelField() {
       if (!frame) frame = requestAnimationFrame(render);
     };
     const observer = new ResizeObserver(resize);
-    observer.observe(host);
+    observer.observe(surface);
     const visibility = new IntersectionObserver(entries => {
       visible = entries[0].isIntersecting;
       if (!visible) stop();
@@ -156,7 +158,7 @@ export function PixelField() {
       observer.disconnect(); visibility.disconnect(); abort.abort();
       reduced.removeEventListener('change', stop); fine.removeEventListener('change', stop);
     };
-  }, []);
+  }, [viewport]);
 
   return <div className="pixel-field" aria-hidden="true"><canvas ref={ref} /></div>;
 }

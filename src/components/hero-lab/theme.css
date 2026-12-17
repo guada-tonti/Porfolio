@@ -1,5 +1,5 @@
 /* V2 shares the immersive theme between its home and project catalog. */
-.home-lab-shell[data-site-theme='immersive']{background:#161916;color:#eceee6;color-scheme:dark;--lab-text:#eceee6;--lab-muted:#aeb6a5;--lab-line:#3a4335}
+.home-lab-shell[data-site-theme='immersive']{background:#161916;color:#eceee6;color-scheme:dark;--immersive-canvas-width:1440px;--lab-text:#eceee6;--lab-muted:#aeb6a5;--lab-line:#3a4335}
 body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
 .home-lab-shell[data-site-theme='immersive'] :is(main section,footer){background:#161916;border-color:var(--lab-line)}
 .home-lab-shell[data-site-theme='immersive'] :is(main section,footer)>.max-w-7xl{max-width:1440px}

@@ -3,6 +3,7 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import type { Locale } from '@/data/types';
 import './theme.css';
+import './ImmersiveEntrance.css';
 
 export function ExperimentalSurface({ locale, children }: { locale: Locale; children: ReactNode }) {
   const pathname = usePathname();

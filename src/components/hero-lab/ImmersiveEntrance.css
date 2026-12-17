@@ -1,0 +1,7 @@
+/* Shared entry primitives for the V2 home and project catalog. */
+.immersive-title-line{display:block;overflow:clip;padding-bottom:.15em;margin-bottom:-.15em}
+.immersive-title-line>span{display:block}
+@keyframes immersive-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@keyframes immersive-title-enter{from{transform:translateY(108%)}to{transform:translateY(0)}}
+@keyframes immersive-controls-enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes immersive-image-enter{from{opacity:0;clip-path:inset(3% 0 0 0);transform:translateY(12px)}to{opacity:1;clip-path:inset(0);transform:translateY(0)}}
