@@ -4,7 +4,7 @@ import './lab.css';
 import { useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { useColorMode } from './colorMode';
 import { KampusPreview } from './KampusPreview';
@@ -52,8 +52,8 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       </div>
       <div className="immersive-controls-wrap">
         <div className="immersive-hero-actions">
-          <Link href={`/${locale}/work`}>{es ? 'Ver trabajos' : 'View work'}</Link>
-          <Link href={`/${locale}/resume`}>{es ? 'Ver curriculum' : 'View resume'}</Link>
+          <Link href={`/${locale}/work`}>{es ? 'Ver trabajos' : 'View work'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href={`/${locale}/resume`}>{es ? 'Ver curriculum' : 'View resume'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
     </div>

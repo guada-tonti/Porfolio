@@ -65,7 +65,7 @@
 
 /* Primary destinations above the gallery; project navigation overlays the image. */
 .immersive-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-.immersive-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 18px; border: 1px solid var(--lab-border); font-size: 12px; white-space: nowrap; text-decoration: none; transition: background-color 180ms ease; }
+.immersive-hero-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 11px 18px; border: 1px solid var(--lab-border); font-size: 12px; white-space: nowrap; text-decoration: none; transition: background-color 180ms ease; }
 .immersive-hero-actions a:first-child { background: var(--lab-control); color: var(--lab-control-ink); border-color: var(--lab-control); }
 .immersive-hero-actions a:first-child:hover { background: var(--lab-control-hover); }
 .immersive-hero-actions a:last-child:hover { background: var(--lab-hover); }
