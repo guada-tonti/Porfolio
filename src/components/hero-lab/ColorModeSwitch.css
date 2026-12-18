@@ -14,6 +14,5 @@ html[data-color-mode='light'] .color-mode-switch-track svg:last-child { color: v
  .color-mode-switch-track { width: 46px; }
  .color-mode-switch-thumb { width: 18px; height: 18px; top: 4px; transform: translateX(19px); }
  html[data-color-mode='light'] .color-mode-switch-thumb { transform: translateX(0); }
- .site-header-controls .portfolio-editions { gap: 6px; margin-right: 4px; }
 }
 @media(prefers-reduced-motion: reduce) { .color-mode-switch-thumb { transition: none; } }

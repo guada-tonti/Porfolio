@@ -12,10 +12,9 @@ import { dictionaries } from '@/data/content';
 
 interface HeaderProps {
   currentLocale: Locale;
-  localEditionControl?: React.ReactNode;
 }
 
-export function Header({ currentLocale, localEditionControl }: HeaderProps) {
+export function Header({ currentLocale }: HeaderProps) {
   const dict = dictionaries[currentLocale];
   const pathname = usePathname();
   const router = useRouter();
@@ -152,7 +151,6 @@ export function Header({ currentLocale, localEditionControl }: HeaderProps) {
         {/* Right: Language selector EN / ES */}
         <div className="site-header-controls flex-1 flex items-center justify-end gap-1.5 text-[11px] font-medium tracking-wider text-zinc-700">
           <ColorModeSwitch locale={currentLocale} />
-          {localEditionControl}
           <Link
             href={getLocalizedPath('en')}
             scroll={false}

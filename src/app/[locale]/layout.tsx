@@ -1,5 +1,4 @@
 import { ExperimentalSurface } from '@/components/hero-lab/ExperimentalSurface';
-import { EditionLinks } from '@/components/portfolio-editions/EditionLinks';
 import { HideDevIndicator } from '@/components/development/HideDevIndicator';
 import React from 'react';
 import { PageBackground } from '@/components/page-background/PageBackground';
@@ -30,7 +29,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   const content = (
     <>
       {process.env.NODE_ENV === 'development' && <HideDevIndicator />}
-      <Header currentLocale={currentLocale} localEditionControl={process.env.NODE_ENV === 'development' ? <EditionLinks current="v2" locale={currentLocale} /> : undefined} />
+      <Header currentLocale={currentLocale} />
       <main className="flex-1 w-full"><PageBackground><PageEntrance>{children}</PageEntrance></PageBackground></main>
       <Footer currentLocale={currentLocale} />
     </>

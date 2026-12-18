@@ -1,6 +1,0 @@
-.portfolio-editions{display:flex;align-items:center;gap:8px;margin-right:18px;flex-shrink:0;color:inherit;font:9px var(--font-geist-mono),monospace;letter-spacing:0}
-.portfolio-editions a{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:4px 1px;opacity:.55;text-underline-offset:4px}
-.portfolio-editions a[aria-current=true]{opacity:1;text-decoration:underline}
-.portfolio-editions a:hover{opacity:1}
-.portfolio-editions a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(max-width:700px){.portfolio-editions{gap:7px;margin-right:10px;font-size:9px}.portfolio-editions a{min-height:36px}}
