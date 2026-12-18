@@ -30,6 +30,7 @@ html[data-color-mode='light'] body:has(.home-lab-shell[data-site-theme='immersiv
 .home-lab-shell[data-site-theme='immersive'] :is(main,footer) .bg-zinc-900:not([data-home-artwork],[data-home-artwork] *){background:var(--lab-control)}
 .home-lab-shell[data-site-theme='immersive'] footer img[src='/logo.svg']{filter:var(--lab-logo-filter)}
 .home-lab-shell[data-site-theme='immersive'] .tools-marquee-logo{background:#f1f2ec;border-radius:6px;padding:7px}
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .tools-marquee-logo{background:#fff}
 .home-lab-shell[data-site-theme='immersive'] :focus-visible{outline:2px solid var(--lab-focus);outline-offset:4px}
 /* Header shares the same 1440px canvas and 48px inset as the immersive content. */
 .home-lab-shell[data-site-theme='immersive'] .site-header-surface{background:var(--lab-background)}
