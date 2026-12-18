@@ -91,7 +91,7 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
           const size = 1.5 + Math.sqrt(value) * 4.5;
           const x = col * STEP + STEP / 2 - size / 2;
           const y = row * STEP + STEP / 2 - size / 2;
-          ctx.globalAlpha = mode === 'light' ? Math.min(0.20, value * 0.24) : Math.min(0.28, value * 0.34);
+          ctx.globalAlpha = mode === 'light' ? Math.min(0.34, value * 0.40) : Math.min(0.28, value * 0.34);
           if (mode === 'light' || value > 0.28) ctx.fillRect(x, y, size, size);
           else ctx.strokeRect(x, y, size, size);
         }

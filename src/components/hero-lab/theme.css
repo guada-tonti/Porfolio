@@ -15,7 +15,7 @@ html[data-color-mode='light'] .home-lab-shell {
  --lab-filter-hover: #fff; --lab-panel: #f4f5f2; --lab-hover: #e8ece3; --lab-media: #eff1ed;
  --lab-control: #20251c; --lab-control-ink: #fff; --lab-control-hover: #3a4335;
  --lab-focus: #596d4e; --lab-logo-filter: none; --lab-color-scheme: light;
- --lab-grid-ink: #899184; --lab-trace-pink: #d09bb5; --lab-trace-violet: #b2a3dc; --lab-trace-aqua: #8fc9c4; --lab-success: #197548; --lab-error: #b4232b;
+ --lab-grid-ink: #899184; --lab-trace-pink: #e34b93; --lab-trace-violet: #8454df; --lab-trace-aqua: #18b8ac; --lab-success: #197548; --lab-error: #b4232b;
 }
 .home-lab-shell[data-site-theme='immersive']{background:var(--lab-background);color:var(--lab-text);color-scheme:var(--lab-color-scheme);--immersive-canvas-width:1440px}
 body:has(.home-lab-shell[data-site-theme='immersive']){background:#161916}
