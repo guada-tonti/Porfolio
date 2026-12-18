@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowUpRight, ChevronDown } from 'lucide-react';
@@ -44,11 +44,22 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [cardStyle, setCardStyle] = useState<'plain' | 'panel' | 'grid'>('panel');
-  const [entering, setEntering] = useState(true);
-  useEffect(() => {
-    // Finish the entry once; changing filters or moving focus must not replay it.
-    const timeout = window.setTimeout(() => setEntering(false), 1700);
-    return () => window.clearTimeout(timeout);
+  const entrance = useRef<HTMLDivElement>(null);
+  const finishEntrance = () => {
+    if (entrance.current) entrance.current.dataset.entering = 'false';
+  };
+  useLayoutEffect(() => {
+    const element = entrance.current;
+    if (!element) return;
+    // Cached pages retain state; replay when their effects reconnect on return.
+    element.dataset.entering = 'false';
+    void element.offsetWidth;
+    element.dataset.entering = 'true';
+    const timeout = window.setTimeout(() => { element.dataset.entering = 'false'; }, 1700);
+    return () => {
+      window.clearTimeout(timeout);
+      element.dataset.entering = 'false';
+    };
   }, []);
   const es = currentLocale === 'es';
   const selectedCategory = catalogCategories.find(tag => tag.id === (searchParams.get('categories') ?? '').split(',')[0])?.id;
@@ -71,7 +82,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
     <PixelField viewport />
-    <div className="work-catalog" data-entering={entering} data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={() => setEntering(false)} onFocusCapture={() => setEntering(false)}>
+    <div ref={entrance} className="work-catalog" data-entering="true" data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={finishEntrance} onFocusCapture={finishEntrance}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>
         <h1 id="work-catalog-title"><span className="immersive-title-line"><span>Work &amp;</span></span>{' '}<span className="immersive-title-line"><span><em>projects</em></span></span></h1>

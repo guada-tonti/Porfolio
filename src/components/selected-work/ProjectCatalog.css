@@ -169,3 +169,7 @@
 @media (max-width: 767px) {
   .work-catalog[data-card-background='false'] .work-project-caption { padding: 16px 0 24px; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .work-catalog[data-entering='true'] .work-classic-card { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 240ms both; }
+}
