@@ -78,3 +78,7 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
 .immersive-screen > .immersive-project-controls button:hover { background: rgb(236 238 230 / 15%); }
 @media(max-width:700px) { .immersive-screen > .immersive-project-controls { top: 12px; right: 12px; } }
 @media(prefers-reduced-motion:reduce) { .immersive-hero-actions a { transition: none; } }
+
+/* Align the selected-project label with the controls along the image's top edge. */
+.immersive-author { top: 16px; bottom: auto; }
+@media(max-width:700px) { .immersive-author { top: 12px; bottom: auto; } }
