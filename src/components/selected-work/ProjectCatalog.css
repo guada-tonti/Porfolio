@@ -175,3 +175,9 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
 @media (prefers-reduced-motion: no-preference) {
   .work-catalog[data-entering='true'] .work-classic-card { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 240ms both; }
 }
+
+/* Match the V1 grid's image outline in both list variants, only in light mode. */
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work-project-media {
+ border: 1px solid #f4f4f5;
+ border-radius: 12px;
+}
