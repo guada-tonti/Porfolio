@@ -91,8 +91,8 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
           const size = 1.5 + Math.sqrt(value) * 4.5;
           const x = col * STEP + STEP / 2 - size / 2;
           const y = row * STEP + STEP / 2 - size / 2;
-          ctx.globalAlpha = Math.min(0.28, value * 0.34);
-          if (value > 0.28) ctx.fillRect(x, y, size, size);
+          ctx.globalAlpha = mode === 'light' ? Math.min(0.20, value * 0.24) : Math.min(0.28, value * 0.34);
+          if (mode === 'light' || value > 0.28) ctx.fillRect(x, y, size, size);
           else ctx.strokeRect(x, y, size, size);
         }
       }
@@ -125,7 +125,7 @@ export function PixelField({ viewport = false }: { viewport?: boolean }) {
           const intensity = wave ** 1.7;
           const size = 0.65 + intensity * 2.4;
           ink.globalAlpha = 0.04 + intensity * 0.15;
-          if (intensity > 0.57) ink.strokeRect(x - size / 2, y - size / 2, size, size);
+          if (mode !== 'light' && intensity > 0.57) ink.strokeRect(x - size / 2, y - size / 2, size, size);
           else ink.fillRect(x - size / 2, y - size / 2, size, size);
         }
       }
