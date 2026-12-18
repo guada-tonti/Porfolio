@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { useColorMode } from './colorMode';
 import { KampusPreview } from './KampusPreview';
-import { CaseLink, ProjectImage, Signature } from './Shared';
+import { CaseLink, ProjectImage } from './Shared';
 import type { LabProps } from './types';
 
 type Direction = -1 | 1;
@@ -91,6 +91,5 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
         <span>{String(index + 1).padStart(2, '0')}</span>{item.title}<span aria-hidden="true">↗</span>
       </button>)}
     </div>
-    <Signature locale={locale} />
   </section>;
 }
