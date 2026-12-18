@@ -11,6 +11,7 @@ import { matchesProject, countCategory, countOrigin } from '@/data/catalogFilter
 import { CatalogThumb } from './CatalogThumb';
 import { ProjectCard } from './ProjectCard';
 import { PixelField } from '@/components/hero-lab/PixelField';
+import { useColorMode } from '@/components/hero-lab/colorMode';
 import './ProjectCatalog.css';
 
 interface ProjectCatalogProps {
@@ -42,6 +43,7 @@ function WorkProject({ project, locale, first }: { project: CatalogProject; loca
 
 function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
+  const colorMode = useColorMode();
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [cardStyle, setCardStyle] = useState<'plain' | 'panel' | 'grid'>('panel');
   const entrance = useRef<HTMLDivElement>(null);
@@ -81,7 +83,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const clearFilters = () => updateFilters({ categories: '', origin: '', q: '' });
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
-    <PixelField viewport />
+    {colorMode === 'dark' && <PixelField viewport />}
     <div ref={entrance} className="work-catalog" data-entering="true" data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={finishEntrance} onFocusCapture={finishEntrance}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>

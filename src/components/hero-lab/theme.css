@@ -94,3 +94,7 @@ html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] .immersive
   animation: illustrated-background-enter 1000ms cubic-bezier(.22,1,.36,1) both;
  }
 }
+
+/* Plain light-mode canvases for the home and project catalog. */
+html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] .section-home-background::before { display: none; }
+html[data-color-mode='light'] .home-lab-shell .work-catalog-surface > .pixel-field { display: none; }
