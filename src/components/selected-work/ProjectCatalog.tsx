@@ -9,6 +9,7 @@ import { orderedCatalogProjects, type CatalogProject } from '@/data/catalog';
 import { catalogCategories, catalogOrigins, getProjectTagLabel, type CategoryId, type OriginId } from '@/data/tags';
 import { matchesProject, countCategory, countOrigin } from '@/data/catalogFilters';
 import { CatalogThumb } from './CatalogThumb';
+import { ProjectCard } from './ProjectCard';
 import { PixelField } from '@/components/hero-lab/PixelField';
 import './ProjectCatalog.css';
 
@@ -42,7 +43,7 @@ function WorkProject({ project, locale, first }: { project: CatalogProject; loca
 function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [cardBackground, setCardBackground] = useState(true);
+  const [cardStyle, setCardStyle] = useState<'plain' | 'panel' | 'grid'>('panel');
   const [entering, setEntering] = useState(true);
   useEffect(() => {
     // Finish the entry once; changing filters or moving focus must not replay it.
@@ -70,7 +71,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
     <PixelField viewport />
-    <div className="work-catalog" data-entering={entering} data-card-background={cardBackground} onPointerDownCapture={() => setEntering(false)} onFocusCapture={() => setEntering(false)}>
+    <div className="work-catalog" data-entering={entering} data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={() => setEntering(false)} onFocusCapture={() => setEntering(false)}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>
         <h1 id="work-catalog-title"><span className="immersive-title-line"><span>Work &amp;</span></span>{' '}<span className="immersive-title-line"><span><em>projects</em></span></span></h1>
@@ -89,15 +90,6 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
                 {tag.label[currentLocale]}<span>{countCategory(orderedCatalogProjects, filters, tag.id)}</span>
               </button>)}
             </div>
-            <div className="work-card-style-switch" role="group" aria-label={es ? 'Estilo de las tarjetas' : 'Card style'}>
-              <span data-active={!cardBackground}>{es ? 'Sin fondo' : 'Plain'}</span>
-              <button type="button" role="switch" aria-checked={cardBackground}
-                aria-label={es ? 'Fondo en las tarjetas' : 'Card backgrounds'}
-                onClick={() => setCardBackground(value => !value)}>
-                <span aria-hidden="true" />
-              </button>
-              <span data-active={cardBackground}>{es ? 'Con fondo' : 'With background'}</span>
-            </div>
           </fieldset>
           <fieldset className="work-filter-group">
             <legend>{es ? 'Origen' : 'Project origin'}</legend>
@@ -110,6 +102,13 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
               </button>)}
             </div>
           </fieldset>
+          <div className="work-card-style-switch" role="group" aria-label={es ? 'Estilo de las tarjetas' : 'Card style'}>
+            {([
+              ['plain', es ? 'Sin fondo' : 'Plain'],
+              ['panel', es ? 'Con fondo' : 'With background'],
+              ['grid', es ? 'Grilla V1' : 'V1 grid'],
+            ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={cardStyle === value} onClick={() => setCardStyle(value)}>{label}</button>)}
+          </div>
         </div>
         {activeCount > 0 && <button type="button" className="work-filter-reset" onClick={clearFilters}>{es ? 'Restablecer filtros' : 'Reset filters'} <span aria-hidden="true">↗</span></button>}
       </aside>
@@ -117,7 +116,11 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
         <h2 id="work-results-title" className="sr-only">{es ? 'Proyectos' : 'Projects'}</h2>
         <p className="work-results-count" role="status" aria-live="polite" aria-atomic="true">{String(projects.length).padStart(2, '0')} {es ? (projects.length === 1 ? 'proyecto' : 'proyectos') : (projects.length === 1 ? 'project' : 'projects')}</p>
         {projects.length > 0
-          ? <ol className="work-project-list">{projects.map((project, index) => <li key={project.id}><WorkProject project={project} locale={currentLocale} first={index === 0} /></li>)}</ol>
+          ? <ol className="work-project-list">{projects.map((project, index) => <li key={project.id}>{cardStyle === 'grid'
+            ? project.slug
+              ? <Link className="work-classic-card" href={`/${currentLocale}/work/${project.slug}`}><ProjectCard project={project} currentLocale={currentLocale} /></Link>
+              : <div className="work-classic-card"><ProjectCard project={project} currentLocale={currentLocale} /></div>
+            : <WorkProject project={project} locale={currentLocale} first={index === 0} />}</li>)}</ol>
           : <div className="work-catalog-empty"><p>{es ? 'No hay proyectos con esta combinación de filtros.' : 'No projects match this combination of filters.'}</p><button type="button" onClick={clearFilters}>{es ? 'Ver todos los proyectos' : 'View all projects'} <ArrowUpRight size={16} aria-hidden="true" /></button></div>}
       </div>
     </div>
