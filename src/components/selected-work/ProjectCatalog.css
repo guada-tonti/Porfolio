@@ -153,11 +153,6 @@
   .work-catalog[data-entering='true'] .work-project-list > li:nth-child(2) .work-project-caption { animation-delay: 420ms; }
 }
 
-/* Compact three-way comparison below project origin. */
-.work-card-style-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; padding: 3px; width: fit-content; border: 1px solid var(--work-line); border-radius: 999px; }
-.work-card-style-switch button { min-height: 32px; padding: 6px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--work-muted); font-size: 10px; cursor: pointer; }
-.work-card-style-switch button:hover { color: var(--work-ink); background: var(--lab-filter-hover); }
-.work-card-style-switch button[aria-pressed='true'] { background: var(--lab-control); color: var(--lab-control-ink); }
 .work-catalog[data-card-style='grid'] .work-project-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
 .home-lab-shell[data-site-theme='immersive'] .work-classic-card [data-home-artwork] { border: 0; border-radius: 12px; }
 html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work-classic-card [data-home-artwork] { border: 1px solid #f4f4f5; }

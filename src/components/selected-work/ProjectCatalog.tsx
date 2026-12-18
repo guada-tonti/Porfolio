@@ -46,7 +46,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
   const colorMode = useColorMode();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [cardStyle, setCardStyle] = useState<'plain' | 'panel' | 'grid'>('panel');
+  const [cardStyle, setCardStyle] = useState<'plain' | 'grid'>('plain');
   const entrance = useRef<HTMLDivElement>(null);
   const finishEntrance = () => {
     if (entrance.current) entrance.current.dataset.entering = 'false';
@@ -85,7 +85,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
     {colorMode === 'dark' && <PixelField viewport />}
-    <div ref={entrance} className="work-catalog" data-entering="true" data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={finishEntrance} onFocusCapture={finishEntrance}>
+    <div ref={entrance} className="work-catalog" data-entering="true" data-card-background="false" data-card-style={cardStyle} onPointerDownCapture={finishEntrance} onFocusCapture={finishEntrance}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>
         <h1 id="work-catalog-title"><span className="immersive-title-line"><span>{es ? 'Trabajos y' : 'Work &'}</span></span>{' '}<span className="immersive-title-line"><span><em>{es ? 'proyectos' : 'projects'}</em></span></span></h1>
@@ -116,13 +116,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
               </button>)}
             </div>
           </fieldset>
-          <div className="work-card-style-switch" role="group" aria-label={es ? 'Estilo de las tarjetas' : 'Card style'}>
-            {([
-              ['plain', es ? 'Sin fondo' : 'Plain'],
-              ['panel', es ? 'Con fondo' : 'With background'],
-              ['grid', es ? 'Grilla V1' : 'V1 grid'],
-            ] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={cardStyle === value} onClick={() => setCardStyle(value)}>{label}</button>)}
-          </div>
+
         </div>
         {activeCount > 0 && <button type="button" className="work-filter-reset" onClick={clearFilters}>{es ? 'Restablecer filtros' : 'Reset filters'} <span aria-hidden="true">↗</span></button>}
       </aside>
@@ -130,7 +124,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
         <h2 id="work-results-title" className="sr-only">{es ? 'Proyectos' : 'Projects'}</h2>
         <div className="work-results-toolbar">
           <p className="work-results-count" role="status" aria-live="polite" aria-atomic="true">{String(projects.length).padStart(2, '0')} {es ? (projects.length === 1 ? 'proyecto' : 'proyectos') : (projects.length === 1 ? 'project' : 'projects')}</p>
-          <IconSwitch className="work-view-icons" checked={cardStyle === 'grid'} active={cardStyle !== 'panel'}
+          <IconSwitch className="work-view-icons" checked={cardStyle === 'grid'}
             onCheckedChange={checked => setCardStyle(checked ? 'grid' : 'plain')}
             label={es ? 'Vista en grilla' : 'Grid view'}
             title={cardStyle === 'grid' ? (es ? 'Sin fondo' : 'Plain') : (es ? 'Grilla V1' : 'V1 grid')}
