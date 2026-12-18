@@ -110,3 +110,18 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site
 html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site-header-shell::before {
  background: linear-gradient(to bottom, rgb(255 255 255 / 94%) 0%, rgb(255 255 255 / 76%) 28%, rgb(255 255 255 / 28%) 66%, rgb(255 255 255 / 0%) 100%);
 }
+
+/* Inverted editorial illustration for the four dark information pages. */
+@media (min-width: 1024px) {
+ html[data-color-mode='dark'] .home-lab-shell[data-site-theme='immersive']:not([data-home-variant='v3']) .section-home-background { background: var(--lab-background); }
+ html[data-color-mode='dark'] .home-lab-shell[data-site-theme='immersive']:not([data-home-variant='v3']) .section-home-background::before {
+  display: block;
+  filter: invert(1);
+  mix-blend-mode: screen;
+ }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+ html[data-color-mode='dark'] .home-lab-shell[data-site-theme='immersive']:not([data-home-variant='v3']) .section-home-background::before {
+  animation: illustrated-background-enter 1000ms cubic-bezier(.22,1,.36,1) both;
+ }
+}
