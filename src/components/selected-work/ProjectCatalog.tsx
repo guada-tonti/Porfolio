@@ -10,6 +10,7 @@ import { catalogCategories, catalogOrigins, getProjectTagLabel, type CategoryId,
 import { matchesProject, countCategory, countOrigin } from '@/data/catalogFilters';
 import { CatalogThumb } from './CatalogThumb';
 import { ProjectCard } from './ProjectCard';
+import { IconSwitch } from '@/components/hero-lab/IconSwitch';
 import { PixelField } from '@/components/hero-lab/PixelField';
 import { useColorMode } from '@/components/hero-lab/colorMode';
 import './ProjectCatalog.css';
@@ -129,10 +130,11 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
         <h2 id="work-results-title" className="sr-only">{es ? 'Proyectos' : 'Projects'}</h2>
         <div className="work-results-toolbar">
           <p className="work-results-count" role="status" aria-live="polite" aria-atomic="true">{String(projects.length).padStart(2, '0')} {es ? (projects.length === 1 ? 'proyecto' : 'proyectos') : (projects.length === 1 ? 'project' : 'projects')}</p>
-          <div className="work-view-icons" role="group" aria-label={es ? 'Vista de proyectos' : 'Project view'}>
-            <button type="button" aria-label={es ? 'Sin fondo' : 'Plain'} title={es ? 'Sin fondo' : 'Plain'} aria-pressed={cardStyle === 'plain'} onClick={() => setCardStyle('plain')}><Rows2 size={13} strokeWidth={1.5} aria-hidden="true" /></button>
-            <button type="button" aria-label={es ? 'Grilla V1' : 'V1 grid'} title={es ? 'Grilla V1' : 'V1 grid'} aria-pressed={cardStyle === 'grid'} onClick={() => setCardStyle('grid')}><LayoutGrid size={13} strokeWidth={1.5} aria-hidden="true" /></button>
-          </div>
+          <IconSwitch className="work-view-icons" checked={cardStyle === 'grid'} active={cardStyle !== 'panel'}
+            onCheckedChange={checked => setCardStyle(checked ? 'grid' : 'plain')}
+            label={es ? 'Vista en grilla' : 'Grid view'}
+            title={cardStyle === 'grid' ? (es ? 'Sin fondo' : 'Plain') : (es ? 'Grilla V1' : 'V1 grid')}
+            leftIcon={<Rows2 size={13} strokeWidth={1.6} />} rightIcon={<LayoutGrid size={13} strokeWidth={1.6} />} />
         </div>
         {projects.length > 0
           ? <ol className="work-project-list">{projects.map((project, index) => <li key={project.id}>{cardStyle === 'grid'
