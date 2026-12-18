@@ -223,3 +223,9 @@ body:has(.site-mobile-menu-overlay:target) { overflow: hidden; }
 @media (min-width: 768px) and (max-width: 1023px) {
   .site-mobile-menu-toggle, .site-mobile-menu-close { right: 48px; }
 }
+
+/* The resting logo is 90% of its previous size; retain the scrolled dimensions. */
+.site-header-shell[data-scrolled='false'] .site-header-logo { height: 36px; }
+@media (min-width: 768px) {
+  .site-header-shell[data-scrolled='false'] .site-header-logo { height: 43.2px; }
+}
