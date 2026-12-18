@@ -162,6 +162,7 @@
 html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work-classic-card [data-home-artwork] { border: 1px solid #f4f4f5; }
 .work-classic-card { display: block; height: 100%; color: inherit; text-decoration: none; }
 .work-classic-card span.rounded-full { color: var(--work-muted) !important; }
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work-classic-card span.rounded-full:not([data-home-artwork] *) { background: #fff; border-color: #e4e4e7; color: var(--color-zinc-400, #a1a1aa) !important; }
 @media (max-width: 639px) {
   .work-catalog[data-card-style='grid'] .work-project-list { grid-template-columns: minmax(0, 1fr); }
 }
