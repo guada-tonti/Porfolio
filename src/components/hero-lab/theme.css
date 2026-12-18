@@ -71,6 +71,7 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .tool
 .home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950 { background: var(--lab-control); color: var(--lab-control-ink); }
 .home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950:hover { background: var(--lab-control-hover); color: var(--lab-control-ink); }
 .home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select) { background: var(--lab-panel); color: var(--lab-text); border-color: var(--lab-border); }
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select) { background: #fff; }
 .home-lab-shell[data-site-theme='immersive'] main :is(input,textarea)::placeholder { color: var(--lab-soft); }
 .home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select):focus { border-color: var(--lab-focus); }
 .home-lab-shell[data-site-theme='immersive'] main .text-emerald-700 { color: var(--lab-success); }
