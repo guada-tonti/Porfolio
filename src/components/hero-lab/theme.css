@@ -66,6 +66,9 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .tool
 
 /* Editorial pages share the selected palette instead of the V1 illustration. */
 .home-lab-shell[data-site-theme='immersive'] .section-home-background::before { display: none; }
+@media (min-width: 1024px) {
+ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .section-home-background::before { display: block; }
+}
 .home-lab-shell[data-site-theme='immersive'] main [class*='divide-zinc-'] > * { border-color: var(--lab-line); }
 .home-lab-shell[data-site-theme='immersive'] main [class*='hover:bg-zinc-100']:hover { background: var(--lab-hover); }
 .home-lab-shell[data-site-theme='immersive'] main :is(a,button).bg-zinc-950 { background: var(--lab-control); color: var(--lab-control-ink); }
