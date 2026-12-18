@@ -68,6 +68,14 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
         </motion.div>
       </AnimatePresence>
+      <span className="immersive-author">SELECTED PROJECTS</span>
+      </div>
+    </div>
+    <div className="immersive-meta">
+      <div className="immersive-project-summary" aria-live="polite">
+        <p className="lab-micro">{project.category} / {project.year}</p>
+        <div className="immersive-project-title"><h2>{project.title}</h2><CaseLink locale={locale} project={project} /></div>
+      </div>
       <div className="immersive-project-controls" role="group" aria-label={es ? 'Navegar proyectos destacados' : 'Browse featured projects'}
           onKeyDown={event => {
             if (event.altKey || event.ctrlKey || event.metaKey) return;
@@ -83,12 +91,6 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
             <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
           </button>
         </div>
-      <span className="immersive-author">SELECTED PROJECTS</span>
-      </div>
-    </div>
-    <div className="immersive-meta">
-      <div aria-live="polite"><p className="lab-micro">{project.category} / {project.year}</p><h2>{project.title}</h2></div>
-      <CaseLink locale={locale} project={project} />
     </div>
     <div className="immersive-index" aria-label={es ? 'Proyectos destacados' : 'Featured projects'}>
       {projects.map((item, index) => <button key={item.id} type="button" onClick={() => selectProject(index)} aria-pressed={index === active}>

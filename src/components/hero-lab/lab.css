@@ -63,7 +63,7 @@
 .immersive-gallery .immersive-screen{width:var(--gallery-main-width);margin-inline:auto;z-index:1}
 @media(max-width:700px){.immersive-gallery{--gallery-main-width:100vw}}
 
-/* Primary destinations above the gallery; project navigation overlays the image. */
+/* Primary destinations above the gallery. */
 .immersive-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .immersive-hero-actions a { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 44px; padding: 11px 18px; border: 1px solid var(--lab-border); font-size: 12px; white-space: nowrap; text-decoration: none; transition: background-color 180ms ease; }
 .immersive-hero-actions a:first-child { background: #fff; color: #111; border-color: #fff; }
@@ -72,13 +72,14 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child { background
 html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { background: #252525; border-color: #252525; }
 .immersive-hero-actions a:last-child { padding-inline: 8px; border: 0; background: transparent; color: var(--lab-text); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
 .immersive-hero-actions a:last-child:hover { text-decoration-thickness: 2px; }
-.immersive-screen > .immersive-project-controls { position: absolute; top: 16px; right: 16px; z-index: 3; gap: 0; background: rgb(22 25 22 / 92%); }
-.immersive-screen > .immersive-project-controls button { color: #eceee6; border-color: rgb(236 238 230 / 25%); }
-.immersive-screen > .immersive-project-controls button + button { border-left: 0; }
-.immersive-screen > .immersive-project-controls button:hover { background: rgb(236 238 230 / 15%); }
-@media(max-width:700px) { .immersive-screen > .immersive-project-controls { top: 12px; right: 12px; } }
 @media(prefers-reduced-motion:reduce) { .immersive-hero-actions a { transition: none; } }
 
-/* Align the selected-project label with the controls along the image's top edge. */
+/* Keep the selected-project label at the image's top edge. */
 .immersive-author { top: 16px; bottom: auto; }
 @media(max-width:700px) { .immersive-author { top: 12px; bottom: auto; } }
+
+/* Project title and case link share the left; carousel controls sit on the right. */
+.immersive-project-summary { flex: 1; min-width: 0; }
+.immersive-project-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 24px; }
+.immersive-meta > .immersive-project-controls { flex-shrink: 0; margin-left: auto; }
+@media(max-width:700px) { .immersive-project-summary { flex-basis: 100%; } }
