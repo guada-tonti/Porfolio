@@ -24,14 +24,14 @@
  .immersive-intro .lab-role{animation:immersive-enter 850ms cubic-bezier(.22,1,.36,1) 40ms both}
  .immersive-title-line>span{animation:immersive-title-enter 1150ms cubic-bezier(.22,1,.36,1) 80ms both}
  .immersive-title-line:nth-of-type(2)>span{animation-delay:160ms}
- .immersive-intro .immersive-project-controls{animation:immersive-controls-enter 1000ms cubic-bezier(.22,1,.36,1) 200ms both}
+ .immersive-intro .immersive-hero-actions{animation:immersive-controls-enter 1000ms cubic-bezier(.22,1,.36,1) 200ms both}
  .immersive-gallery.is-image-ready{animation:immersive-image-enter 1250ms cubic-bezier(.22,1,.36,1) 240ms both}
  .immersive-meta{animation:immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both}
  .immersive-index{animation:immersive-controls-enter 1100ms cubic-bezier(.22,1,.36,1) 420ms both}
  .immersive>.lab-signature{animation:immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 500ms both}
 }
 /* Keyboard navigation can reveal every target immediately, even during entry. */
-.immersive:focus-within :is(.lab-role,.immersive-title-line>span,.immersive-project-controls,.immersive-gallery,.immersive-screen,.immersive-meta,.immersive-index,.lab-signature){animation:none!important}
+.immersive:focus-within :is(.lab-role,.immersive-title-line>span,.immersive-hero-actions,.immersive-project-controls,.immersive-gallery,.immersive-screen,.immersive-meta,.immersive-index,.lab-signature){animation:none!important}
 
 /* Silent KAMPUS preview shares the image frame and keeps a stable poster beneath it. */
 .kampus-preview{position:absolute;inset:0}
@@ -62,3 +62,16 @@
 .immersive-gallery{--gallery-main-width:100cqw;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
 .immersive-gallery .immersive-screen{width:var(--gallery-main-width);margin-inline:auto;z-index:1}
 @media(max-width:700px){.immersive-gallery{--gallery-main-width:100vw}}
+
+/* Primary destinations above the gallery; project navigation overlays the image. */
+.immersive-hero-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.immersive-hero-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 11px 18px; border: 1px solid var(--lab-border); font-size: 12px; white-space: nowrap; text-decoration: none; transition: background-color 180ms ease; }
+.immersive-hero-actions a:first-child { background: var(--lab-control); color: var(--lab-control-ink); border-color: var(--lab-control); }
+.immersive-hero-actions a:first-child:hover { background: var(--lab-control-hover); }
+.immersive-hero-actions a:last-child:hover { background: var(--lab-hover); }
+.immersive-screen > .immersive-project-controls { position: absolute; top: 16px; right: 16px; z-index: 3; gap: 0; background: rgb(22 25 22 / 92%); }
+.immersive-screen > .immersive-project-controls button { color: #eceee6; border-color: rgb(236 238 230 / 25%); }
+.immersive-screen > .immersive-project-controls button + button { border-left: 0; }
+.immersive-screen > .immersive-project-controls button:hover { background: rgb(236 238 230 / 15%); }
+@media(max-width:700px) { .immersive-screen > .immersive-project-controls { top: 12px; right: 12px; } }
+@media(prefers-reduced-motion:reduce) { .immersive-hero-actions a { transition: none; } }

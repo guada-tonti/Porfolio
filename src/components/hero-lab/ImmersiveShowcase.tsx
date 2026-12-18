@@ -2,6 +2,7 @@
 
 import './lab.css';
 import { useState } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
@@ -50,20 +51,9 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
         </h1>
       </div>
       <div className="immersive-controls-wrap">
-        <div className="immersive-project-controls" role="group" aria-label={es ? 'Navegar proyectos destacados' : 'Browse featured projects'}
-          onKeyDown={event => {
-            if (event.altKey || event.ctrlKey || event.metaKey) return;
-            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-              event.preventDefault();
-              stepProject(event.key === 'ArrowLeft' ? -1 : 1);
-            }
-          }}>
-          <button type="button" onClick={() => stepProject(-1)} aria-label={previousLabel} title={previousLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
-            <ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <button type="button" onClick={() => stepProject(1)} aria-label={nextLabel} title={nextLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
-            <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
-          </button>
+        <div className="immersive-hero-actions">
+          <Link href={`/${locale}/work`}>{es ? 'Ver trabajos' : 'View work'}</Link>
+          <Link href={`/${locale}/resume`}>{es ? 'Ver curriculum' : 'View resume'}</Link>
         </div>
       </div>
     </div>
@@ -78,7 +68,21 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
         </motion.div>
       </AnimatePresence>
-      <span className="immersive-count">{String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
+      <div className="immersive-project-controls" role="group" aria-label={es ? 'Navegar proyectos destacados' : 'Browse featured projects'}
+          onKeyDown={event => {
+            if (event.altKey || event.ctrlKey || event.metaKey) return;
+            if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+              event.preventDefault();
+              stepProject(event.key === 'ArrowLeft' ? -1 : 1);
+            }
+          }}>
+          <button type="button" onClick={() => stepProject(-1)} aria-label={previousLabel} title={previousLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
+            <ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => stepProject(1)} aria-label={nextLabel} title={nextLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
+            <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        </div>
       <span className="immersive-author">SELECTED PROJECTS</span>
       </div>
     </div>
