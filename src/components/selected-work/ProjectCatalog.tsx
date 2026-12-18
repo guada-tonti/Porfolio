@@ -87,7 +87,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
     <div ref={entrance} className="work-catalog" data-entering="true" data-card-background={cardStyle === 'panel'} data-card-style={cardStyle} onPointerDownCapture={finishEntrance} onFocusCapture={finishEntrance}>
       <aside className="work-catalog-sidebar">
         <p className="work-catalog-eyebrow">{es ? 'Trabajos y proyectos' : 'Work & projects'}</p>
-        <h1 id="work-catalog-title"><span className="immersive-title-line"><span>Work &amp;</span></span>{' '}<span className="immersive-title-line"><span><em>projects</em></span></span></h1>
+        <h1 id="work-catalog-title"><span className="immersive-title-line"><span>{es ? 'Trabajos y' : 'Work &'}</span></span>{' '}<span className="immersive-title-line"><span><em>{es ? 'proyectos' : 'projects'}</em></span></span></h1>
         <button type="button" className="work-filter-toggle" aria-expanded={filtersOpen} aria-controls="work-filter-panel" onClick={() => setFiltersOpen(!filtersOpen)}>
           <span>{es ? 'Filtrar proyectos' : 'Filter projects'}{activeCount > 0 && <span className="work-filter-active-count">{activeCount}</span>}</span>
           <ChevronDown size={16} strokeWidth={1.5} aria-hidden="true" />
