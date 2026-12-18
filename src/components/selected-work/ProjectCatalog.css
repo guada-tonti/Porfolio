@@ -146,7 +146,7 @@
   .work-catalog[data-entering='true'] h1 .immersive-title-line:nth-of-type(2) > span { animation-delay: 160ms; }
   .work-catalog[data-entering='true'] .work-filter-toggle { animation: immersive-controls-enter 1000ms cubic-bezier(.22,1,.36,1) 200ms both; }
   .work-catalog[data-entering='true'] .work-filter-panel, .work-catalog[data-entering='true'] .work-filter-reset { animation: immersive-controls-enter 1100ms cubic-bezier(.22,1,.36,1) 420ms both; }
-  .work-catalog[data-entering='true'] .work-results-count { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both; }
+  .work-catalog[data-entering='true'] .work-results-toolbar { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both; }
   .work-catalog[data-entering='true'] .work-project-media { animation: immersive-image-enter 1250ms cubic-bezier(.22,1,.36,1) 240ms both; }
   .work-catalog[data-entering='true'] .work-project-caption { animation: immersive-controls-enter 1050ms cubic-bezier(.22,1,.36,1) 340ms both; }
   .work-catalog[data-entering='true'] .work-project-list > li:nth-child(2) .work-project-media { animation-delay: 320ms; }
@@ -186,3 +186,11 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
 @media (min-width: 1024px) {
  .work-catalog { padding-bottom: 24px; }
 }
+
+/* A compact, synchronized view picker above the project results. */
+.work-results-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 16px; }
+.work-results-toolbar .work-results-count { margin: 0; }
+.work-view-icons { display: flex; align-items: center; gap: 2px; border: 1px solid var(--work-line); border-radius: 6px; padding: 2px; }
+.work-view-icons button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 3px; color: var(--work-muted); background: transparent; cursor: pointer; }
+.work-view-icons button:hover { color: var(--work-ink); background: var(--lab-filter-hover); }
+.work-view-icons button[aria-pressed='true'] { color: var(--lab-control-ink); background: var(--lab-control); }

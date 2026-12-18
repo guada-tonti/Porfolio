@@ -3,7 +3,7 @@
 import { Suspense, useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowUpRight, ChevronDown } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Rows2, LayoutGrid } from 'lucide-react';
 import type { Locale } from '@/data/types';
 import { orderedCatalogProjects, type CatalogProject } from '@/data/catalog';
 import { catalogCategories, catalogOrigins, getProjectTagLabel, type CategoryId, type OriginId } from '@/data/tags';
@@ -127,7 +127,13 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
       </aside>
       <div id="work-results" className="work-catalog-results" aria-labelledby="work-results-title">
         <h2 id="work-results-title" className="sr-only">{es ? 'Proyectos' : 'Projects'}</h2>
-        <p className="work-results-count" role="status" aria-live="polite" aria-atomic="true">{String(projects.length).padStart(2, '0')} {es ? (projects.length === 1 ? 'proyecto' : 'proyectos') : (projects.length === 1 ? 'project' : 'projects')}</p>
+        <div className="work-results-toolbar">
+          <p className="work-results-count" role="status" aria-live="polite" aria-atomic="true">{String(projects.length).padStart(2, '0')} {es ? (projects.length === 1 ? 'proyecto' : 'proyectos') : (projects.length === 1 ? 'project' : 'projects')}</p>
+          <div className="work-view-icons" role="group" aria-label={es ? 'Vista de proyectos' : 'Project view'}>
+            <button type="button" aria-label={es ? 'Sin fondo' : 'Plain'} title={es ? 'Sin fondo' : 'Plain'} aria-pressed={cardStyle === 'plain'} onClick={() => setCardStyle('plain')}><Rows2 size={15} strokeWidth={1.5} aria-hidden="true" /></button>
+            <button type="button" aria-label={es ? 'Grilla V1' : 'V1 grid'} title={es ? 'Grilla V1' : 'V1 grid'} aria-pressed={cardStyle === 'grid'} onClick={() => setCardStyle('grid')}><LayoutGrid size={15} strokeWidth={1.5} aria-hidden="true" /></button>
+          </div>
+        </div>
         {projects.length > 0
           ? <ol className="work-project-list">{projects.map((project, index) => <li key={project.id}>{cardStyle === 'grid'
             ? project.slug
