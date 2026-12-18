@@ -52,7 +52,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       </div>
       <div className="immersive-controls-wrap">
         <div className="immersive-hero-actions">
-          <Link href={`/${locale}/work`}>{es ? 'Ver trabajos' : 'View work'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
+          <Link href={`/${locale}/work`}>{es ? 'Ver porfolio' : 'View work'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
           <Link href={`/${locale}/resume`}>{es ? 'Ver curriculum' : 'View resume'}<ArrowUpRight size={16} aria-hidden="true" /></Link>
         </div>
       </div>
