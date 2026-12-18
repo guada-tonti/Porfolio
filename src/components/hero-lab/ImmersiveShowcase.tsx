@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
+import { useColorMode } from './colorMode';
 import { KampusPreview } from './KampusPreview';
 import { CaseLink, ProjectImage, Signature } from './Shared';
 import type { LabProps } from './types';
@@ -21,6 +22,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const [selection, setSelection] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
   const [imageReady, setImageReady] = useState(false);
   const reduced = useReducedMotion();
+  const colorMode = useColorMode();
   const es = locale === 'es';
   const active = selection.index;
   const project = projects[active];
@@ -38,7 +40,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   }));
 
   return <section className="lab-root immersive">
-    <PixelField />
+    {colorMode === 'dark' && <PixelField />}
     <div className="immersive-intro">
       <div>
         <p className="lab-role">WORKING WORLDWIDE FROM BUENOS AIRES, ARGENTINA</p>

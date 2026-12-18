@@ -79,3 +79,7 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] main 
 .home-lab-shell[data-site-theme='immersive'] main :is(input,textarea,select):focus { border-color: var(--lab-focus); }
 .home-lab-shell[data-site-theme='immersive'] main .text-emerald-700 { color: var(--lab-success); }
 .home-lab-shell[data-site-theme='immersive'] main .text-red-700 { color: var(--lab-error); }
+
+/* Temporary light-home exploration: use the editorial illustration instead of pixels. */
+html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] main section { background: transparent; }
+html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] .immersive > .pixel-field { display: none; }
