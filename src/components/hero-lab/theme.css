@@ -98,3 +98,15 @@ html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] .immersive
 /* Plain light-mode canvases for the home and project catalog. */
 html[data-color-mode='light'] .home-lab-shell[data-home-variant='v3'] .section-home-background::before { display: none; }
 html[data-color-mode='light'] .home-lab-shell .work-catalog-surface > .pixel-field { display: none; }
+
+/* V1's frosted, shadowed scroll treatment, retaining V2 header geometry. */
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface {
+ background: rgb(255 255 255 / 85%);
+ border-color: transparent;
+ -webkit-backdrop-filter: blur(24px);
+ backdrop-filter: blur(24px);
+ box-shadow: 0 4px 20px rgb(0 0 0 / 4%);
+}
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site-header-shell::before {
+ background: linear-gradient(to bottom, rgb(255 255 255 / 94%) 0%, rgb(255 255 255 / 76%) 28%, rgb(255 255 255 / 28%) 66%, rgb(255 255 255 / 0%) 100%);
+}
