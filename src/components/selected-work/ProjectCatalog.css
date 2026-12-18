@@ -188,7 +188,7 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
 }
 
 /* A compact, synchronized view picker above the project results. */
-.work-results-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 16px; }
+.work-results-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 8px; }
 .work-results-toolbar .work-results-count { margin: 0; }
 
 /* Plain cards retain a straight image outline in either color mode. */
