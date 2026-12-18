@@ -182,3 +182,7 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
  border: 1px solid #f4f4f5;
  border-radius: 12px;
 }
+
+@media (min-width: 1024px) {
+ .work-catalog { padding-bottom: 24px; }
+}

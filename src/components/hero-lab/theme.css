@@ -131,3 +131,6 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site
  from { opacity: 0; }
  to { opacity: .6; }
 }
+
+/* The catalog ends with its results, keeping the sticky index on screen. */
+.home-lab-shell[data-work-catalog='true'] > footer { display: none; }
