@@ -55,14 +55,10 @@
 .immersive-project-controls button:hover{border-color:var(--lab-text,#eceee6);background:var(--lab-hover,#242b20)}
 .immersive-project-controls button:disabled{opacity:.3;cursor:default}
 
-/* Quiet side previews hint at the adjacent projects; only the center can play video. */
+/* Preserve the selected project frame dimensions across breakpoints. */
 .immersive-intro>div.immersive-controls-wrap{max-width:none}
 .immersive{container-type:inline-size}
 .home-lab-shell[data-home-variant='v3']{overflow-x:clip}
-.immersive-gallery{--gallery-main-width:100cqw;--gallery-gap:24px;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
+.immersive-gallery{--gallery-main-width:100cqw;width:100vw;margin-inline:calc(50% - 50vw);overflow:hidden}
 .immersive-gallery .immersive-screen{width:var(--gallery-main-width);margin-inline:auto;z-index:1}
-.immersive-neighbor{position:absolute;top:10%;bottom:10%;width:var(--gallery-main-width);background:var(--lab-media,#252a24);opacity:.24;filter:blur(2px);pointer-events:none}
-.immersive-neighbor-previous{right:calc((100% + var(--gallery-main-width)) / 2 + var(--gallery-gap))}
-.immersive-neighbor-next{left:calc((100% + var(--gallery-main-width)) / 2 + var(--gallery-gap))}
-.immersive-neighbor-frame{position:absolute;inset:0}
-@media(max-width:700px){.immersive-gallery{--gallery-main-width:100vw}.immersive-neighbor{display:none}}
+@media(max-width:700px){.immersive-gallery{--gallery-main-width:100vw}}

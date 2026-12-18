@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { KampusPreview } from './KampusPreview';
 import { CaseLink, ProjectImage, Signature } from './Shared';
-import type { LabProps, LabProject } from './types';
+import type { LabProps } from './types';
 
 type Direction = -1 | 1;
 type Slide = { direction: Direction; reduced: boolean };
@@ -17,17 +17,6 @@ const projectSlide = {
   exit: ({ direction, reduced }: Slide) => ({ x: reduced ? 0 : direction === 1 ? '-100%' : '100%' }),
 };
 
-function NeighborPreview({ project, side, reduced }: { project: LabProject; side: 'previous' | 'next'; reduced: boolean }) {
-  const preview = project.id === 'product-drop' ? { ...project, image: '/images/projects/product-drop/tunnel-preview-poster.webp' } : project;
-  return <div className={`immersive-neighbor immersive-neighbor-${side}`} aria-hidden="true">
-    <AnimatePresence initial={false}>
-      <motion.div key={project.id} className="immersive-neighbor-frame" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reduced ? 0 : 0.3 }}>
-        <ProjectImage project={preview} sizes="(max-width: 700px) 70vw, 640px" />
-      </motion.div>
-    </AnimatePresence>
-  </div>;
-}
-
 export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const [selection, setSelection] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
   const [imageReady, setImageReady] = useState(false);
@@ -35,8 +24,6 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const es = locale === 'es';
   const active = selection.index;
   const project = projects[active];
-  const previous = projects[(active - 1 + projects.length) % projects.length];
-  const next = projects[(active + 1) % projects.length];
   const slide = { direction: selection.direction, reduced: !!reduced };
   const previousLabel = es ? 'Proyecto anterior' : 'Previous project';
   const nextLabel = es ? 'Proyecto siguiente' : 'Next project';
@@ -79,7 +66,6 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       </div>
     </div>
     <div className={`immersive-gallery ${imageReady ? 'is-image-ready' : ''}`}>
-      <NeighborPreview project={previous} side="previous" reduced={!!reduced} />
       <div id="immersive-featured-project" className="immersive-screen">
       <AnimatePresence initial={false} mode="sync" custom={slide}>
         <motion.div key={project.id} className="immersive-frame" custom={slide} variants={projectSlide}
@@ -93,7 +79,6 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       <span className="immersive-count">{String(active + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
       <span className="immersive-author">SELECTED PROJECTS</span>
       </div>
-      <NeighborPreview project={next} side="next" reduced={!!reduced} />
     </div>
     <div className="immersive-meta">
       <div aria-live="polite"><p className="lab-micro">{project.category} / {project.year}</p><h2>{project.title}</h2></div>
