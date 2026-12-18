@@ -190,7 +190,7 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
 /* A compact, synchronized view picker above the project results. */
 .work-results-toolbar { display: flex; align-items: center; justify-content: flex-end; gap: 12px; margin-bottom: 16px; }
 .work-results-toolbar .work-results-count { margin: 0; }
-.work-view-icons { display: flex; align-items: center; gap: 2px; border: 1px solid var(--work-line); border-radius: 6px; padding: 2px; }
-.work-view-icons button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 3px; color: var(--work-muted); background: transparent; cursor: pointer; }
+.work-view-icons { display: flex; align-items: center; gap: 2px; height: 28px; box-sizing: border-box; border: 1px solid var(--work-line); border-radius: 6px; padding: 2px; }
+.work-view-icons button { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 22px; border: 0; border-radius: 3px; color: var(--work-muted); background: transparent; cursor: pointer; }
 .work-view-icons button:hover { color: var(--work-ink); background: var(--lab-filter-hover); }
 .work-view-icons button[aria-pressed='true'] { color: var(--lab-control-ink); background: var(--lab-control); }
