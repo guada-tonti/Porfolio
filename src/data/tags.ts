@@ -64,8 +64,6 @@ const primaryCategoryFilterIds: CategoryId[] = [
   'website',
   'game',
   'interactive-experience',
-  'tool',
-  'physical',
 ];
 
 export const catalogCategories = primaryCategoryFilterIds
