@@ -49,3 +49,5 @@ Official SVGs downloaded December 1, 2026; original colors retained.
 - vite: https://vite.dev/logo.svg
 - supabase: https://supabase.com/brand-assets/supabase-icon-green-transparent.svg
 - Lovable reuses the existing asset. Web Audio API is displayed as text.
+
+- PostHog dark-mode variant (`posthog-dark.svg`): derived from the existing PostHog SVG, changing only the black shape to white for contrast; colored shapes are unchanged.

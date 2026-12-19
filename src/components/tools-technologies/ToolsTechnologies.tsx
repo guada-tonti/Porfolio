@@ -5,6 +5,7 @@ import Image from 'next/image';
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { dictionaries } from '@/data/content';
 import type { Locale } from '@/data/types';
+import { useColorMode } from '@/components/hero-lab/colorMode';
 import './ToolsTechnologies.css';
 
 const tools = [
@@ -29,6 +30,7 @@ const tools = [
 ];
 
 export function ToolsTechnologies({ currentLocale }: { currentLocale: Locale }) {
+  const colorMode = useColorMode();
   const viewport = useRef<HTMLDivElement>(null);
   const group = useRef<HTMLUListElement>(null);
   const [overflowing, setOverflowing] = useState(false);
@@ -128,11 +130,11 @@ export function ToolsTechnologies({ currentLocale }: { currentLocale: Locale }) 
               <ul key={String(duplicate)} ref={duplicate ? undefined : group}
                 className={`${'tools-marquee-group'} ${duplicate ? 'tools-marquee-duplicate' : ''}`} aria-hidden={duplicate || undefined}>
                 {tools.map(tool => (
-                  <li key={tool.id} className={'tools-marquee-logo'}
+                  <li key={tool.id} className={'tools-marquee-logo'} data-tool={tool.id}
                     onPointerEnter={event => showTooltip(event, tool.name)}
                     onPointerMove={event => showTooltip(event, tool.name)}
                     onPointerLeave={() => setTooltip(null)}>
-                    <Image src={`/images/tools/${tool.id}.svg`} alt={duplicate ? '' : tool.name}
+                    <Image src={`/images/tools/${tool.id === 'posthog' && colorMode === 'dark' ? 'posthog-dark' : tool.id}.svg`} alt={duplicate ? '' : tool.name}
                       width={tool.width} height={36} className={`h-9 object-contain ${(tool.id === 'google-flow' || tool.id === 'figma-weave') ? 'invert' : ''}`} loading="lazy" draggable={false} />
                   </li>
                 ))}

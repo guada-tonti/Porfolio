@@ -134,3 +134,8 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site
 
 /* The catalog ends with its results, keeping the sticky index on screen. */
 .home-lab-shell[data-work-catalog='true'] > footer { display: none; }
+
+/* Transparent tool marks in dark mode; monochrome marks use their white treatment. */
+html[data-color-mode='dark'] .home-lab-shell[data-site-theme='immersive'] .tools-marquee-logo { background: transparent; }
+html[data-color-mode='dark'] .tools-marquee-logo:is([data-tool='codex'],[data-tool='cursor'],[data-tool='comfyui'],[data-tool='github'],[data-tool='rive']) img { filter: brightness(0) invert(1); }
+html[data-color-mode='dark'] .tools-marquee-logo:is([data-tool='google-flow'],[data-tool='figma-weave']) img { filter: none; }
