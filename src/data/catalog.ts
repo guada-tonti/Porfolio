@@ -70,7 +70,8 @@ const catalogProjects: CatalogProject[] = [
     "branding"
   ],
   "types": [
-    "game"
+    "game",
+    "mobile-app"
   ],
   "origin": "work",
   "sourceUrl": "https://www.behance.net/gallery/259170821/UXUI-Caballeros-del-Futbol-(2018)",

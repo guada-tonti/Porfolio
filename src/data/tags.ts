@@ -31,6 +31,7 @@ export const catalogTags = [
 
   // B. Project types
   { id: 'web-app', dimension: 'type', label: { en: 'Web App', es: 'Aplicación Web' }, background: '#D8EBFF', color: '#20202B', order: 10 },
+  { id: 'mobile-app', dimension: 'type', label: { en: 'Mobile App', es: 'Aplicación móvil' }, background: '#D8EBFF', color: '#20202B', order: 11 },
   { id: 'website', dimension: 'type', label: { en: 'Website', es: 'Sitio Web' }, background: '#D8EBFF', color: '#20202B', order: 11 },
   { id: 'game', dimension: 'type', label: { en: 'Games', es: 'Juegos' }, background: '#D8F5F0', color: '#20202B', order: 12 },
   { id: 'interactive-experience', dimension: 'type', label: { en: 'Interactive Experience', es: 'Experiencia Interactiva' }, background: '#D8F5F0', color: '#20202B', order: 13 },
@@ -64,6 +65,7 @@ const primaryCategoryFilterIds: CategoryId[] = [
   'game',
   'website',
   'web-app',
+  'mobile-app',
 ];
 
 export const catalogCategories = primaryCategoryFilterIds

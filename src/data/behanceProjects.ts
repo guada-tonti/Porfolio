@@ -290,7 +290,7 @@ export const importedBehanceProjects: CatalogProject[] = [
       }
     },
     "disciplines": ['product-design', 'branding'],
-    "types": ['interactive-experience'],
+    "types": ['interactive-experience', 'mobile-app'],
     "origin": "work",
     "sourceUrl": "https://www.behance.net/gallery/240222227/Brand-UXUI-Holobox-DecoApp-with-AR-(2018)",
     "legacyMetadata": {
@@ -417,7 +417,7 @@ export const importedBehanceProjects: CatalogProject[] = [
       }
     },
     "disciplines": ['product-design', 'graphic-design', 'branding'],
-    "types": ['game'],
+    "types": ['game', 'mobile-app'],
     "origin": "work",
     "sourceUrl": "https://www.behance.net/gallery/212738825/UXUI-Trivia-Game-(2018)",
     "legacyMetadata": {
@@ -478,7 +478,7 @@ export const importedBehanceProjects: CatalogProject[] = [
       }
     },
     "disciplines": ['product-design', 'design-system'],
-    "types": [],
+    "types": ['mobile-app'],
     "origin": "work",
     "sourceUrl": "https://www.behance.net/gallery/212743693/UXUI-Law-Audiobooks-(2018)",
     "legacyMetadata": {
