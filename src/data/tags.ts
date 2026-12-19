@@ -32,7 +32,7 @@ export const catalogTags = [
   // B. Project types
   { id: 'web-app', dimension: 'type', label: { en: 'Web App', es: 'Aplicación Web' }, background: '#D8EBFF', color: '#20202B', order: 10 },
   { id: 'website', dimension: 'type', label: { en: 'Website', es: 'Sitio Web' }, background: '#D8EBFF', color: '#20202B', order: 11 },
-  { id: 'game', dimension: 'type', label: { en: 'Game', es: 'Juego' }, background: '#D8F5F0', color: '#20202B', order: 12 },
+  { id: 'game', dimension: 'type', label: { en: 'Games', es: 'Juegos' }, background: '#D8F5F0', color: '#20202B', order: 12 },
   { id: 'interactive-experience', dimension: 'type', label: { en: 'Interactive Experience', es: 'Experiencia Interactiva' }, background: '#D8F5F0', color: '#20202B', order: 13 },
   { id: 'tool', dimension: 'type', label: { en: 'Tool', es: 'Herramienta' }, background: '#DDF4FA', color: '#20202B', order: 14 },
   { id: 'physical', dimension: 'type', label: { en: 'Physical', es: 'Físico' }, background: '#E7E9EE', color: '#20202B', order: 15 },
