@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import './Editorial.css';
 import type { Locale } from '@/data/types';
 import type { learningPaths } from '@/data/learning';
 
@@ -21,8 +22,8 @@ export function LearningArticleList({ path, locale }: { path: (typeof learningPa
         <li key={article.slug}>
           {article.status === 'published' ? (
             <Link href={`/${locale}/learning/${path.slug}/${article.slug}`}
-              className={`${rowClass} hover:bg-zinc-100/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-500`}>
-              <span>
+              className={`${rowClass} learning-article-row hover:bg-zinc-100/60 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zinc-500`}>
+              <span className="learning-article-copy">
                 <span className="block">{article.title[locale]}</span>
                 <span className="mt-0.5 block text-xs leading-snug text-zinc-500">{article.summary[locale]}</span>
               </span>
