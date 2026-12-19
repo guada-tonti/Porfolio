@@ -56,9 +56,9 @@ export type CategoryId = DisciplineId | ProjectTypeId;
 const primaryCategoryFilterIds: CategoryId[] = [
   'product-design',
   'branding',
+  'creative-coding',
   'graphic-design',
   'illustration',
-  'creative-coding',
   'ai-creative',
   'web-app',
   'website',
