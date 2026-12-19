@@ -11,7 +11,7 @@ Each checkout has its own source files, node_modules and .next build output. The
 
 Run `npm run dev` in either directory. V1 defaults to port 3000 and V2 to port 3001. The V1 header’s local edition links move between the two servers, so both servers need to be running for those links to work. V2 does not display an edition selector; open either preview URL directly to change versions. `/en` and `/es` are available in each.
 
-V1 always opens the original light home. V2 opens the immersive home with the KAMPUS video and defaults to dark mode. The header’s sun/moon switch offers a light palette without changing the layout, grid, or pointer effect; the preference persists across navigation, reloads, and locales. This home was labelled V3 in the earlier five-option exploration. Query parameters and the old browser-local version preference no longer select a different home.
+V1 always opens the original light home. V2 opens the immersive home with the KAMPUS video and defaults to light mode when no preference has been saved. The header’s sun/moon switch offers a dark palette without changing the layout, grid, or pointer effect; the preference persists across navigation, reloads, and locales. This home was labelled V3 in the earlier five-option exploration. Query parameters and the old browser-local version preference no longer select a different home.
 
 ## Working
 

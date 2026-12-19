@@ -9,7 +9,7 @@ export type ColorMode = 'dark' | 'light';
 function subscribe(listener: () => void) {
   const syncStorage = (event: StorageEvent) => {
     if (event.key !== COLOR_MODE_KEY) return;
-    document.documentElement.dataset.colorMode = event.newValue === 'light' ? 'light' : 'dark';
+    document.documentElement.dataset.colorMode = event.newValue === 'dark' ? 'dark' : 'light';
     listener();
   };
   window.addEventListener(CHANGE_EVENT, listener);
@@ -21,11 +21,11 @@ function subscribe(listener: () => void) {
 }
 
 function getSnapshot(): ColorMode {
-  return document.documentElement.dataset.colorMode === 'light' ? 'light' : 'dark';
+  return document.documentElement.dataset.colorMode === 'dark' ? 'dark' : 'light';
 }
 
 export function useColorMode() {
-  return useSyncExternalStore(subscribe, getSnapshot, () => 'dark' as const);
+  return useSyncExternalStore(subscribe, getSnapshot, () => 'light' as const);
 }
 
 export function setColorMode(mode: ColorMode) {
