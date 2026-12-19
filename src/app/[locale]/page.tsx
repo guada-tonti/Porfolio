@@ -4,7 +4,6 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Locale } from '@/data/types';
-import { SelectedWork } from '@/components/selected-work/SelectedWork';
 import { WhatIDo } from '@/components/what-i-do/WhatIDo';
 import { Testimonials } from '@/components/testimonials/Testimonials';
 import { ToolsTechnologies } from '@/components/tools-technologies/ToolsTechnologies';
@@ -54,7 +53,6 @@ export default async function HomePage({ params }: HomePageProps) {
   return (
     <div className="w-full">
       <ImmersiveShowcase locale={currentLocale} projects={heroLabProjects(currentLocale)} />
-      <SelectedWork currentLocale={currentLocale} />
       <WhatIDo currentLocale={currentLocale} />
       <Testimonials currentLocale={currentLocale} />
       <ToolsTechnologies currentLocale={currentLocale} />
