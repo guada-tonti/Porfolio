@@ -83,3 +83,10 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
 .immersive-project-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 24px; }
 .immersive-meta > .immersive-project-controls { flex-shrink: 0; margin-left: auto; }
 @media(max-width:700px) { .immersive-project-summary { flex-basis: 100%; } }
+
+/* Keep the desktop project index close to its rule and within the first screen. */
+@media(min-width:701px) {
+ .immersive-index { margin-top: 18px; padding-top: 4px; }
+ .immersive-index button { padding-block: 4px; }
+ .immersive-index button::before { top: -5px; }
+}
