@@ -6,7 +6,7 @@ const selection = [
  ['poap-moments-redesign','/images/projects/poap-moments-portada.png','Product Design'],
  ['poap-design-system','/images/projects/behance-test/poap-design-system/cover.png','Design System'],
  ['goal-scream-challenge','/images/projects/grito-de-gol-portada.png','Interactive Experience'],
- ['guitarravisual','/images/projects/guitarravisual-portada-blues.png','Product + Creative Coding'],
+ ['guitarravisual','/images/projects/guitarravisual-portada-blues.png','Product + AI-Assisted Development'],
 ];
 export function heroLabProjects(locale:Locale): LabProject[] {
  return selection.flatMap(([id,image,category])=>{
