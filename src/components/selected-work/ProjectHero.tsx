@@ -29,5 +29,5 @@ export function ProjectHero({ children, backgroundSrc, projectId }: { children: 
 }
 
 export function ProjectHeroVisual({ children }: { children: ReactNode }) {
-  return <div className="relative z-10 -mt-[100px] md:-mt-[176px]">{children}</div>;
+  return <div className="relative z-10 -mt-[116px] md:-mt-[192px]">{children}</div>;
 }
