@@ -258,7 +258,7 @@ const catalogProjects: CatalogProject[] = [
       es: 'De MVP a producto real: lanzamiento rápido, iteración basada en métricas y adquisición orgánica de usuarios mediante SEO.',
     },
     disciplines: ['creative-coding'],
-    types: ['web-app', 'interactive-experience'],
+    types: ['web-app'],
     origin: 'side-project',
     legacyMetadata: {
     categories: ['Product Design', 'Interactive', 'Tools'],
