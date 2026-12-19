@@ -3,7 +3,7 @@ import type { CatalogProject } from './catalog';
 export const productDropProject: CatalogProject = {
   "id": "product-drop",
   "slug": "product-drop",
-  "title": "KAMPUS - Product Drop",
+  "title": "Immersive Product Launch",
   "year": "2026",
   "description": {
     "es": "Dirección de arte, diseño de interacción y desarrollo asistido por IA para un lanzamiento de marca inmersivo.",

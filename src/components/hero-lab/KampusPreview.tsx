@@ -103,7 +103,7 @@ export function KampusPreview({ locale, onReady }: { locale: Locale; onReady: ()
   return <div ref={host} className="kampus-preview">
     <Image
       src="/images/projects/product-drop/tunnel-preview-poster.webp"
-      alt={es ? 'KAMPUS Product Drop: recorrido por el túnel de zapatillas.' : 'KAMPUS Product Drop: a journey through the sneaker tunnel.'}
+      alt={es ? 'Immersive Product Launch: recorrido por el túnel de zapatillas.' : 'Immersive Product Launch: a journey through the sneaker tunnel.'}
       fill
       preload
       sizes="(max-width: 700px) 100vw, (max-width: 1440px) calc(100vw - 96px), 1344px"
