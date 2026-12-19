@@ -21,7 +21,7 @@ export const catalogTags = [
   { id: 'web-design', dimension: 'discipline', label: { en: 'Web Design', es: 'Web Design' }, background: '#FBD9E8', color: '#20202B', order: 2 },
   { id: 'illustration', dimension: 'discipline', label: { en: 'Illustration', es: 'Ilustración' }, background: '#FFF0B8', color: '#20202B', order: 3 },
   { id: 'creative-coding', dimension: 'discipline', label: { en: 'AI-Assisted Development', es: 'AI-Assisted Development' }, background: '#D5F5E8', color: '#20202B', order: 4 },
-  { id: 'ai-creative', dimension: 'discipline', label: { en: 'AI Creative', es: 'AI Creative' }, background: '#E5DDFF', color: '#20202B', order: 5 },
+  { id: 'ai-creative', dimension: 'discipline', label: { en: 'Generative AI', es: 'Generative AI' }, background: '#E5DDFF', color: '#20202B', order: 5 },
 
   // Secondary/extended disciplines from existing portfolio cases (retained for backward compatibility)
   { id: 'design-system', dimension: 'discipline', label: { en: 'Design System', es: 'Design System' }, background: '#E9DDFF', color: '#20202B', order: 6 },
