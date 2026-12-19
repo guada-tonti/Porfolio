@@ -46,7 +46,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
   const searchParams = useSearchParams();
   const colorMode = useColorMode();
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [cardStyle, setCardStyle] = useState<'plain' | 'grid'>('plain');
+  const [cardStyle, setCardStyle] = useState<'plain' | 'grid'>('grid');
   const entrance = useRef<HTMLDivElement>(null);
   const finishEntrance = () => {
     if (entrance.current) entrance.current.dataset.entering = 'false';
