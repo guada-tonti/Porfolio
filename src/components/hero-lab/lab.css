@@ -74,9 +74,9 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
 .immersive-hero-actions a:last-child:hover { text-decoration-thickness: 2px; }
 @media(prefers-reduced-motion:reduce) { .immersive-hero-actions a { transition: none; } }
 
-/* Keep the selected-project label at the image's bottom edge. */
-.immersive-author { top: auto; bottom: 16px; }
-@media(max-width:700px) { .immersive-author { top: auto; bottom: 12px; } }
+/* Align the selected-project label with the image's left edge. */
+.immersive-author { top: auto; bottom: 16px; left: 0; }
+@media(max-width:700px) { .immersive-author { top: auto; bottom: 12px; left: 0; } }
 
 /* Project title and case link share the left; carousel controls sit on the right. */
 .immersive-project-summary { flex: 1; min-width: 0; }
