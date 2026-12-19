@@ -50,9 +50,9 @@ export type CatalogTag = typeof catalogTags[number];
 export type DisciplineId = Extract<CatalogTag, { dimension: 'discipline' }>['id'];
 export type ProjectTypeId = Extract<CatalogTag, { dimension: 'type' }>['id'];
 export type OriginId = Extract<CatalogTag, { dimension: 'origin' }>['id'];
-export type CategoryId = DisciplineId | ProjectTypeId;
+export type CategoryId = DisciplineId | ProjectTypeId | OriginId;
 
-// Primary category filters shown in Row 1: Disciplines + Project types
+// One exclusive filter list: disciplines, project types and origins.
 // Note: Per user request to unify Product Design and Web Design, we show Product Design and exclude web-design from main filter pills.
 const primaryCategoryFilterIds: CategoryId[] = [
   'product-design',
@@ -66,10 +66,13 @@ const primaryCategoryFilterIds: CategoryId[] = [
   'website',
   'web-app',
   'mobile-app',
+  'work',
+  'side-project',
+  'experimental',
 ];
 
 export const catalogCategories = primaryCategoryFilterIds
-  .map(id => catalogTags.find((tag): tag is Extract<CatalogTag, { dimension: 'discipline' | 'type' }> => tag.id === id)!)
+  .map(id => catalogTags.find(tag => tag.id === id)!)
   .filter(Boolean);
 
 export const catalogOrigins = catalogTags.filter(tag => tag.dimension === 'origin');

@@ -6,8 +6,8 @@ import Link from 'next/link';
 import { ArrowUpRight, ChevronDown, Rows2, LayoutGrid, RefreshCw } from 'lucide-react';
 import type { Locale } from '@/data/types';
 import { orderedCatalogProjects, type CatalogProject } from '@/data/catalog';
-import { catalogCategories, catalogOrigins, getProjectTagLabel, type CategoryId, type OriginId } from '@/data/tags';
-import { matchesProject, countCategory, countOrigin } from '@/data/catalogFilters';
+import { catalogCategories, getProjectTagLabel, type CategoryId } from '@/data/tags';
+import { matchesProject, countCategory } from '@/data/catalogFilters';
 import { CatalogThumb } from './CatalogThumb';
 import { ProjectCard } from './ProjectCard';
 import { IconSwitch } from '@/components/hero-lab/IconSwitch';
@@ -65,12 +65,11 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
     };
   }, []);
   const es = currentLocale === 'es';
-  const selectedCategory = catalogCategories.find(tag => tag.id === (searchParams.get('categories') ?? '').split(',')[0])?.id;
-  const selectedOrigin: OriginId | 'all' = catalogOrigins.find(tag => tag.id === searchParams.get('origin'))?.id ?? 'all';
+  const selectedCategory = catalogCategories.find(tag => tag.id === (searchParams.get('categories') || searchParams.get('origin') || '').split(',')[0])?.id;
   const query = searchParams.get('q') ?? '';
-  const filters = { categories: selectedCategory ? [selectedCategory] : [], origin: selectedOrigin, query };
+  const filters = { category: selectedCategory, query };
   const projects = orderedCatalogProjects.filter(project => matchesProject(project, filters));
-  const activeCount = Number(!!selectedCategory) + Number(selectedOrigin !== 'all') + Number(!!query);
+  const activeCount = Number(!!selectedCategory) + Number(!!query);
 
   const updateFilters = (updates: Record<string, string>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -80,7 +79,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
     // A new selection starts at the first result, even when filtering halfway down the list.
     if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: 'instant' });
   };
-  const selectCategory = (id?: CategoryId) => updateFilters({ categories: id === selectedCategory ? '' : id ?? '' });
+  const selectCategory = (id?: CategoryId) => updateFilters({ categories: id === selectedCategory ? '' : id ?? '', origin: '' });
   const clearFilters = () => updateFilters({ categories: '', origin: '', q: '' });
 
   return <section className="work-catalog-surface" aria-labelledby="work-catalog-title">
@@ -105,17 +104,7 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
               </button>)}
             </div>
           </fieldset>
-          <fieldset className="work-filter-group">
-            <legend>{es ? 'Origen' : 'Project origin'}</legend>
-            <div className="work-filter-tags">
-              <button type="button" aria-pressed={selectedOrigin === 'all'} onClick={() => updateFilters({ origin: '' })}>
-                {es ? 'Todos' : 'All'}<span>{countOrigin(orderedCatalogProjects, filters, 'all')}</span>
-              </button>
-              {catalogOrigins.map(tag => <button key={tag.id} type="button" aria-pressed={selectedOrigin === tag.id} onClick={() => updateFilters({ origin: selectedOrigin === tag.id ? '' : tag.id })}>
-                {tag.label[currentLocale]}<span>{countOrigin(orderedCatalogProjects, filters, tag.id)}</span>
-              </button>)}
-            </div>
-          </fieldset>
+
 
         </div>
         {activeCount > 0 && <button type="button" className="work-filter-reset" onClick={clearFilters}><RefreshCw size={14} strokeWidth={1.5} aria-hidden="true" />{es ? 'Limpiar todos los filtros' : 'Clear all filters'}</button>}
