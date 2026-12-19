@@ -138,7 +138,7 @@ const catalogProjects: CatalogProject[] = [
       en: "Design of badges for POAP inc. during 2020 and 2021.\n\nWhat is a POAP?\nPOAPs are digital mementos, minted in celebration of life's remarkable moments. These badges are Non Fungible Tokens ( NFT ).\nEach POAP is a gift from an issuer to collectors, in celebration of a special shared memory. By minting these memories to the blockchain, collectors build a rich tapestry of tokenized experiences which unlock a world of possibilities.",
       es: 'Diseño de insignias para POAP inc. durante 2020 y 2021.\n\n¿Qué es un POAP?\nLos POAPs son recuerdos digitales acuñados para celebrar momentos memorables de la vida. Estas insignias son tokens no fungibles (NFT).\nCada POAP es un regalo de un emisor a los coleccionistas para celebrar un recuerdo especial compartido. Al acuñar estos recuerdos en la blockchain, los coleccionistas construyen un rico entramado de experiencias tokenizadas que abren un mundo de posibilidades.',
     },
-    disciplines: ['graphic-design', 'illustration'], types: ['interactive-experience'], origin: 'work',
+    disciplines: ['graphic-design', 'illustration'], types: [], origin: 'work',
     sourceUrl: 'https://www.behance.net/gallery/124445957/POAPs-Design-for-Web3-Communities',
     legacyMetadata: { categories: [], type: 'Work', tags: ['POAP', 'Web3', 'Collectibles', 'Behance integration test'] },
     thumbnailBg: 'bg-zinc-100',
