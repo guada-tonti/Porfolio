@@ -28,9 +28,9 @@ const toolLogoSizes: Record<string, number> = {
   p5js: 25,
 };
 
-export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, challenge, process, results, links, afterFirstChallengeParagraph, afterResults, tools = [] }: {
+export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, challenge, process, results, resultsNote, links, afterFirstChallengeParagraph, afterResults, tools = [] }: {
   locale: Locale; about: string; aboutTitle?: string; role?: string; overview?: string; challenge?: string;
-  process?: string; results?: string; links?: ReactNode; afterFirstChallengeParagraph?: ReactNode; afterResults?: ReactNode; tools?: { id: string; name: string; display?: 'text' }[];
+  process?: string; results?: string; resultsNote?: string; links?: ReactNode; afterFirstChallengeParagraph?: ReactNode; afterResults?: ReactNode; tools?: { id: string; name: string; display?: 'text' }[];
 }) {
   const labels = dictionaries[locale].projectDetail;
   const pending = locale === 'es' ? 'Contenido por completar.' : 'Content to be added.';
@@ -73,6 +73,7 @@ export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, 
                   ? [paragraph, afterFirstChallengeParagraph]
                   : [paragraph]
               ) : <p className="text-sm text-zinc-400">{pending}</p>}
+              {title === labels.results && resultsNote && <p role="note" className="text-sm text-zinc-500 leading-relaxed"><strong>{locale === 'es' ? 'Nota:' : 'Note:'}</strong>{' '}{resultsNote}</p>}
             </div>
           </section>
         ))}

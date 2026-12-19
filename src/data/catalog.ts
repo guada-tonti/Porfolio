@@ -26,7 +26,7 @@ export interface CatalogProject {
   behanceGallery?: string;
   overview?: { en: string; es: string };
   tools?: { id: string; name: string; display?: 'text' }[];
-  caseStudy?: { role?: { en: string; es: string }; summary?: { en: string; es: string }; challenge?: { en: string; es: string }; process?: { en: string; es: string }; results?: { en: string; es: string } };
+  caseStudy?: { role?: { en: string; es: string }; summary?: { en: string; es: string }; challenge?: { en: string; es: string }; process?: { en: string; es: string }; results?: { en: string; es: string }; resultsNote?: { en?: string; es?: string } };
   heroDescription?: { en: string; es: string };
   sourceUrl?: string;
   youtubeVideos?: { id: string; title: { en: string; es: string } }[];

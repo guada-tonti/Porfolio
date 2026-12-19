@@ -77,7 +77,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
         aboutTitle={project.id === 'la-pieza-del-fondo' ? (isEs ? 'Sobre el cuento' : 'About the story') : undefined}
         about={project.overview?.[currentLocale] ?? project.description[currentLocale]}
         role={project.caseStudy?.role?.[currentLocale]} overview={project.caseStudy?.summary?.[currentLocale] ?? project.description[currentLocale]}
-        challenge={project.caseStudy?.challenge?.[currentLocale]} process={project.caseStudy?.process?.[currentLocale]} results={project.caseStudy?.results?.[currentLocale]}
+        challenge={project.caseStudy?.challenge?.[currentLocale]} process={project.caseStudy?.process?.[currentLocale]} results={project.caseStudy?.results?.[currentLocale]} resultsNote={project.caseStudy?.resultsNote?.[currentLocale]}
         afterResults={project.id === 'poap-moments-redesign' && (
           <>
             <figure>
