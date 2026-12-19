@@ -188,3 +188,14 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .work
 
 /* Plain cards retain a straight image outline in either color mode. */
 .home-lab-shell[data-site-theme='immersive'] .work-catalog[data-card-style='plain'] .work-project-media { border-radius: 0; }
+
+/* A short fresh reveal when the exclusive category changes. */
+@keyframes work-filter-results-enter {
+ from { opacity: 0; transform: translateY(6px); }
+ to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+ .work-project-list, .work-catalog-empty {
+  animation: work-filter-results-enter 300ms cubic-bezier(.22,1,.36,1) both;
+ }
+}

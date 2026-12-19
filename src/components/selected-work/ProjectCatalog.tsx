@@ -120,12 +120,12 @@ function ProjectCatalogContent({ currentLocale }: ProjectCatalogProps) {
             leftIcon={<Rows2 size={13} strokeWidth={1.6} />} rightIcon={<LayoutGrid size={13} strokeWidth={1.6} />} />
         </div>
         {projects.length > 0
-          ? <ol className="work-project-list">{projects.map((project, index) => <li key={project.id}>{cardStyle === 'grid'
+          ? <ol key={`${selectedCategory ?? 'all'}:${query}`} className="work-project-list">{projects.map((project, index) => <li key={project.id}>{cardStyle === 'grid'
             ? project.slug
               ? <Link className="work-classic-card" href={`/${currentLocale}/work/${project.slug}`}><ProjectCard project={project} currentLocale={currentLocale} /></Link>
               : <div className="work-classic-card"><ProjectCard project={project} currentLocale={currentLocale} /></div>
             : <WorkProject project={project} locale={currentLocale} first={index === 0} />}</li>)}</ol>
-          : <div className="work-catalog-empty"><p>{es ? 'No hay proyectos con esta combinación de filtros.' : 'No projects match this combination of filters.'}</p><button type="button" onClick={clearFilters}>{es ? 'Ver todos los proyectos' : 'View all projects'} <ArrowUpRight size={16} aria-hidden="true" /></button></div>}
+          : <div key={`${selectedCategory ?? 'all'}:${query}`} className="work-catalog-empty"><p>{es ? 'No hay proyectos con esta combinación de filtros.' : 'No projects match this combination of filters.'}</p><button type="button" onClick={clearFilters}>{es ? 'Ver todos los proyectos' : 'View all projects'} <ArrowUpRight size={16} aria-hidden="true" /></button></div>}
       </div>
     </div>
   </section>;
