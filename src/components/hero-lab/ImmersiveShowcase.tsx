@@ -94,7 +94,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     </div>
     <div className="immersive-index" aria-label={es ? 'Proyectos destacados' : 'Featured projects'}>
       {projects.map((item, index) => <button key={item.id} type="button" onClick={() => selectProject(index)} aria-pressed={index === active}>
-        <span>{String(index + 1).padStart(2, '0')}</span>{item.title}<span aria-hidden="true">↗</span>
+        <span>{String(index + 1).padStart(2, '0')}</span>{item.title}
       </button>)}
     </div>
   </section>;
