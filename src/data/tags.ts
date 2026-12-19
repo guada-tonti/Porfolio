@@ -55,8 +55,8 @@ export type CategoryId = DisciplineId | ProjectTypeId;
 // Note: Per user request to unify Product Design and Web Design, we show Product Design and exclude web-design from main filter pills.
 const primaryCategoryFilterIds: CategoryId[] = [
   'product-design',
-  'branding',
   'creative-coding',
+  'branding',
   'graphic-design',
   'illustration',
   'ai-creative',
