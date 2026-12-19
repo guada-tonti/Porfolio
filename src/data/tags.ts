@@ -60,10 +60,10 @@ const primaryCategoryFilterIds: CategoryId[] = [
   'graphic-design',
   'illustration',
   'ai-creative',
+  'interactive-experience',
   'web-app',
   'website',
   'game',
-  'interactive-experience',
 ];
 
 export const catalogCategories = primaryCategoryFilterIds
