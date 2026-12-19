@@ -11,7 +11,7 @@ export const productDropProject: CatalogProject = {
   },
   "overview": {
     "es": "KAMPUS FOOTWEAR es una marca ficticia que creé para explorar cómo presentar una colección de productos a través de una experiencia web audiovisual y lúdica. Seis zapatillas inspiradas en las décadas de 1950 a 2000 organizan un recorrido espacial con campañas, música y minijuegos propios.\n\nProyecto experimental desarrollado como trabajo final de IA para Producción Multimedia en Image Campus. Me ocupé del concepto, la identidad, la dirección de arte, el diseño de interacción y la integración del prototipo con herramientas de IA.",
-    "en": "I created a fictional brand to explore how a product collection could become an audiovisual, playful and immersive web experience. Six sneakers inspired by the decades from the 1950s to the 2000s shape a spatial journey, each with its own campaign imagery, music and minigames.\n\nAn experimental project developed for the final assignment of the AI for Multimedia Production course at Image Campus. I owned the concept, identity, art direction, interaction design and integration of the prototype using AI tools."
+    "en": "I created a fictional brand to explore how a product collection could become an audiovisual, playful and immersive web experience. Six sneakers inspired by the decades from the 1950s to the 2000s shape a spatial journey, each with its own campaign imagery, music and minigames.\n\nI owned the concept, identity, art direction, campaign images, interaction design and integration of the prototype using AI tools."
   },
   "caseStudy": {
     "role": {
