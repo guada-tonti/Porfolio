@@ -11,7 +11,7 @@
 html[data-color-mode='light'] .home-lab-shell {
  --lab-background: #fff; --lab-background-rgb: 255 255 255;
  --lab-text: #111; --lab-secondary: #444942; --lab-muted: #626660;
- --lab-line: #d9dcd6; --lab-border: #bcc2b6; --lab-soft: #6c7367;
+ --lab-line: color-mix(in oklab, var(--color-zinc-200) 80%, transparent); --lab-border: #bcc2b6; --lab-soft: #6c7367;
  --lab-filter-hover: #fff; --lab-panel: #f4f5f2; --lab-hover: #e8ece3; --lab-media: #eff1ed;
  --lab-control: #20251c; --lab-control-ink: #fff; --lab-control-hover: #3a4335;
  --lab-focus: #596d4e; --lab-logo-filter: none; --lab-color-scheme: light;
@@ -156,3 +156,10 @@ html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-t
 
 .home-lab-shell[data-project-detail='true'] [data-home-artwork] { color: #18181b; }
 html[data-color-mode='light'] .home-lab-shell[data-project-detail='true'] [data-project-hero] span.bg-white { background: #fff; }
+
+/* In light mode, keep V1's original zinc divider colors and opacity variants. */
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] :is(main,footer) [class*='border-zinc-']:not([data-home-artwork],[data-home-artwork] *),
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] footer[class*='border-zinc-'],
+html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] main [class*='divide-zinc-'] > * {
+ border-color: revert-layer;
+}
