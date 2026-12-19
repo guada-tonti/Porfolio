@@ -36,7 +36,6 @@ export const productDropProject: CatalogProject = {
     }
   },
   "disciplines": [
-    "product-design",
     "creative-coding",
     "ai-creative"
   ],

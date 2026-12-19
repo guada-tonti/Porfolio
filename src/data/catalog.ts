@@ -257,7 +257,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'From MVP to launch: AI-assisted development, product analytics with PostHog, and SEO-driven growth.',
       es: 'De MVP a producto real: lanzamiento rápido, iteración basada en métricas y adquisición orgánica de usuarios mediante SEO.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['web-app', 'interactive-experience'],
     origin: 'side-project',
     legacyMetadata: {
@@ -278,7 +278,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'A simple and friendly health tracker for your cats.',
       es: 'Un registro de salud simple y amigable para tus gatos.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
@@ -299,7 +299,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'A personal health tracker to make sense of your data and feel in control.',
       es: 'Seguimiento de salud personal para entender tus métricas y sentir el control.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
@@ -320,7 +320,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'Organize, explore and share family photos and stories.',
       es: 'Organiza, explora y comparte fotografías e historias familiares.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['web-app', 'tool'],
     origin: 'side-project',
     legacyMetadata: {
@@ -361,7 +361,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'A portable arcade for events and special occasions.',
       es: 'Un arcade portátil diseñado especialmente para eventos y ocasiones especiales.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['game', 'physical', 'irl-experience'],
     origin: 'side-project',
     legacyMetadata: {
@@ -556,7 +556,7 @@ const catalogProjects: CatalogProject[] = [
       en: 'Design and development of an interactive experience for NaranjaX, commissioned by Yumba Interactive.',
       es: 'Diseño y desarrollo de una experiencia interactiva para NaranjaX, por encargo de Yumba Interactive.',
     },
-    disciplines: ['product-design', 'creative-coding'],
+    disciplines: ['creative-coding'],
     types: ['game', 'interactive-experience', 'irl-experience'],
     origin: 'work',
     legacyMetadata: {
