@@ -111,3 +111,7 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
 @media(prefers-reduced-motion:reduce) {
  .immersive-screen :is(.lab-image,.kampus-preview-video) { transition: none; }
 }
+
+/* Balance the space on either side of the divider before What I do. */
+.lab-root.immersive { padding-bottom: 48px; }
+@media(min-width:768px) { .lab-root.immersive { padding-bottom: 64px; } }
