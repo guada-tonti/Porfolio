@@ -90,3 +90,14 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
  .immersive-index button { padding-block: 4px; }
  .immersive-index button::before { top: -5px; }
 }
+
+/* The media, title and case action open the same featured project. */
+.immersive-image-link { position: absolute; inset: 0; z-index: 1; }
+.immersive-image-link:focus-visible { outline-offset: -4px; }
+.immersive-author { pointer-events: none; z-index: 1; }
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+ .immersive:has(.immersive-image-link:hover,.immersive-title-link:hover) .immersive-meta .lab-case svg { transform: translate(2px,-2px); }
+}
+@media(prefers-reduced-motion:no-preference) {
+ .immersive:has(.immersive-image-link:focus-visible,.immersive-title-link:focus-visible) .immersive-meta .lab-case svg { transform: translate(2px,-2px); }
+}

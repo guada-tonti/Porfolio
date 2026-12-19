@@ -66,6 +66,8 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
           {project.id === 'product-drop'
             ? <KampusPreview locale={locale} onReady={() => setImageReady(true)} />
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
+          <Link className="immersive-image-link" href={`/${locale}/work/${project.slug}`}
+            aria-label={`${es ? 'Ver proyecto' : 'View project'}: ${project.title}`} />
         </motion.div>
       </AnimatePresence>
       <span className="immersive-author">SELECTED PROJECTS</span>
@@ -74,7 +76,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     <div className="immersive-meta">
       <div className="immersive-project-summary" aria-live="polite">
         <p className="lab-micro">{project.category} / {project.year}</p>
-        <div className="immersive-project-title"><h2>{project.title}</h2><CaseLink locale={locale} project={project} /></div>
+        <div className="immersive-project-title"><h2><Link className="immersive-title-link" href={`/${locale}/work/${project.slug}`}>{project.title}</Link></h2><CaseLink locale={locale} project={project} /></div>
       </div>
       <div className="immersive-project-controls" role="group" aria-label={es ? 'Navegar proyectos destacados' : 'Browse featured projects'}
           onKeyDown={event => {
