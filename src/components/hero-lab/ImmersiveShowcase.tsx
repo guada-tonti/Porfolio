@@ -44,7 +44,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     {colorMode === 'dark' && <PixelField />}
     <div className="immersive-intro">
       <div>
-        <p className="lab-role">WORKING WORLDWIDE FROM BUENOS AIRES, ARGENTINA</p>
+        <p className="lab-role">{es ? 'DISEÑANDO PARA EL MUNDO DESDE BUENOS AIRES, ARGENTINA' : 'WORKING WORLDWIDE FROM BUENOS AIRES, ARGENTINA'}</p>
         <h1>
           <span className="immersive-title-line"><span>Senior UX/UI &amp; Visual Designer</span></span>{' '}
           <span className="immersive-title-line"><span><em>AI-fluent</em></span></span>
