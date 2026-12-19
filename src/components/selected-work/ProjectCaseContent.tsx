@@ -54,7 +54,7 @@ export function ProjectCaseContent({ locale, about, aboutTitle, role, overview, 
           {tools.length > 0 ? (
             <ul className="flex flex-wrap gap-x-6 gap-y-4">
               {tools.map(tool => (
-                <li key={tool.id} tabIndex={0} aria-label={tool.name} className={`group/tool relative flex h-6 shrink-0 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4 ${tool.display === 'text' ? 'w-auto rounded-full border border-zinc-200 px-2.5 text-[10px] text-zinc-600' : 'w-6 rounded-sm'}`}>
+                <li key={tool.id} data-tool={tool.id} tabIndex={0} aria-label={tool.name} className={`group/tool relative flex h-6 shrink-0 items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-zinc-500 focus-visible:ring-offset-4 ${tool.display === 'text' ? 'w-auto rounded-full border border-zinc-200 px-2.5 text-[10px] text-zinc-600' : 'w-6 rounded-sm'}`}>
                   {tool.display === 'text' ? <span>{tool.name}</span> : <Image src={`/images/tools/${tool.id}.svg`} alt={tool.name} width={32} height={32} style={{ width: toolLogoSizes[tool.id] ?? 24, height: toolLogoSizes[tool.id] ?? 24 }} className={`shrink-0 max-w-none object-contain ${tool.id === 'google-flow' ? 'invert' : ''}`} />}
                   <span aria-hidden="true" className="pointer-events-none invisible absolute top-[calc(100%+8px)] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded px-2 py-1 text-[11px] font-normal leading-[1.4] text-white bg-[#20202b] group-hover/tool:visible group-focus/tool:visible" style={{ fontFamily: 'Arial, Helvetica, sans-serif' }}>{tool.name}</span>
                 </li>

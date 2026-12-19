@@ -6,8 +6,8 @@ export function ProjectHero({ children, backgroundSrc, projectId }: { children: 
   const mobileBackground = mobileProjectBackgrounds[projectId ?? ''];
 
   return (
-    <header className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
-      <div aria-hidden="true" className="pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 bottom-0 overflow-hidden bg-white">
+    <header data-project-hero className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
+      <div aria-hidden="true" data-project-backdrop className="pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 bottom-0 overflow-hidden bg-white">
         {backgroundSrc && (
           <picture className={mobileBackground ? `absolute inset-x-0 -top-16 bottom-0 md:top-0 [clip-path:inset(0_0_50%_0)] md:[clip-path:none] ${projectId === 'dubai-storage' ? '-translate-y-3 md:translate-y-0' : ''}` : 'absolute inset-x-0 -top-16 bottom-0 md:top-0'}>
             {mobileBackground && <source media="(max-width: 767px)" srcSet={mobileBackground} />}
@@ -29,5 +29,5 @@ export function ProjectHero({ children, backgroundSrc, projectId }: { children: 
 }
 
 export function ProjectHeroVisual({ children }: { children: ReactNode }) {
-  return <div className="relative z-10 -mt-[100px] md:-mt-[176px]">{children}</div>;
+  return <div data-home-artwork className="relative z-10 -mt-[100px] md:-mt-[176px]">{children}</div>;
 }

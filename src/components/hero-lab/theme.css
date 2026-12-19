@@ -139,3 +139,20 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .site
 html[data-color-mode='dark'] .home-lab-shell[data-site-theme='immersive'] .tools-marquee-logo { background: transparent; }
 html[data-color-mode='dark'] .tools-marquee-logo:is([data-tool='codex'],[data-tool='cursor'],[data-tool='comfyui'],[data-tool='github'],[data-tool='rive']) img { filter: brightness(0) invert(1); }
 html[data-color-mode='dark'] .tools-marquee-logo:is([data-tool='google-flow'],[data-tool='figma-weave']) img { filter: none; }
+
+/* Project details share the V2 canvas and header, preserving the artwork itself. */
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-project-backdrop] { background: var(--lab-background); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-project-backdrop] picture,
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-project-backdrop] > div {
+ filter: invert(1) hue-rotate(180deg); opacity: .4; mix-blend-mode: screen;
+}
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-project-hero] span.rounded-full { color: var(--lab-text) !important; background: var(--lab-hover); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] main a.fixed { background: rgb(var(--lab-background-rgb) / 88%); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] main nav.fixed { background: rgb(var(--lab-background-rgb) / 94%); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] main summary:hover { background: var(--lab-hover); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-tool]:is([data-tool='codex'],[data-tool='cursor'],[data-tool='comfyui'],[data-tool='github'],[data-tool='rive'],[data-tool='chatgpt'],[data-tool='gpt-image']) img { filter: brightness(0) invert(1); }
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-tool='google-flow'] img { filter: none; }
+@media(min-width:1280px) { html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] main nav.fixed { background: transparent; } }
+
+.home-lab-shell[data-project-detail='true'] [data-home-artwork] { color: #18181b; }
+html[data-color-mode='light'] .home-lab-shell[data-project-detail='true'] [data-project-hero] span.bg-white { background: #fff; }

@@ -9,6 +9,7 @@ export function ExperimentalSurface({ locale, children }: { locale: Locale; chil
   const pathname = usePathname();
   const route = pathname.replace(/\/$/, '');
   const home = route === `/${locale}`;
-  const immersive = home || ['work', 'resume', 'about', 'learning', 'contact'].some(section => route === `/${locale}/${section}`);
-  return <div className="home-lab-shell min-h-screen flex flex-col bg-white text-zinc-900 selection:bg-zinc-200" data-home-variant={home ? 'v3' : undefined} data-site-theme={immersive ? 'immersive' : undefined} data-work-catalog={route === `/${locale}/work` ? 'true' : undefined}>{children}</div>;
+  const projectDetail = route.startsWith(`/${locale}/work/`);
+  const immersive = projectDetail || home || ['work', 'resume', 'about', 'learning', 'contact'].some(section => route === `/${locale}/${section}`);
+  return <div className="home-lab-shell min-h-screen flex flex-col bg-white text-zinc-900 selection:bg-zinc-200" data-home-variant={home ? 'v3' : undefined} data-site-theme={immersive ? 'immersive' : undefined} data-project-detail={projectDetail ? 'true' : undefined} data-work-catalog={route === `/${locale}/work` ? 'true' : undefined}>{children}</div>;
 }
