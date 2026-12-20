@@ -76,6 +76,7 @@ function ExplorerWorkspace({ project, locale, panelId }: { project: ExplorerProj
   const root: ExplorerNode = { path: '', kind: 'folder', purpose: project.description };
   const selected = project.nodes.find(node => node.path === selectedPath) ?? root;
   const name = (node: ExplorerNode) => node.path.split('/').at(-1) || project.root;
+  const parentPath = selected.path ? `${project.root}/${parentOf(selected.path) ? `${parentOf(selected.path)}/` : ''}` : '';
   const childrenOf = (path: string) => project.nodes.filter(node => parentOf(node.path) === path).sort((a, b) =>
     Number(b.kind === 'folder') - Number(a.kind === 'folder') || a.path.localeCompare(b.path));
   const visible: ExplorerNode[] = [];
@@ -165,7 +166,7 @@ function ExplorerWorkspace({ project, locale, panelId }: { project: ExplorerProj
         </div>
       </div>
       <div className="pe-info" ref={info} tabIndex={-1} role="region" aria-labelledby={`${panelId}-filename`}>
-        <div className="pe-info-heading"><FileIcon node={selected} open /><div><p className="pe-path">{project.root}/{selected.path}</p><h3 id={`${panelId}-filename`}>{name(selected)}{selected.kind === 'folder' ? '/' : ''}</h3></div></div>
+        <div className="pe-info-heading"><FileIcon node={selected} open /><div>{parentPath && <p className="pe-path">{parentPath}</p>}<h3 id={`${panelId}-filename`}>{name(selected)}</h3></div></div>
         <p className="pe-kind">{selected.kind === 'folder' ? (selected.path === '' ? (es ? 'Carpeta raíz' : 'Project root') : (es ? 'Carpeta' : 'Folder')) : fileFormats[selected.kind].label}{selected.generated && <span>{es ? 'Generado' : 'Generated'}</span>}</p>
         <p className="pe-purpose">{selected.purpose[locale]}</p>
         {selected.kind === 'folder' ? <div className="pe-folder-content">
