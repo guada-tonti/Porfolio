@@ -48,6 +48,10 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
       </div>
     </section>
     <section>
+      <h2 className={heading}>{es ? 'El tiempo lineal como núcleo de interacción' : 'Linear time at the heart of the interaction'}</h2>
+      <p className={paragraph}>{es ? 'La mayoría de los sitios se recorren de arriba abajo. Mi intención era explorar algo distinto a lo tradicional y reforzar el concepto: el tiempo se vive y se atraviesa. Pensé en trabajar sobre el eje Z, creando un túnel en el que el usuario se adentra al hacer scroll y recorre diferentes entornos.' : 'Most websites are explored from top to bottom. I wanted to try something beyond that familiar pattern and reinforce the concept: time is something we experience and move through. I decided to work along the Z axis, creating a tunnel that visitors move deeper into as they scroll, traveling through different environments.'}</p>
+    </section>
+    <section>
       <h2 className={heading}>{es ? 'De la guía visual a la implementación' : 'From visual direction to implementation'}</h2>
       <p className={paragraph}>{es ? 'La guía de Figma define un sistema común de composición y jerarquías, con paletas y recursos gráficos específicos para cada década. La conecté a Codex mediante MCP para usarla como referencia durante el desarrollo y revisar el resultado contra una intención visual explícita.' : 'The Figma guide establishes shared composition and hierarchy rules, with decade-specific palettes and graphic elements. I connected it to Codex through MCP to guide implementation and review the output against a clear visual intention.'}</p>
       <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
