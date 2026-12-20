@@ -48,7 +48,21 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
       </div>
       <div className="mt-8">
         <p className={paragraph}>{es ? 'Después de definir los diseños, generé diferentes vistas de cada modelo para mantener la consistencia visual en las distintas instancias de la experiencia en las que aparecen.' : 'Once the designs were defined, I generated multiple views of each model to maintain visual consistency wherever it appears throughout the experience.'}</p>
-        <Visual name="product-views" caption={es ? 'Cruiser 50: vistas laterales, de la suela y desde arriba como referencia de consistencia del producto.' : 'Cruiser 50: side, sole and top views as a reference for product consistency.'} />
+        <figure>
+          <div className="overflow-x-auto">
+            <div className="grid min-w-[640px] grid-cols-4 gap-3">
+              {(es ? ['Vista lateral derecha', 'Vista lateral izquierda', 'Vista de la suela', 'Vista superior'] : ['Right side view', 'Left side view', 'Sole view', 'Top view']).map((view, index) => (
+                <div key={view} className="relative aspect-square overflow-hidden">
+                  <Image src={assets['product-views'].src} width={assets['product-views'].width} height={assets['product-views'].height}
+                    alt={`Cruiser 50 · ${view}`} sizes="(min-width: 1024px) 464px, 320px"
+                    className="absolute h-auto w-[200%] max-w-none"
+                    style={{ left: index % 2 === 0 ? '0' : '-100%', top: index < 2 ? '0' : '-100%' }} />
+                </div>
+              ))}
+            </div>
+          </div>
+          <figcaption className="mt-2 text-xs leading-relaxed text-zinc-500">{es ? 'Cruiser 50: vistas laterales, de la suela y desde arriba como referencia de consistencia del producto.' : 'Cruiser 50: side, sole and top views as a reference for product consistency.'}</figcaption>
+        </figure>
       </div>
     </section>
     <section>
