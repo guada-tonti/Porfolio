@@ -19,6 +19,7 @@ html[data-color-mode='dark'] .project-explorer { --pe-active: #302d39; --pe-acce
 .pe-project-description { padding: 20px 22px; border-bottom: 1px solid var(--pe-border); }
 .pe-project-description p { max-width: 76ch; }
 .pe-project-description .pe-technologies { margin-top: 9px; color: var(--pe-muted); font: 11px/1.6 var(--font-geist-mono), monospace; }
+.pe-technologies strong { font-weight: 600; }
 .pe-panels { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); align-items: stretch; }
 .pe-browser { min-width: 0; border-right: 1px solid var(--pe-border); background: var(--pe-panel); display: flex; flex-direction: column; }
 .pe-panel-bar { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; padding: 10px 14px; color: var(--pe-muted); border-bottom: 1px solid var(--pe-border); font-size: 10px; }

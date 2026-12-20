@@ -153,7 +153,7 @@ function ExplorerWorkspace({ project, locale, panelId }: { project: ExplorerProj
   </div>;
 
   return <div className="pe-workspace" role="tabpanel" id={panelId} aria-labelledby={`${panelId}-tab`}>
-    <div className="pe-project-description"><p>{project.description[locale]}</p><p className="pe-technologies">{project.technologies.join(' · ')}</p></div>
+    <div className="pe-project-description"><p>{project.description[locale]}</p><p className="pe-technologies"><strong>{es ? 'Stack tecnológico:' : 'Tech stack:'}</strong>{' '}{project.technologies.join(' · ')}</p></div>
     <div className="pe-panels">
       <div className="pe-browser">
         <div className="pe-panel-bar"><span>{es ? 'Explorador' : 'Explorer'}</span><span>{es ? 'Archivos del proyecto' : 'Project files'}</span></div>
