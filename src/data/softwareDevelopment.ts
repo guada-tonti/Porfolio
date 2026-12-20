@@ -30,6 +30,7 @@ export const softwareDevelopmentSections: LearningSection[] = [
   },
   {
     "id": "file-types",
+    "projectExplorer": true,
     "title": {
       "es": "¿Qué tipos de archivos podemos encontrar?",
       "en": "What types of files might we find?"

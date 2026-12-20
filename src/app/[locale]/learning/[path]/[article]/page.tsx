@@ -1,3 +1,4 @@
+import { ProjectExplorer } from '@/components/learning/ProjectExplorer';
 import { SoftwareDiagram } from '@/components/learning/SoftwareDiagram';
 import { IllustratedParagraphs } from '@/components/learning/IllustratedParagraphs';
 import Image from 'next/image';
@@ -49,6 +50,7 @@ export default async function LearningArticlePage({ params }: Props) {
           {entry.sections.map(section => (
             <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`} className="scroll-mt-32">
               <h2 id={`${section.id}-title`} className="mb-4 text-lg font-bold leading-snug text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>{section.title[locale]}</h2>
+              {section.projectExplorer && <ProjectExplorer locale={locale} />}
               <div className="space-y-4 text-sm leading-relaxed text-zinc-700" style={{ fontFamily: 'Arial, sans-serif' }}>
                 {section.illustratedGroups ? <IllustratedParagraphs section={section} locale={locale} /> : section.paragraphs[locale].map((paragraph, index) => (
                   <div key={paragraph}>

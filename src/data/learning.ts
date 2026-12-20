@@ -21,6 +21,7 @@ export interface LearningSection {
     steps: { instruction: Localized<string>; prompt: Localized<string>; image?: { src: string; alt: Localized<string>; width: number; height: number }; afterImage?: Localized<string> }[];
   };
   illustratedGroups?: { start: number; end: number; cropTopPercent?: number; cropBottomPercent?: number; image: { src: string; alt: Localized<string>; width: number; height: number } }[];
+  projectExplorer?: boolean;
   softwareDiagram?: 'project' | 'access' | 'request' | 'ports' | 'hosting' | 'environments' | 'platform-roles' | 'platform-connections' | 'google-login' | 'overview';
   references?: { title: Localized<string>; url: string }[];
   modelGroupsVerifiedOn?: string;
