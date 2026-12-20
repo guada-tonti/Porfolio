@@ -121,7 +121,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     resumePage: {
       title: 'Resume',
       eyebrow: 'THE JOURNEY SO FAR',
-      subtitle: 'Sr Product Designer / Visual Designer (IA fluent)',
+      subtitle: 'Sr Product Designer / Visual Designer (AI-fluent)',
       downloadPdf: 'Download PDF',
       summaryTitle: 'Professional Summary',
       summary: 'Product Designer with 12+ years of professional design experience. I combine product thinking, visual design, and creative technology with a solid understanding of interaction patterns and usability heuristics to create experiences that feel intuitive, polished, and effortless to use.',
@@ -523,7 +523,7 @@ export const dictionaries: Record<Locale, Dictionary> = {
     resumePage: {
       title: 'Curriculum',
       eyebrow: 'RECORRIDO PROFESIONAL',
-      subtitle: 'Sr Product Designer / Visual Designer (IA fluent)',
+      subtitle: 'Sr Product Designer / Visual Designer (AI-fluent)',
       downloadPdf: 'Descargar PDF',
       summaryTitle: 'Resumen Profesional',
       summary: 'Product Designer con más de 12 años de experiencia profesional en diseño. Combino pensamiento de producto, diseño visual y tecnología creativa con una comprensión sólida de patrones de interacción y heurísticas de usabilidad para crear experiencias intuitivas, cuidadas y fáciles de usar.',
