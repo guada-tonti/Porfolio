@@ -1,4 +1,11 @@
 export const productDropAssets = {
+  "brand-logo": { "src": "/images/projects/product-drop/brand-logo-v2.webp", "width": 2120, "height": 300 },
+  "collection-01": { "src": "/images/projects/product-drop/collection-01.webp", "width": 900, "height": 1125 },
+  "collection-02": { "src": "/images/projects/product-drop/collection-02.webp", "width": 900, "height": 1125 },
+  "collection-03": { "src": "/images/projects/product-drop/collection-03.webp", "width": 900, "height": 1125 },
+  "collection-04": { "src": "/images/projects/product-drop/collection-04.webp", "width": 900, "height": 1125 },
+  "collection-05": { "src": "/images/projects/product-drop/collection-05.webp", "width": 900, "height": 1125 },
+  "collection-06": { "src": "/images/projects/product-drop/collection-06.webp", "width": 900, "height": 1125 },
   "hero": {
     "src": "/images/projects/product-drop/hero.webp",
     "width": 2048,

@@ -31,6 +31,22 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
   const heading = 'mb-3 text-xs font-mono uppercase tracking-wider text-zinc-400';
   const paragraph = 'mb-6 max-w-3xl text-sm leading-relaxed text-zinc-700';
   return <div className="mb-14 space-y-14">
+    <section aria-labelledby="product-drop-brand">
+      <h2 id="product-drop-brand" className={heading}>{es ? 'Marca ficticia y colección' : 'Fictional brand and collection'}</h2>
+      <p className={paragraph}>{es ? 'Creé KAMPUS FOOTWEAR como una marca ficticia de calzado que lanza ediciones especiales inspiradas en distintas décadas. Cada modelo tiene su propia identidad y referencias culturales, que dan forma al lenguaje visual, espacial y sonoro de la experiencia.' : 'I created KAMPUS FOOTWEAR as a fictional footwear brand releasing special editions inspired by different decades. Each model has its own identity and cultural references, shaping the experience’s visual, spatial and sound design.'}</p>
+      <figure className="mb-8">
+        <div className="bg-white px-6 py-8 sm:px-12 sm:py-10">
+          <Image src={assets['brand-logo'].src} width={assets['brand-logo'].width} height={assets['brand-logo'].height}
+            alt={es ? 'Logo de KAMPUS FOOTWEAR con su símbolo de estrella alargada.' : 'KAMPUS FOOTWEAR logo with its elongated star symbol.'}
+            sizes="(min-width: 768px) 576px, 100vw" className="mx-auto h-auto w-full max-w-xl" />
+        </div>
+        <figcaption className="mt-2 text-xs leading-relaxed text-zinc-500">{es ? 'Identidad de la marca ficticia KAMPUS FOOTWEAR.' : 'Identity for the fictional KAMPUS FOOTWEAR brand.'}</figcaption>
+      </figure>
+      <p className={paragraph}>{es ? 'La colección recorre seis décadas, de los años 50 a los 2000. Generé e iteré las imágenes de producto con Google Flow, seleccionando y refinando las propuestas para mantener una familia reconocible y diferenciar el carácter de cada época.' : 'The collection spans six decades, from the 1950s to the 2000s. I generated and iterated on product imagery with Google Flow, selecting and refining the designs to keep the collection cohesive while giving each decade its own character.'}</p>
+      <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
+        {eras.map((era, index) => <Visual key={era} name={`collection-0${index + 1}` as AssetName} caption={era} small />)}
+      </div>
+    </section>
     <section>
       <h2 className={heading}>{es ? 'De la guía visual a la implementación' : 'From visual direction to implementation'}</h2>
       <p className={paragraph}>{es ? 'La guía de Figma define un sistema común de composición y jerarquías, con paletas y recursos gráficos específicos para cada década. La conecté a Codex mediante MCP para usarla como referencia durante el desarrollo y revisar el resultado contra una intención visual explícita.' : 'The Figma guide establishes shared composition and hierarchy rules, with decade-specific palettes and graphic elements. I connected it to Codex through MCP to guide implementation and review the output against a clear visual intention.'}</p>
