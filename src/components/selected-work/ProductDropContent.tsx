@@ -68,7 +68,9 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
     <section>
       <h2 className={heading}>{es ? 'El tiempo lineal como núcleo de interacción' : 'Linear time at the heart of the interaction'}</h2>
       <p className={paragraph}>{es ? 'La mayoría de los sitios se recorren de arriba abajo. Mi intención era explorar algo distinto a lo tradicional y reforzar el concepto: el tiempo se vive y se atraviesa. Pensé en trabajar sobre el eje Z, creando un túnel en el que el usuario se adentra al hacer scroll y recorre diferentes entornos.' : 'Most websites are explored from top to bottom. I wanted to try something beyond that familiar pattern and reinforce the concept: time is something we experience and move through. I decided to work along the Z axis, creating a tunnel that visitors move deeper into as they scroll, traveling through different environments.'}</p>
-      <Visual name="tunnel-wireframe" caption={es ? 'Wireframe conceptual del túnel: planos en profundidad, producto central y contenidos en las paredes. Visualización generada con IA para explicar la interacción.' : 'Conceptual tunnel wireframe: receding planes, a central product and wall-mounted content. AI-generated visualization illustrating the interaction.'} />
+      <div className="w-1/2">
+        <Visual name="tunnel-wireframe" caption={es ? 'Wireframe conceptual del túnel: planos en profundidad, producto central y contenidos en las paredes. Visualización generada con IA para explicar la interacción.' : 'Conceptual tunnel wireframe: receding planes, a central product and wall-mounted content. AI-generated visualization illustrating the interaction.'} />
+      </div>
     </section>
     <section>
       <h2 className={heading}>{es ? 'De la guía visual a la implementación' : 'From visual direction to implementation'}</h2>
