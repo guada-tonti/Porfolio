@@ -1,3 +1,4 @@
+import { DevelopmentToolsGuide } from '@/components/learning/DevelopmentToolsGuide';
 import { ProjectExplorer } from '@/components/learning/ProjectExplorer';
 import { SoftwareDiagram } from '@/components/learning/SoftwareDiagram';
 import { IllustratedParagraphs } from '@/components/learning/IllustratedParagraphs';
@@ -83,6 +84,7 @@ export default async function LearningArticlePage({ params }: Props) {
                   </div>
                 ))}
               </div>
+              {section.developmentGuide && <DevelopmentToolsGuide kind={section.developmentGuide} locale={locale} />}
               {section.softwareDiagram && <SoftwareDiagram kind={section.softwareDiagram} locale={locale} />}
               {section.references && (
                 <details className="mt-5 text-xs leading-relaxed text-zinc-500" style={{ fontFamily: 'Arial, sans-serif' }}>

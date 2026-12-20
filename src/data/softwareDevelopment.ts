@@ -1,3 +1,4 @@
+import { developmentToolSections } from './developmentTools';
 import type { LearningSection } from './learning';
 
 export const softwareDevelopmentSections: LearningSection[] = [
@@ -40,6 +41,7 @@ export const softwareDevelopmentSections: LearningSection[] = [
       "en": []
     }
   },
+  ...developmentToolSections,
   {
     "id": "seeing-the-project",
     "title": {
