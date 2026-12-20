@@ -46,6 +46,10 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
       <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
         {eras.map((era, index) => <Visual key={era} name={`collection-0${index + 1}` as AssetName} caption={era} small />)}
       </div>
+      <div className="mt-8">
+        <p className={paragraph}>{es ? 'Después de definir los diseños, generé diferentes vistas de cada modelo para mantener la consistencia visual en las distintas instancias de la experiencia en las que aparecen.' : 'Once the designs were defined, I generated multiple views of each model to maintain visual consistency wherever it appears throughout the experience.'}</p>
+        <Visual name="product-views" caption={es ? 'Cruiser 50: vistas laterales, de la suela y desde arriba como referencia de consistencia del producto.' : 'Cruiser 50: side, sole and top views as a reference for product consistency.'} />
+      </div>
     </section>
     <section>
       <h2 className={heading}>{es ? 'El tiempo lineal como núcleo de interacción' : 'Linear time at the heart of the interaction'}</h2>
