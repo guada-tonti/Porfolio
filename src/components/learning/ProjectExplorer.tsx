@@ -166,7 +166,7 @@ function ExplorerWorkspace({ project, locale, panelId }: { project: ExplorerProj
       </div>
       <div className="pe-info" ref={info} tabIndex={-1} role="region" aria-labelledby={`${panelId}-filename`}>
         <div className="pe-info-heading"><FileIcon node={selected} open /><div><p className="pe-path">{project.root}/{selected.path}</p><h3 id={`${panelId}-filename`}>{name(selected)}{selected.kind === 'folder' ? '/' : ''}</h3></div></div>
-        <p className="pe-kind">{selected.kind === 'folder' ? (es ? 'Carpeta' : 'Folder') : fileFormats[selected.kind].label}{selected.generated && <span>{es ? 'Generado' : 'Generated'}</span>}</p>
+        <p className="pe-kind">{selected.kind === 'folder' ? (selected.path === '' ? (es ? 'Carpeta raíz' : 'Project root') : (es ? 'Carpeta' : 'Folder')) : fileFormats[selected.kind].label}{selected.generated && <span>{es ? 'Generado' : 'Generated'}</span>}</p>
         <p className="pe-purpose">{selected.purpose[locale]}</p>
         {selected.kind === 'folder' ? <div className="pe-folder-content">
           <h4>{es ? 'Qué encontramos aquí' : 'What you can find here'}</h4>
