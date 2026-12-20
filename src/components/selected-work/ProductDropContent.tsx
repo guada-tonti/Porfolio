@@ -33,7 +33,7 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
   return <div className="mb-14 space-y-14">
     <section aria-labelledby="product-drop-brand">
       <h2 id="product-drop-brand" className={heading}>{es ? 'Marca ficticia y colección' : 'Fictional brand and collection'}</h2>
-      <p className={paragraph}>{es ? 'Creé KAMPUS FOOTWEAR como una marca ficticia de calzado que lanza ediciones especiales inspiradas en distintas décadas. Cada modelo tiene su propia identidad y referencias culturales, que dan forma al lenguaje visual, espacial y sonoro de la experiencia.' : 'I created KAMPUS FOOTWEAR as a fictional footwear brand releasing special editions inspired by different decades. Each model has its own identity and cultural references, shaping the experience’s visual, spatial and sound design.'}</p>
+      <p className={paragraph}>{es ? 'Para este proyecto de exploración experimental usé una marca ficticia. Cuando era chiquita me gustaba dibujar diseños de zapatillas inventados, así que reconecté con eso. Pensé en la cultura a través del paso del tiempo como concepto y trabajé con herramientas de IA generativa para diseñar los modelos. Un modelo por década, de los 60 a los 2000.' : 'I used a fictional brand for this experimental exploration. As a child, I loved sketching sneakers I had invented, so this project was a way to reconnect with that. I chose culture through the passage of time as the concept and used generative AI tools to design the sneakers: one model per decade, from the 1960s to the 2000s.'}</p>
       <figure className="mb-8">
         <div className="bg-white px-6 py-8 sm:px-12 sm:py-10">
           <Image src={assets['brand-logo'].src} width={assets['brand-logo'].width} height={assets['brand-logo'].height}
