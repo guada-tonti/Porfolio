@@ -25,6 +25,10 @@ export const softwareDevelopmentSections: LearningSection[] = [
         "We’ll follow a web project throughout this article. Mobile apps, desktop programs and other kinds of software exist too, and they don’t all work in the same way."
       ]
     },
+    "paragraphHeadings": {
+      "es": { "2": "¿Qué tipos de archivos podemos encontrar?" },
+      "en": { "2": "What types of files might we find?" }
+    },
     "emphasizedParagraphs": {
       "es": [
         0,
