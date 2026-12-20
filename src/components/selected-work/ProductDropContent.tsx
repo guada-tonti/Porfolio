@@ -88,6 +88,9 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
       </div>
     </section>
     <section>
+      <div className="mb-8">
+        <Visual name="hero" caption={es ? 'Producto e imágenes de campaña integrados en el túnel interactivo.' : 'Product and campaign imagery integrated into the interactive tunnel.'} />
+      </div>
       <h2 className={heading}>{es ? 'Una colección, seis universos visuales' : 'One collection, six visual worlds'}</h2>
       <p className={paragraph}>{es ? 'Generé e iteré las imágenes de campaña con Google Flow y GPT Image. La selección y dirección de arte mantienen un vínculo reconocible entre época, producto, personajes, escenarios y color.' : 'I generated and iterated on the campaign imagery with Google Flow and GPT Image. Selection and art direction connect each decade’s product, characters, setting and palette into a recognizable visual world.'}</p>
       <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">

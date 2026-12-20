@@ -4,12 +4,13 @@ import Image from 'next/image';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { Locale } from '@/data/types';
+import './KampusPreview.css';
 
 type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 type PlaybackControls = { toggle: () => void; posterReady: () => void };
 
 /** A silent, on-demand preview. The poster remains visible until playback starts. */
-export function KampusPreview({ locale, onReady }: { locale: Locale; onReady: () => void }) {
+export function KampusPreview({ locale, onReady, fit = 'cover' }: { locale: Locale; onReady?: () => void; fit?: 'cover' | 'contain' }) {
   const host = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const controls = useRef<PlaybackControls | null>(null);
@@ -108,15 +109,17 @@ export function KampusPreview({ locale, onReady }: { locale: Locale; onReady: ()
       preload
       sizes="(max-width: 700px) 100vw, (max-width: 1440px) calc(100vw - 96px), 1344px"
       className="lab-image"
+      style={fit === 'contain' ? { objectFit: 'contain' } : undefined}
       onLoad={() => {
         posterLoaded.current = true;
-        onReady();
+        onReady?.();
         controls.current?.posterReady();
       }}
     />
     <video
       ref={video}
       className={`kampus-preview-video ${hasFrame && !failed ? 'has-frame' : ''}`}
+      style={fit === 'contain' ? { objectFit: 'contain' } : undefined}
       muted
       loop
       playsInline

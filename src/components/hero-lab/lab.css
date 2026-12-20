@@ -34,13 +34,6 @@
 .immersive:focus-within :is(.lab-role,.immersive-title-line>span,.immersive-hero-actions,.immersive-project-controls,.immersive-gallery,.immersive-screen,.immersive-meta,.immersive-index,.lab-signature){animation:none!important}
 
 /* Silent KAMPUS preview shares the image frame and keeps a stable poster beneath it. */
-.kampus-preview{position:absolute;inset:0}
-.kampus-preview-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease}
-.kampus-preview-video.has-frame{opacity:1}
-.kampus-preview-control{position:absolute;right:12px;bottom:10px;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:36px;padding:8px 12px;background:#161916e6;color:#eceee6;font:10px var(--font-geist-mono),monospace}
-.kampus-preview-control:hover{background:#161916}
-.kampus-preview-control:focus-visible{outline:2px solid #eceee6;outline-offset:-4px}
-@media(max-width:700px){.kampus-preview-video{object-fit:contain}.kampus-preview-control{right:8px;bottom:4px;min-height:44px}}
 
 /* The selected project brightens its own segment of the index rule. */
 .immersive-index button{position:relative}

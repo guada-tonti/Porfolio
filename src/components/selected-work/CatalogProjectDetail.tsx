@@ -1,3 +1,4 @@
+import { KampusPreview } from '@/components/hero-lab/KampusPreview';
 import { ProductDropContent, ProductDropLinks } from './ProductDropContent';
 import { ProjectEventGallery } from './ProjectEventGallery';
 import { generatedProjectBackgrounds } from '@/data/generatedProjectBackgrounds';
@@ -45,7 +46,11 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
         </div>
       </ProjectHero>
       <ProjectHeroVisual>
-        {project.id === 'poap-moments-redesign' ? (
+        {project.id === 'product-drop' ? (
+          <figure className="relative mb-14 aspect-[2048/1114] w-full overflow-hidden rounded-xl bg-zinc-950">
+            <KampusPreview locale={currentLocale} fit="contain" />
+          </figure>
+        ) : project.id === 'poap-moments-redesign' ? (
           <BeforeAfterComparison locale={currentLocale}
             beforeSrc="/images/projects/moments-comparison/before-clean.png"
             afterSrc="/images/projects/moments-comparison/after-home.png" />
