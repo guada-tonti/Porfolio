@@ -10,7 +10,7 @@ export default async function LearningPage({ params }: { params: Promise<{ local
   const es = locale === 'es';
   return (
     <article className="w-full max-w-4xl mx-auto px-6 md:px-12 pt-6 pb-12 md:py-20">
-      <LearningHeader title="Learning Journal" subtitle={es ? 'Ordenando el caos de lo que voy aprendiendo' : 'Making sense of the things I’m learning.'} />
+      <LearningHeader title="Learning Journal" subtitle={es ? 'Ordenando lo que voy aprendiendo' : 'Making sense of the things I’m learning.'} />
       <p className="text-base leading-relaxed text-zinc-700">
         {es ? 'Una colección de conceptos, explicaciones visuales y apuntes ordenados. Un intento de transformar conceptos complejos en ideas más fáciles de entender. Para mi propio proceso de aprendizaje y para quien le resulte útil.' : 'A collection of concepts, visual explanations, and organized notes. An attempt to make complex ideas easier to understand. For my own learning and for anyone who finds it useful.'}
       </p>
