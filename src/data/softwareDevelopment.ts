@@ -10,6 +10,7 @@ export const softwareDevelopmentSections: LearningSection[] = [
     "paragraphs": {
       "es": [
         "Detrás de un sitio o una aplicación suele haber algo bastante concreto: **archivos organizados en carpetas**. Algunos contienen instrucciones; otros definen la apariencia, guardan datos o aportan imágenes y configuraciones. Estos archivos pueden hacer referencia unos a otros, permitiendo que sus contenidos y funcionalidades se complementen. Juntos forman un proyecto.",
+        "Por ejemplo, un archivo HTML puede hacer referencia a un archivo CSS que define su apariencia, a un archivo JavaScript que incorpora comportamientos o a una imagen ubicada en otra carpeta del proyecto.",
         "Imaginemos que queremos crear un sitio para mostrar nuestros trabajos. La pantalla que diseñamos es el resultado visible, pero el proyecto también contiene las instrucciones y los recursos que hacen posible mostrarla y utilizarla.",
         "Cuando trabajamos con un **agente de código**, le damos acceso a ese proyecto para que pueda leer, crear, modificar o eliminar archivos dentro del alcance que le permitimos. Pedirle que cambie un botón no modifica solamente un dibujo: cambia los archivos que definen esa parte de la experiencia.",
         "Llamamos **código fuente** a las instrucciones escritas con las que desarrollamos el software. No siempre son exactamente los archivos que recibe quien lo usa: algunas herramientas los transforman y preparan antes de entregar una versión que el navegador pueda ejecutar.",
@@ -17,6 +18,7 @@ export const softwareDevelopmentSections: LearningSection[] = [
       ],
       "en": [
         "Behind a website or an app, there is usually something quite tangible: **files organized into folders**. Some contain instructions; others define the appearance, hold data, or provide images and settings. These files can reference one another, allowing their content and functionality to work together. Together, they make up a project.",
+        "For example, an HTML file can reference a CSS file that defines its appearance, a JavaScript file that adds behavior, or an image stored in another folder within the project.",
         "Let’s say we’re building a website to showcase our work. The screen we design is the visible result, but the project also includes the instructions and resources that make that screen work.",
         "When we work with a **coding agent**, we give it access to the project so it can read, create, change or delete files within the permissions we allow. Asking it to change a button does more than update a picture: it changes the files that define that part of the experience.",
         "**Source code** is the set of written instructions we use to develop software. It isn’t always exactly what people receive: some tools transform and prepare those files before delivering a version a browser can run.",
@@ -29,14 +31,16 @@ export const softwareDevelopmentSections: LearningSection[] = [
         1,
         2,
         3,
-        4
+        4,
+        5
       ],
       "en": [
         0,
         1,
         2,
         3,
-        4
+        4,
+        5
       ]
     },
     "softwareDiagram": "project"
