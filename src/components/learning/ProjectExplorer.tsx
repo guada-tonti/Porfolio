@@ -209,6 +209,5 @@ export function ProjectExplorer({ locale }: { locale: Locale }) {
       </button>)}
     </div>
     <ExplorerWorkspace key={explorerProjects[active].id} project={explorerProjects[active]} locale={locale} panelId={`${id}-${explorerProjects[active].id}`} />
-    <p className="pe-caption">{es ? 'Cinco ejemplos, no una estructura obligatoria. La organización cambia según las tecnologías y las necesidades del proyecto. Los nombres de archivo son los mismos en ambos idiomas.' : 'Five examples, not a required structure. Organization varies with technologies and project needs. File names stay the same in both languages.'}</p>
   </div></>;
 }

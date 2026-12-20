@@ -73,7 +73,6 @@ html[data-color-mode='dark'] .project-explorer { --pe-active: #302d39; --pe-acce
 .pe-folder-content button:hover, .pe-related button:hover { background: var(--pe-hover); }
 .pe-related { border-top: 1px solid var(--pe-border); margin-top: 22px; }
 .pe-related button svg { flex-shrink: 0; }
-.pe-caption { padding: 14px 20px; border-top: 1px solid var(--pe-border); color: var(--pe-muted); font-size: 11px; line-height: 1.65; }
 .pe-selection-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px !important; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-explorer [data-file-kind='folder'] { color: var(--pe-muted); }
 .project-explorer :is([data-file-kind='tsx'],[data-file-kind='jsx'],[data-file-kind='ts']) { color: #5281a4; }
