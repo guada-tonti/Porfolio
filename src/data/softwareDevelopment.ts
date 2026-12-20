@@ -36,34 +36,9 @@ export const softwareDevelopmentSections: LearningSection[] = [
       "en": "What types of files might we find?"
     },
     "paragraphs": {
-      "es": [
-        "Imaginemos que queremos crear un sitio para mostrar nuestros trabajos. La pantalla que diseñamos es el resultado visible, pero el proyecto también contiene las instrucciones y los recursos que hacen posible mostrarla y utilizarla.",
-        "Cuando trabajamos con un **agente de código**, le damos acceso a ese proyecto para que pueda leer, crear, modificar o eliminar archivos dentro del alcance que le permitimos. Pedirle que cambie un botón no modifica solamente un dibujo: cambia los archivos que definen esa parte de la experiencia.",
-        "Llamamos **código fuente** a las instrucciones escritas con las que desarrollamos el software. No siempre son exactamente los archivos que recibe quien lo usa: algunas herramientas los transforman y preparan antes de entregar una versión que el navegador pueda ejecutar.",
-        "Vamos a usar el desarrollo web como hilo conductor. También existen aplicaciones móviles, programas de escritorio y otros tipos de software; no todos funcionan de la misma manera."
-      ],
-      "en": [
-        "Let’s say we’re building a website to showcase our work. The screen we design is the visible result, but the project also includes the instructions and resources that make that screen work.",
-        "When we work with a **coding agent**, we give it access to the project so it can read, create, change or delete files within the permissions we allow. Asking it to change a button does more than update a picture: it changes the files that define that part of the experience.",
-        "**Source code** is the set of written instructions we use to develop software. It isn’t always exactly what people receive: some tools transform and prepare those files before delivering a version a browser can run.",
-        "We’ll follow a web project throughout this article. Mobile apps, desktop programs and other kinds of software exist too, and they don’t all work in the same way."
-      ]
-    },
-    "emphasizedParagraphs": {
-      "es": [
-        0,
-        1,
-        2,
-        3
-      ],
-      "en": [
-        0,
-        1,
-        2,
-        3
-      ]
-    },
-    "softwareDiagram": "project"
+      "es": [],
+      "en": []
+    }
   },
   {
     "id": "seeing-the-project",
