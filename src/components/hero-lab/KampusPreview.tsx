@@ -10,7 +10,7 @@ type Connection = EventTarget & { saveData?: boolean; effectiveType?: string };
 type PlaybackControls = { toggle: () => void; posterReady: () => void };
 
 /** A silent, on-demand preview. The poster remains visible until playback starts. */
-export function KampusPreview({ locale, onReady, fit = 'cover' }: { locale: Locale; onReady?: () => void; fit?: 'cover' | 'contain' }) {
+export function KampusPreview({ locale, onReady, fit = 'cover', includeIntro = false }: { locale: Locale; onReady?: () => void; fit?: 'cover' | 'contain'; includeIntro?: boolean }) {
   const host = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const controls = useRef<PlaybackControls | null>(null);
@@ -46,8 +46,8 @@ export function KampusPreview({ locale, onReady, fit = 'cover' }: { locale: Loca
       // Attach just one file, after it can actually be shown. No speculative video download.
       if (!element.getAttribute('src')) {
         element.src = matchMedia('(max-width: 700px)').matches
-          ? '/videos/product-drop/tunnel-preview-mobile.mp4'
-          : '/videos/product-drop/tunnel-preview.mp4';
+          ? (includeIntro ? '/videos/product-drop/tunnel-intro-mobile.mp4' : '/videos/product-drop/tunnel-preview-mobile.mp4')
+          : (includeIntro ? '/videos/product-drop/tunnel-intro.mp4' : '/videos/product-drop/tunnel-preview.mp4');
       }
       element.muted = true;
       void element.play().catch(() => {
@@ -99,11 +99,11 @@ export function KampusPreview({ locale, onReady, fit = 'cover' }: { locale: Loca
       element.removeAttribute('src');
       element.load();
     };
-  }, []);
+  }, [includeIntro]);
 
   return <div ref={host} className="kampus-preview">
     <Image
-      src="/images/projects/product-drop/tunnel-preview-poster.webp"
+      src={includeIntro ? '/images/projects/product-drop/tunnel-intro-poster.webp' : '/images/projects/product-drop/tunnel-preview-poster.webp'}
       alt={es ? 'Immersive Product Launch: recorrido por el túnel de zapatillas.' : 'Immersive Product Launch: a journey through the sneaker tunnel.'}
       fill
       preload
