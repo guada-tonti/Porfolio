@@ -1,5 +1,5 @@
 export const productDropAssets = {
-  "tunnel-wireframe": { "src": "/images/projects/product-drop/tunnel-wireframe-tilted.webp", "width": 1672, "height": 941 },
+  "tunnel-wireframe": { "src": "/images/projects/product-drop/tunnel-wireframe-clean.webp", "width": 1672, "height": 941 },
   "brand-logo": { "src": "/images/projects/product-drop/brand-logo-v2.webp", "width": 2120, "height": 300 },
   "collection-01": { "src": "/images/projects/product-drop/collection-01.webp", "width": 900, "height": 1125 },
   "collection-02": { "src": "/images/projects/product-drop/collection-02.webp", "width": 900, "height": 1125 },
