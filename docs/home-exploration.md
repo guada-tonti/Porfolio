@@ -85,3 +85,10 @@ KAMPUS Product Drop is now first and initially selected, followed by Moments, th
 The selected rectangle preserves its original content width. A viewport-wide gallery places the neighboring panels outside that container, reaching the page edges with a 24 px gap. The side previews are vertically centered at 80% of the active project’s height. Container units derive the central width from the actual hero content, including its 1344 px maximum. At mobile widths the original full-width media remains, so the outside previews are offscreen/hidden. The chevrons align to the right content edge.
 
 Verified at 1280 px: central media remains 1184 px wide with 48 px side margins. At 1680 px it remains 1344 px wide while the gallery spans 0–1680 px. At 390 px the central media remains 390 px wide with no horizontal page overflow. Tested both slide directions, circular navigation, rapid changes, keyboard input, index synchronization and KAMPUS first in Spanish and English. Browser console has no errors. TypeScript and targeted ESLint passed. Changes are confined to V2.
+
+
+## Product Drop case study — shutter interaction clip
+
+The case study uses `includeIntro` on the shared `KampusPreview` component. Its source is `KAMPUS-FOOTWEAR-TEASER-V8-1080p.mp4`, interval 3–18.5 seconds: cursor reveal through the closed shutter, opening, then Cruiser 50, Orbit 60 and Groove 70. The 15.5-second silent exports are H.264/yuv420p, 24 fps, MP4 faststart, 1280 × 720 (CRF 27) and 768 × 432 (CRF 28), with no cropping. A matching first-frame poster is local.
+
+Only `includeIntro` selects `tunnel-intro-v8*.mp4` and its poster. The home continues to use its original `tunnel-preview*.mp4` assets and poster.

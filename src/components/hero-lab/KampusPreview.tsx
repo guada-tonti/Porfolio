@@ -46,8 +46,8 @@ export function KampusPreview({ locale, onReady, fit = 'cover', includeIntro = f
       // Attach just one file, after it can actually be shown. No speculative video download.
       if (!element.getAttribute('src')) {
         element.src = matchMedia('(max-width: 700px)').matches
-          ? (includeIntro ? '/videos/product-drop/tunnel-intro-mobile.mp4' : '/videos/product-drop/tunnel-preview-mobile.mp4')
-          : (includeIntro ? '/videos/product-drop/tunnel-intro.mp4' : '/videos/product-drop/tunnel-preview.mp4');
+          ? (includeIntro ? '/videos/product-drop/tunnel-intro-v8-mobile.mp4' : '/videos/product-drop/tunnel-preview-mobile.mp4')
+          : (includeIntro ? '/videos/product-drop/tunnel-intro-v8.mp4' : '/videos/product-drop/tunnel-preview.mp4');
       }
       element.muted = true;
       void element.play().catch(() => {
@@ -103,7 +103,7 @@ export function KampusPreview({ locale, onReady, fit = 'cover', includeIntro = f
 
   return <div ref={host} className="kampus-preview">
     <Image
-      src={includeIntro ? '/images/projects/product-drop/tunnel-intro-poster.webp' : '/images/projects/product-drop/tunnel-preview-poster.webp'}
+      src={includeIntro ? '/images/projects/product-drop/tunnel-intro-v8-poster.webp' : '/images/projects/product-drop/tunnel-preview-poster.webp'}
       alt={es ? 'Immersive Product Launch: recorrido por el túnel de zapatillas.' : 'Immersive Product Launch: a journey through the sneaker tunnel.'}
       fill
       preload
