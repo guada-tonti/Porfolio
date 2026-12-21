@@ -1176,6 +1176,38 @@ export const testimonials: Testimonial[] = [
     platformLabel: 'LinkedIn',
     isPlaceholder: false,
   },
+  {
+    id: 't-yanel-lopez',
+    quote: {
+      es: '“Guada es una excelente diseñadora. Con experiencia en diseño web, piezas gráficas para redes, material institucional y mailing, entre otros. Trabajé con ella en el área de Marketing y mostró ser responsable, flexible y tener capacidad de aprendizaje.”',
+      en: '“Guada is an excellent designer, with experience in web design, social media graphics, corporate materials and email campaigns, among other areas. I worked with her on the Marketing team, where she proved to be responsible, adaptable and quick to learn.”',
+    },
+    author: 'Yanel Lopez',
+    avatar: '',
+    relationship: {
+      en: 'Marketing Director at Aerolab',
+      es: 'Directora de Marketing en Aerolab',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
+  },
+  {
+    id: 't-juan-maria-migliore',
+    quote: {
+      es: '“Muy comprometida con el buen resultado final de sus trabajos. Excelente disposición a trabajar en equipo y resolver cualquier conflicto que se presentara. Todos los proyectos que realizamos juntos se resolvieron de manera exitosa.”',
+      en: '“She is deeply committed to delivering great results. She is always willing to collaborate and resolve any issues that arise. Every project we worked on together was completed successfully.”',
+    },
+    author: 'Juan María Migliore',
+    avatar: '',
+    relationship: {
+      en: 'Front-end Developer at Aerolab',
+      es: 'Desarrollador Front-end en Aerolab',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
+  },
 ];
 
 export const socialLinks = [
