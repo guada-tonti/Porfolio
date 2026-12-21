@@ -1078,22 +1078,6 @@ export const testimonials: Testimonial[] = [
     isPlaceholder: false,
   },
   {
-    id: 't-agustin-linenberg',
-    quote: {
-      es: '“Guada se sumó a nuestro equipo y nos ayudó a llevar adelante varias iniciativas junto al área de Marketing. Es una profesional muy atenta, detallista y meticulosa en el trabajo que realiza, con un excelente ojo para el diseño.”',
-      en: '“Guada joined our team and helped us move several initiatives forward in collaboration with the Marketing team. She is a highly attentive, detail-oriented professional who approaches her work with meticulous care and has an excellent eye for design.”',
-    },
-    author: 'Agustin Linenberg',
-    avatar: '',
-    relationship: {
-      en: 'Co-Founder & CEO at Aerolab',
-      es: 'Cofundador y CEO de Aerolab',
-    },
-    platform: 'linkedin',
-    platformLabel: 'LinkedIn',
-    isPlaceholder: false,
-  },
-  {
     id: 't-sam-gilbert',
     quote: {
       en: '“There are few people that I’ve worked with in my life that are as talented in their craft as you are in yours. You’re an incredible designer, and an even better thinker - often several steps ahead of everyone else when it comes to the endless "what ifs" of UX. I admire it greatly and will sincerely miss working with you.”',
@@ -1107,22 +1091,6 @@ export const testimonials: Testimonial[] = [
     },
     platform: 'linkedin',
     platformLabel: 'LinkedIn',
-    isPlaceholder: false,
-  },
-  {
-    id: 't-thibault-simar',
-    quote: {
-      en: "“One last thing that we didn’t mentioned in the call was the great work from Guadalupe, this helps us a lot to think and project ourselves in the future - really cool to work with you guys. Cheers!!”",
-      es: "“Una última cosa que no mencionamos en la llamada fue el gran trabajo de Guadalupe. Esto nos ayuda mucho a pensar y proyectarnos hacia el futuro. Es realmente un placer trabajar con ustedes. ¡Saludos!”",
-    },
-    author: 'Thibault Simar',
-    avatar: '',
-    relationship: {
-      en: 'Art Director at The Sandbox',
-      es: 'Director de Arte en The Sandbox',
-    },
-    platform: 'telegram',
-    platformLabel: 'Telegram',
     isPlaceholder: false,
   },
   {
@@ -1175,6 +1143,38 @@ export const testimonials: Testimonial[] = [
     platform: 'linkedin',
     platformLabel: 'LinkedIn',
     isPlaceholder: true,
+  },
+  {
+    id: 't-thibault-simar',
+    quote: {
+      en: "“One last thing that we didn’t mentioned in the call was the great work from Guadalupe, this helps us a lot to think and project ourselves in the future - really cool to work with you guys. Cheers!!”",
+      es: "“Una última cosa que no mencionamos en la llamada fue el gran trabajo de Guadalupe. Esto nos ayuda mucho a pensar y proyectarnos hacia el futuro. Es realmente un placer trabajar con ustedes. ¡Saludos!”",
+    },
+    author: 'Thibault Simar',
+    avatar: '',
+    relationship: {
+      en: 'Art Director at The Sandbox',
+      es: 'Director de Arte en The Sandbox',
+    },
+    platform: 'telegram',
+    platformLabel: 'Telegram',
+    isPlaceholder: false,
+  },
+  {
+    id: 't-agustin-linenberg',
+    quote: {
+      es: '“Guada se sumó a nuestro equipo y nos ayudó a llevar adelante varias iniciativas junto al área de Marketing. Es una profesional muy atenta, detallista y meticulosa en el trabajo que realiza, con un excelente ojo para el diseño.”',
+      en: '“Guada joined our team and helped us move several initiatives forward in collaboration with the Marketing team. She is a highly attentive, detail-oriented professional who approaches her work with meticulous care and has an excellent eye for design.”',
+    },
+    author: 'Agustin Linenberg',
+    avatar: '',
+    relationship: {
+      en: 'Co-Founder & CEO at Aerolab',
+      es: 'Cofundador y CEO de Aerolab',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
   },
 ];
 
