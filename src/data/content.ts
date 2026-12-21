@@ -1061,6 +1061,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 't-tory-moore-design-system',
+    hidden: true, // Preserved for reuse; hidden to avoid repeating Tory’s recommendation.
     quote: {
       en: '“Guada has an unusually strong combination of design judgment, precision, and attention to detail, which made her our go-to person for design audits and ultimately led us to give her ownership of our design system. […] She is also deeply curious and technically savvy, with a strong understanding of modern design practices and emerging technologies.”',
       es: '“Tiene una combinación inusual de criterio de diseño, precisión y atención al detalle, que la convirtió en nuestra referente para las auditorías de diseño y finalmente nos llevó a darle la responsabilidad de nuestro sistema de diseño. […] Guada también es profundamente curiosa y tiene un gran dominio técnico, con una sólida comprensión de las prácticas modernas de diseño y las tecnologías emergentes.”',

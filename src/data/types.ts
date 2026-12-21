@@ -52,6 +52,7 @@ export interface ServiceItem {
 
 export interface Testimonial {
   id: string;
+  hidden?: boolean;
   quote: {
     en: string;
     es: string;

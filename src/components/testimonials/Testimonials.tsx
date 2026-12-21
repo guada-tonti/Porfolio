@@ -3,7 +3,9 @@
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Locale } from '@/data/types';
-import { testimonials, dictionaries } from '@/data/content';
+import { testimonials as allTestimonials, dictionaries } from '@/data/content';
+
+const testimonials = allTestimonials.filter(item => !item.hidden);
 
 interface TestimonialsProps {
   currentLocale: Locale;
