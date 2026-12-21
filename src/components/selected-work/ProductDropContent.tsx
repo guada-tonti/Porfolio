@@ -74,7 +74,7 @@ export function ProductDropContent({ locale }: { locale: Locale }) {
     </section>
     <section>
       <h2 className={heading}>{es ? 'De la guía visual a la implementación' : 'From visual direction to implementation'}</h2>
-      <p className={paragraph}>{es ? 'La guía de Figma define un sistema común de composición y jerarquías, con paletas y recursos gráficos específicos para cada década. La conecté a Codex mediante MCP para usarla como referencia durante el desarrollo y revisar el resultado contra una intención visual explícita.' : 'The Figma guide establishes shared composition and hierarchy rules, with decade-specific palettes and graphic elements. I connected it to Codex through MCP to guide implementation and review the output against a clear visual intention.'}</p>
+      <p className={paragraph}>{es ? 'La guía de Figma define un sistema común de composición y jerarquías, con paletas y recursos gráficos específicos para cada década. La conecté a Codex mediante MCP para usarla como referencia durante el desarrollo y revisar el resultado contra una intención visual explícita.' : 'Worked on a Figma visual guide for agents that establishes composition and hierarchy rules, with decade-specific color palettes and graphic elements. I connected it to Codex through MCP to guide implementation and review the output against a clear visual intention.'}</p>
       <div className="grid grid-cols-2 gap-x-5 gap-y-6 md:grid-cols-3">
         {eras.map((era, index) => <Visual key={era} name={`guide-0${index + 1}` as AssetName} caption={era} small />)}
       </div>
