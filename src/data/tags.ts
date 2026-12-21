@@ -34,7 +34,7 @@ export const catalogTags = [
   { id: 'mobile-app', dimension: 'type', label: { en: 'Mobile App', es: 'Aplicación móvil' }, background: '#D8EBFF', color: '#20202B', order: 11 },
   { id: 'website', dimension: 'type', label: { en: 'Website', es: 'Sitio Web' }, background: '#D8EBFF', color: '#20202B', order: 11 },
   { id: 'game', dimension: 'type', label: { en: 'Games', es: 'Juegos' }, background: '#D8F5F0', color: '#20202B', order: 12 },
-  { id: 'interactive-experience', dimension: 'type', label: { en: 'Interactive and Immersive Experiences', es: 'Experiencias interactivas e inmersivas' }, background: '#D8F5F0', color: '#20202B', order: 13 },
+  { id: 'interactive-experience', dimension: 'type', label: { en: 'Interactive Experience', es: 'Experiencia Interactiva' }, background: '#D8F5F0', color: '#20202B', order: 13 },
   { id: 'tool', dimension: 'type', label: { en: 'Tool', es: 'Herramienta' }, background: '#DDF4FA', color: '#20202B', order: 14 },
   { id: 'physical', dimension: 'type', label: { en: 'Physical', es: 'Físico' }, background: '#E7E9EE', color: '#20202B', order: 15 },
   // Secondary type from existing projects
@@ -81,7 +81,6 @@ export const tagById = Object.fromEntries(catalogTags.map(tag => [tag.id, tag]))
 
 // Labels customization (e.g. card badge vs filter label if needed)
 const projectTagLabels: Partial<Record<string, { en: string; es: string }>> = {
-  'interactive-experience': { en: 'Interactive Experience', es: 'Experiencia Interactiva' },
   'game': { en: 'Game', es: 'Juego' },
   'side-project': { en: 'Side Project', es: 'Proyecto Personal' },
   'furniture-objects': { en: 'Furniture / Object', es: 'Mueble / Objeto' },
