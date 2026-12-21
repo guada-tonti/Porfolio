@@ -1208,6 +1208,22 @@ export const testimonials: Testimonial[] = [
     platformLabel: 'LinkedIn',
     isPlaceholder: false,
   },
+  {
+    id: 't-esteban-mata',
+    quote: {
+      es: '“Apenas llegó a nuestro equipo, Guadalupe se convirtió en un recurso invaluable. Se destaca tanto en su predisposición para cumplir las tareas en tiempo y forma como en su creatividad y capacidad de aprendizaje.”',
+      en: '“From the moment she joined our team, Guadalupe became an invaluable asset. She stands out for her commitment to completing tasks on time and to a high standard, as well as her creativity and ability to learn.”',
+    },
+    author: 'Esteban Mata',
+    avatar: '',
+    relationship: {
+      en: 'Marketing Designer at Banco Hipotecario',
+      es: 'Diseñador de Marketing en Banco Hipotecario',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
+  },
 ];
 
 export const socialLinks = [
