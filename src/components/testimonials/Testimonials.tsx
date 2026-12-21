@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { Locale } from '@/data/types';
+import type { Locale, Testimonial } from '@/data/types';
 import { testimonials as allTestimonials, dictionaries } from '@/data/content';
 
 const testimonials = allTestimonials.filter(item => !item.hidden);
@@ -30,7 +30,7 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
   ];
 
   // Render Platform badge icon
-  const renderPlatformBadge = (platform: 'linkedin' | 'slack' | 'twitter') => {
+  const renderPlatformBadge = (platform: Testimonial['platform']) => {
     if (platform === 'linkedin') {
       return (
         <span
@@ -39,6 +39,15 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
         >
           in
         </span>
+      );
+    }
+    if (platform === 'telegram') {
+      return (
+        <svg viewBox="0 0 24 24" className="w-3.5 h-3.5" role="img" aria-label="Telegram">
+          <title>Telegram</title>
+          <circle cx="12" cy="12" r="12" fill="#26A5E4" />
+          <path d="m5.2 11.6 12.6-4.9c.6-.2 1.1.1.9.9l-2.1 10c-.1.7-.6.8-1.1.5l-3.2-2.4-1.6 1.5c-.2.2-.3.3-.6.3l.2-3.3 6-5.4c.3-.2-.1-.4-.4-.2l-7.4 4.7-3.2-1c-.7-.2-.7-.6-.1-.8Z" fill="white" />
+        </svg>
       );
     }
     if (platform === 'slack') {

@@ -1110,6 +1110,22 @@ export const testimonials: Testimonial[] = [
     isPlaceholder: false,
   },
   {
+    id: 't-thibault-simar',
+    quote: {
+      en: "“One last thing that we didn’t mentioned in the call was the great work from Guadalupe, this helps us a lot to think and project ourselves in the future - really cool to work with you guys. Cheers!!”",
+      es: "“Una última cosa que no mencionamos en la llamada fue el gran trabajo de Guadalupe. Esto nos ayuda mucho a pensar y proyectarnos hacia el futuro. Es realmente un placer trabajar con ustedes. ¡Saludos!”",
+    },
+    author: 'Thibault Simar',
+    avatar: '',
+    relationship: {
+      en: 'Art Director at The Sandbox',
+      es: 'Director de Arte en The Sandbox',
+    },
+    platform: 'telegram',
+    platformLabel: 'Telegram',
+    isPlaceholder: false,
+  },
+  {
     id: 't-alex',
     hidden: true, // Preserved for future reuse.
     quote: {

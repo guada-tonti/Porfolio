@@ -63,7 +63,7 @@ export interface Testimonial {
     en: string;
     es: string;
   };
-  platform: 'linkedin' | 'slack' | 'twitter';
+  platform: 'linkedin' | 'slack' | 'twitter' | 'telegram';
   platformLabel: string;
   sourceUrl?: string;
   isPlaceholder: boolean;
