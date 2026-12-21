@@ -1111,6 +1111,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 't-alex',
+    hidden: true, // Preserved for future reuse.
     quote: {
       en: '“Guada brings a rare combination of strong visual taste, product thinking and technical curiosity. She’s proactive, thoughtful and a joy to work with.”',
       es: '“Guada aporta una combinación inusual de excelente gusto visual, pensamiento de producto y curiosidad técnica. Es proactiva, reflexiva y un placer de equipo.”',
@@ -1127,6 +1128,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 't-mariana',
+    hidden: true, // Preserved for future reuse.
     quote: {
       en: '“She has an incredible ability to turn complex ideas into simple, beautiful and intuitive experiences. Always curious, always pushing things forward.”',
       es: '“Tiene una habilidad increíble para convertir ideas complejas en experiencias simples, bellas e intuitivas. Siempre curiosa y empujando las cosas hacia adelante.”',
@@ -1143,6 +1145,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: 't-tomas',
+    hidden: true, // Preserved for future reuse.
     quote: {
       en: '“Guada is a super versatile designer who can jump from strategy to pixels to code. She brings creativity, ownership and great energy to any project.”',
       es: '“Guada es una diseñadora súper versátil que puede pasar de la estrategia a los píxeles y al código. Aporta creatividad, compromiso y gran energía a cada desafío.”',
