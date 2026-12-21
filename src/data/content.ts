@@ -1045,8 +1045,8 @@ export const testimonials: Testimonial[] = [
   {
     id: 't-tory-moore',
     quote: {
-      en: '“She has an unusually strong combination of design judgment, precision, and attention to detail […] Guada is also deeply curious and technically savvy […] she is constantly thinking about how an experience can be clearer, more intuitive, and more useful. […] Guada will be one of the very first people I call.”',
-      es: '“Tiene una combinación inusual de criterio de diseño, precisión y atención al detalle […] Guada también es profundamente curiosa y tiene un gran dominio técnico […] piensa constantemente en cómo lograr que una experiencia sea más clara, intuitiva y útil. […] Guada será una de las primeras personas a las que llamaré.”',
+      en: '“She has an unusually strong combination of design judgment, precision, and attention to detail […] Guada is also deeply curious and technically savvy […] she is constantly thinking about how an experience can be clearer, more intuitive, and more useful. […] If I’m ever in a position to hire a designer again, Guada will be one of the very first people I call. Any design team would be incredibly lucky to have her.”',
+      es: '“Tiene una combinación inusual de criterio de diseño, precisión y atención al detalle […] Guada también es profundamente curiosa y tiene un gran dominio técnico […] piensa constantemente en cómo lograr que una experiencia sea más clara, intuitiva y útil. […] Si alguna vez vuelvo a estar en posición de contratar a una diseñadora, Guada será una de las primeras personas a las que llamaré. Cualquier equipo de diseño sería muy afortunado de contar con ella.”',
     },
     author: 'Tory Moore',
     avatar: '',
