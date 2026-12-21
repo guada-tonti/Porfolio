@@ -47,7 +47,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
       </ProjectHero>
       <ProjectHeroVisual>
         {project.id === 'product-drop' ? (
-          <figure className="relative mb-14 aspect-[2048/1114] w-full overflow-hidden rounded-xl bg-zinc-950">
+          <figure className="relative mb-14 aspect-video w-full overflow-hidden rounded-xl bg-zinc-950">
             <KampusPreview locale={currentLocale} fit="contain" includeIntro />
           </figure>
         ) : project.id === 'poap-moments-redesign' ? (
