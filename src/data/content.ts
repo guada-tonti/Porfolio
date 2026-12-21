@@ -1094,6 +1094,22 @@ export const testimonials: Testimonial[] = [
     isPlaceholder: false,
   },
   {
+    id: 't-sam-gilbert',
+    quote: {
+      en: '“There are few people that I’ve worked with in my life that are as talented in their craft as you are in yours. You’re an incredible designer, and an even better thinker - often several steps ahead of everyone else when it comes to the endless "what ifs" of UX. I admire it greatly and will sincerely miss working with you.”',
+      es: '“Hay pocas personas con las que haya trabajado en mi vida que tengan tanto talento en su disciplina como vos en la tuya. Sos una diseñadora increíble y tenés una capacidad de análisis aún mejor: muchas veces estás varios pasos por delante de los demás cuando se trata de los infinitos «qué pasaría si» de UX. Lo admiro muchísimo y sinceramente voy a extrañar trabajar con vos.”',
+    },
+    author: 'Sam Gilbert',
+    avatar: '',
+    relationship: {
+      en: 'Project Manager at POAP',
+      es: 'Project Manager en POAP',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
+  },
+  {
     id: 't-alex',
     quote: {
       en: '“Guada brings a rare combination of strong visual taste, product thinking and technical curiosity. She’s proactive, thoughtful and a joy to work with.”',
