@@ -1078,6 +1078,22 @@ export const testimonials: Testimonial[] = [
     isPlaceholder: false,
   },
   {
+    id: 't-agustin-linenberg',
+    quote: {
+      es: '“Guada se sumó a nuestro equipo y nos ayudó a llevar adelante varias iniciativas junto al área de Marketing. Es una profesional muy atenta, detallista y meticulosa en el trabajo que realiza, con un excelente ojo para el diseño.”',
+      en: '“Guada joined our team and helped us move several initiatives forward in collaboration with the Marketing team. She is a highly attentive, detail-oriented professional who approaches her work with meticulous care and has an excellent eye for design.”',
+    },
+    author: 'Agustin Linenberg',
+    avatar: '',
+    relationship: {
+      en: 'Co-Founder & CEO at Aerolab',
+      es: 'Cofundador y CEO de Aerolab',
+    },
+    platform: 'linkedin',
+    platformLabel: 'LinkedIn',
+    isPlaceholder: false,
+  },
+  {
     id: 't-alex',
     quote: {
       en: '“Guada brings a rare combination of strong visual taste, product thinking and technical curiosity. She’s proactive, thoughtful and a joy to work with.”',
