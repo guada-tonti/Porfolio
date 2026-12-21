@@ -10,8 +10,8 @@ export const productDropProject: CatalogProject = {
     "en": "Art direction, interaction design and AI-assisted development for an immersive brand launch."
   },
   "overview": {
-    "es": "Creé una marca ficticia para explorar cómo una colección de productos podía convertirse en una experiencia web audiovisual, lúdica e inmersiva. Seis zapatillas inspiradas en las décadas de 1950 a 2000 dan forma a un recorrido espacial, cada una con sus propias imágenes de campaña, música y minijuegos. Me ocupé del concepto, la identidad, la dirección de arte, las imágenes de campaña, el diseño de interacción y la integración del prototipo utilizando herramientas de IA.",
-    "en": "I created a fictional brand to explore how a product collection could become an audiovisual, playful and immersive web experience. Six sneakers inspired by the decades from the 1950s to the 2000s shape a spatial journey, each with its own campaign imagery, music and minigames. I owned the concept, identity, art direction, campaign images, interaction design and integration of the prototype using AI tools."
+    "es": "Proyecto experimental para explorar cómo una colección de productos podía convertirse en una experiencia web audiovisual, lúdica e inmersiva. Creé una marca ficticia. Seis zapatillas inspiradas en las décadas de 1950 a 2000 dan forma a un recorrido espacial, cada una con sus propias imágenes de campaña, música y minijuegos. Me ocupé del concepto, la identidad, la dirección de arte, las imágenes de campaña, el diseño de interacción y la integración del prototipo utilizando herramientas de IA.",
+    "en": "Experimental project to explore how a product collection could become an audiovisual, playful and immersive web experience. I created a fictional brand. Six sneakers inspired by the decades from the 1950s to the 2000s shape a spatial journey, each with its own campaign imagery, music and minigames. I owned the concept, identity, art direction, campaign images, interaction design and integration of the prototype using AI tools."
   },
   "caseStudy": {
     "role": {
