@@ -1084,7 +1084,7 @@ export const testimonials: Testimonial[] = [
       es: '“Hay pocas personas con las que haya trabajado en mi vida que tengan tanto talento en su disciplina como vos en la tuya. Sos una diseñadora increíble y tenés una capacidad de análisis aún mejor: muchas veces estás varios pasos por delante de los demás cuando se trata de los infinitos «qué pasaría si» de UX. Lo admiro muchísimo y sinceramente voy a extrañar trabajar con vos.”',
     },
     author: 'Sam Gilbert',
-    avatar: '',
+    avatar: '/images/testimonials/sam-gilbert.webp',
     relationship: {
       en: 'Project Manager at POAP',
       es: 'Project Manager en POAP',
