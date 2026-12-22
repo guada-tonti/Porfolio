@@ -108,3 +108,9 @@ html[data-color-mode='light'] .immersive-hero-actions a:first-child:hover { back
 /* Balance the space on either side of the divider before What I do. */
 .lab-root.immersive { padding-bottom: 48px; }
 @media(min-width:768px) { .lab-root.immersive { padding-bottom: 64px; } }
+
+/* Match the light-mode project card outline without changing the media frame. */
+html[data-color-mode='light'] .immersive-screen[data-project-id='poap-moments-redesign']::after {
+ content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+ border: 1px solid #f4f4f5;
+}

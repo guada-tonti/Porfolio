@@ -58,7 +58,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       </div>
     </div>
     <div className={`immersive-gallery ${imageReady ? 'is-image-ready' : ''}`}>
-      <div id="immersive-featured-project" className="immersive-screen">
+      <div id="immersive-featured-project" className="immersive-screen" data-project-id={project.id}>
       <AnimatePresence initial={false} mode="sync" custom={slide}>
         <motion.div key={project.id} className="immersive-frame" custom={slide} variants={projectSlide}
           initial="enter" animate="center" exit="exit"
