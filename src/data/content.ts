@@ -1151,7 +1151,7 @@ export const testimonials: Testimonial[] = [
       es: "“Una última cosa que no mencionamos en la llamada fue el gran trabajo de Guadalupe. Esto nos ayuda mucho a pensar y proyectarnos hacia el futuro. Es realmente un placer trabajar con ustedes. ¡Saludos!”",
     },
     author: 'Thibault Simar',
-    avatar: '',
+    avatar: '/images/testimonials/thibault-simar.webp',
     relationship: {
       en: 'Art Director at The Sandbox',
       es: 'Director de Arte en The Sandbox',
