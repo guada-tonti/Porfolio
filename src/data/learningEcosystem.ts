@@ -92,6 +92,42 @@ export const ecosystemModels = [
 ];
 export const ecosystemPlatforms = [
   {
+    "id": "higgsfield",
+    "name": "Higgsfield",
+    "url": "https://higgsfield.ai/",
+    "models": [
+      "veo"
+    ],
+    "description": {
+      "en": "A creative platform for generating images and videos, with its own models and models from other developers.",
+      "es": "Una plataforma creativa para generar imágenes y videos, con modelos propios y de otros desarrolladores."
+    }
+  },
+  {
+    "id": "fal",
+    "name": "fal.ai",
+    "url": "https://fal.ai/models/fal-ai/flux/schnell",
+    "models": [
+      "flux"
+    ],
+    "description": {
+      "en": "A service with a model catalog and an interface for trying them.",
+      "es": "Un servicio con catálogo de modelos y una interfaz para probarlos."
+    }
+  },
+  {
+    "id": "flow",
+    "name": "Google Flow",
+    "url": "https://support.google.com/flow/answer/16352836",
+    "models": [
+      "veo"
+    ],
+    "description": {
+      "en": "Google’s creative platform, including access to Veo.",
+      "es": "La plataforma creativa de Google, con acceso a Veo."
+    }
+  },
+  {
     "id": "chatgpt",
     "name": "ChatGPT",
     "url": "https://chatgpt.com/",
@@ -114,18 +150,6 @@ export const ecosystemPlatforms = [
     }
   },
   {
-    "id": "flow",
-    "name": "Google Flow",
-    "url": "https://support.google.com/flow/answer/16352836",
-    "models": [
-      "veo"
-    ],
-    "description": {
-      "en": "Google’s creative platform, including access to Veo.",
-      "es": "La plataforma creativa de Google, con acceso a Veo."
-    }
-  },
-  {
     "id": "kling",
     "name": "Kling",
     "url": "https://klingai.com/",
@@ -145,18 +169,6 @@ export const ecosystemPlatforms = [
     "description": {
       "en": "A node-based application for composing generation workflows.",
       "es": "Una aplicación basada en nodos para armar flujos de generación."
-    }
-  },
-  {
-    "id": "fal",
-    "name": "fal.ai",
-    "url": "https://fal.ai/models/fal-ai/flux/schnell",
-    "models": [
-      "flux"
-    ],
-    "description": {
-      "en": "A service with a model catalog and an interface for trying them.",
-      "es": "Un servicio con catálogo de modelos y una interfaz para probarlos."
     }
   },
   {
