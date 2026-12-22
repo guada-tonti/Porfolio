@@ -1183,7 +1183,7 @@ export const testimonials: Testimonial[] = [
       en: '“Guada is an excellent designer, with experience in web design, social media graphics, corporate materials and email campaigns, among other areas. I worked with her on the Marketing team, where she proved to be responsible, adaptable and quick to learn.”',
     },
     author: 'Yanel Lopez',
-    avatar: '',
+    avatar: '/images/testimonials/yanel-lopez.webp',
     relationship: {
       en: 'Marketing Director at Aerolab',
       es: 'Directora de Marketing en Aerolab',
