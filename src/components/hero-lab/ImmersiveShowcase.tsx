@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { useColorMode } from './colorMode';
+import { MomentsCapsulesPreview } from './MomentsCapsulesPreview';
 import { KampusPreview } from './KampusPreview';
 import { DesignSystemFieldsPreview } from './DesignSystemFieldsPreview';
 import { CaseLink, ProjectImage } from './Shared';
@@ -66,6 +67,8 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
           transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}>
           {project.id === 'product-drop'
             ? <KampusPreview locale={locale} onReady={() => setImageReady(true)} />
+            : project.id === 'poap-moments-redesign'
+              ? <MomentsCapsulesPreview locale={locale} onReady={() => setImageReady(true)} />
             : project.id === 'poap-design-system'
               ? <DesignSystemFieldsPreview locale={locale} onReady={() => setImageReady(true)} />
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
