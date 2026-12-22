@@ -10,11 +10,10 @@ const asset = (name: string) => base + name;
 const capsules = [
   { key: 'ethcc', title: 'EthCC [7]', badge: 'ethcc-imgArtworkEthCc7.webp', users: ['poap.eth', 'woocash', 'poap.eth', 'lucas-poapfr.eth'] },
   { key: 'denver', title: 'EthDenver 2024', badge: 'denver-imgArtworkEthDenver24.webp', users: ['lucas-poapfr.eth', 'thatguyfrom.eth', 'poap.eth', 'poap.eth'] },
-  { key: 'ethcc', title: 'EthCC [7]', badge: 'ethcc-imgArtworkEthCc7.webp', users: ['poap.eth', 'woocash', 'poap.eth', 'lucas-poapfr.eth'] },
 ] as const;
 
 // Coordinates and source artwork come from the capsule variants in Figma.
-// A repeated first capsule makes the end of the scrolling page loop seamlessly.
+// Repeat both capsules so the reset preserves the active capsule and the next preview.
 const cards = [
   { x: 334, y: 54, w: 216, h: 304, angle: 6.14, image: 'imgImage3' },
   { x: 955, y: 62, w: 216, h: 304, angle: -7.7, image: 'imgImage2' },
@@ -111,7 +110,7 @@ export function MomentsCapsulesPreview({ locale, onReady }: { locale: Locale; on
 
   return <div ref={host} className="moments-capsules-preview" data-running={running}>
     <div className="moments-fixed-waves" aria-hidden="true" />
-    <div className="moments-page" role="img" aria-label={es ? 'POAP Moments: tres cápsulas de recuerdos que se activan al desplazarse por la página.' : 'POAP Moments: three memory capsules activating as the page scrolls.'}>
+    <div className="moments-page" role="img" aria-label={es ? 'POAP Moments: cápsulas de EthCC y EthDenver que se activan al desplazarse por la página.' : 'POAP Moments: EthCC and EthDenver capsules activating as the page scrolls.'}>
       <div className="moments-page-track">
         {[0, 1, 2, 3].map(index => <Capsule key={index} index={index} onReady={onReady} />)}
       </div>
