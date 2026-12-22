@@ -1033,7 +1033,7 @@ export const testimonials: Testimonial[] = [
       es: '“Gracias especialmente a @Guada por llevar adelante la operación de rescate del producto Moments: tu rapidez y habilidad para transformarlo en algo no solo bonito por fuera, sino también hermoso en su estructura, asegurando que las entradas y salidas coincidan perfectamente, hacen que el equipo se despierte con entusiasmo por trabajar con vos cada mañana. Gracias por ser como sos.”',
     },
     author: 'Isabel Gonzalez',
-    avatar: '',
+    avatar: '/images/testimonials/isabel-gonzalez.webp',
     relationship: {
       en: 'COO at POAP',
       es: 'COO at POAP',
@@ -1049,7 +1049,7 @@ export const testimonials: Testimonial[] = [
       es: '“Tiene una combinación inusual de criterio de diseño, precisión y atención al detalle […] Guada también es profundamente curiosa y tiene un gran dominio técnico […] piensa constantemente en cómo lograr que una experiencia sea más clara, intuitiva y útil. […] Si alguna vez vuelvo a estar en posición de contratar a una diseñadora, Guada será una de las primeras personas a las que llamaré. Cualquier equipo de diseño sería muy afortunado de contar con ella.”',
     },
     author: 'Tory Moore',
-    avatar: '',
+    avatar: '/images/testimonials/tory-moore.webp',
     relationship: {
       en: 'Design Manager at POAP',
       es: 'Design Manager at POAP',
@@ -1067,7 +1067,7 @@ export const testimonials: Testimonial[] = [
       es: '“Tiene una combinación inusual de criterio de diseño, precisión y atención al detalle, que la convirtió en nuestra referente para las auditorías de diseño y finalmente nos llevó a darle la responsabilidad de nuestro sistema de diseño. […] Guada también es profundamente curiosa y tiene un gran dominio técnico, con una sólida comprensión de las prácticas modernas de diseño y las tecnologías emergentes.”',
     },
     author: 'Tory Moore',
-    avatar: '',
+    avatar: '/images/testimonials/tory-moore.webp',
     relationship: {
       en: 'Design Manager at POAP',
       es: 'Design Manager at POAP',
@@ -1167,7 +1167,7 @@ export const testimonials: Testimonial[] = [
       en: '“Guada joined our team and helped us move several initiatives forward in collaboration with the Marketing team. She is a highly attentive, detail-oriented professional who approaches her work with meticulous care and has an excellent eye for design.”',
     },
     author: 'Agustin Linenberg',
-    avatar: '',
+    avatar: '/images/testimonials/agustin-linenberg.webp',
     relationship: {
       en: 'Co-Founder & CEO at Aerolab',
       es: 'Cofundador y CEO de Aerolab',
@@ -1199,7 +1199,7 @@ export const testimonials: Testimonial[] = [
       en: '“She is deeply committed to delivering great results. She is always willing to collaborate and resolve any issues that arise. Every project we worked on together was completed successfully.”',
     },
     author: 'Juan María Migliore',
-    avatar: '',
+    avatar: '/images/testimonials/juan-maria-migliore.webp',
     relationship: {
       en: 'Front-end Developer at Aerolab',
       es: 'Desarrollador Front-end en Aerolab',
@@ -1215,7 +1215,7 @@ export const testimonials: Testimonial[] = [
       en: '“From the moment she joined our team, Guadalupe became an invaluable asset. She stands out for her commitment to completing tasks on time and to a high standard, as well as her creativity and ability to learn.”',
     },
     author: 'Esteban Mata',
-    avatar: '',
+    avatar: '/images/testimonials/esteban-mata.webp',
     relationship: {
       en: 'Marketing Designer at Banco Hipotecario',
       es: 'Diseñador de Marketing en Banco Hipotecario',

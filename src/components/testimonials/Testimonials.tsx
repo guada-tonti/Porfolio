@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Locale, Testimonial } from '@/data/types';
 import { testimonials as allTestimonials, dictionaries } from '@/data/content';
@@ -134,9 +135,13 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
                   <div className="flex items-center gap-3">
                     {/* Small circular profile picture avatar */}
                     <div className="w-8 h-8 rounded-full bg-zinc-200 border border-zinc-300 flex items-center justify-center overflow-hidden shrink-0">
-                      <span className="text-xs font-semibold text-zinc-600">
-                        {item.author.charAt(0)}
-                      </span>
+                      {item.avatar ? (
+                        <Image src={item.avatar} alt={item.author} width={32} height={32} sizes="32px" className="h-full w-full object-cover" />
+                      ) : (
+                        <span className="text-xs font-semibold text-zinc-600">
+                          {item.author.charAt(0)}
+                        </span>
+                      )}
                     </div>
 
                     {/* Author, metadata and platform */}
