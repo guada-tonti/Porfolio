@@ -1,10 +1,12 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
+import { animate, motion, useMotionValue, useReducedMotion } from 'framer-motion';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { Locale, Testimonial } from '@/data/types';
 import { testimonials as allTestimonials, dictionaries } from '@/data/content';
+import './Testimonials.css';
 
 const testimonials = allTestimonials.filter(item => !item.hidden);
 
@@ -14,21 +16,70 @@ interface TestimonialsProps {
 
 export function Testimonials({ currentLocale }: TestimonialsProps) {
   const dict = dictionaries[currentLocale];
-  const [currentIndex, setCurrentIndex] = useState(0); // Show the real recommendation first.
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const viewport = useRef<HTMLDivElement>(null);
+  const layout = useRef({ step: 0, leading: 1 });
+  const selected = useRef(0);
+  const busy = useRef(false);
+  const sequence = useRef(0);
+  const playback = useRef<ReturnType<typeof animate> | null>(null);
+  const x = useMotionValue(0);
+  const reducedMotion = useReducedMotion();
+  const duration = reducedMotion ? 0 : 0.65;
+  const easing = [0.22, 1, 0.36, 1] as const;
+  // Two clones on either end keep the visible three-slide window intact at the loop boundary.
+  const slides = Array.from({ length: testimonials.length + 4 }, (_, slot) => {
+    const index = (slot - 2 + testimonials.length) % testimonials.length;
+    return { item: testimonials[index], index, slot };
+  });
 
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const measure = () => {
+      const desktop = matchMedia('(min-width: 768px)').matches;
+      const width = element.clientWidth;
+      const step = desktop ? (width + 48) / 3 : width + 24;
+      layout.current = { step, leading: desktop ? 1 : 2 };
+      ++sequence.current;
+      playback.current?.stop();
+      x.set(-(selected.current + layout.current.leading) * step);
+      busy.current = false;
+      setIsAnimating(false);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      playback.current?.stop();
+    };
+  }, [x]);
+
+  const goTo = (target: number) => {
+    if (busy.current || !layout.current.step || target === selected.current) return;
+    const index = (target + testimonials.length) % testimonials.length;
+    busy.current = true;
+    setIsAnimating(true);
+    selected.current = index;
+    setCurrentIndex(index);
+    const token = ++sequence.current;
+    const { step, leading } = layout.current;
+    playback.current = animate(x, -(target + leading) * step, {
+      duration, ease: easing,
+      onComplete: () => {
+        if (sequence.current !== token) return;
+        // Reposition identical clones offscreen without animating across the entire list.
+        x.set(-(index + leading) * step);
+        busy.current = false;
+        setIsAnimating(false);
+      },
+    });
   };
 
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev === testimonials.length - 1 ? 0 : prev + 1));
-  };
-
-  const visibleIndices = [
-    (currentIndex - 1 + testimonials.length) % testimonials.length,
-    currentIndex,
-    (currentIndex + 1) % testimonials.length,
-  ];
+  const handlePrev = () => goTo(selected.current - 1);
+  const handleNext = () => goTo(selected.current + 1);
 
   // Render Platform badge icon
   const renderPlatformBadge = (platform: Testimonial['platform']) => {
@@ -90,14 +141,16 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrev}
-              aria-label="Previous testimonial"
+              aria-label={currentLocale === 'es' ? 'Recomendación anterior' : 'Previous testimonial'}
+              disabled={isAnimating}
               className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-900 flex items-center justify-center text-zinc-700 hover:text-black transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-black"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
             <button
               onClick={handleNext}
-              aria-label="Next testimonial"
+              aria-label={currentLocale === 'es' ? 'Siguiente recomendación' : 'Next testimonial'}
+              disabled={isAnimating}
               className="w-8 h-8 rounded-full border border-zinc-200 hover:border-zinc-900 flex items-center justify-center text-zinc-700 hover:text-black transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-black"
             >
               <ChevronRight className="w-4 h-4" />
@@ -105,26 +158,26 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
           </div>
         </div>
 
-        {/* 
-          3-Slide Carousel View:
-          - No card borders, pure clean white background
-          - Left & Right slides visible with lower opacity and slightly scaled down
-          - Center slide 100% opacity, comfortable reading width
-        */}
-        <div className="relative overflow-hidden w-full">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 items-start">
-            {visibleIndices.map((idx) => {
-              const item = testimonials[idx];
+        <div className="relative w-full">
+          <div ref={viewport} className="testimonials-viewport" role="region" aria-roledescription="carousel"
+            aria-label={dict.testimonials.sectionTitle}>
+          <motion.div className="testimonials-track" style={{ x }}>
+            {slides.map(({ item, index: idx, slot }) => {
               const isActive = idx === currentIndex;
+              const isVisible = slot >= currentIndex + 1 && slot <= currentIndex + 3;
               return (
-                <div
-                  key={item.id}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`flex flex-col items-center text-center cursor-pointer transition-all duration-300 ${
-                    isActive
-                      ? 'opacity-100 scale-100'
-                      : 'opacity-40 hover:opacity-75 scale-95 hidden md:flex'
-                  }`}
+                <motion.div
+                  key={`${item.id}-${slot}`}
+                  onClick={() => {
+                    const distance = slot - (currentIndex + 2);
+                    if (Math.abs(distance) === 1) goTo(selected.current + distance);
+                  }}
+                  className="testimonials-slide flex flex-col items-center text-center cursor-pointer"
+                  animate={{ scale: isActive ? 1 : 0.95, opacity: isActive ? 1 : 0.4 }}
+                  transition={{ duration, ease: easing }}
+                  initial={false}
+                  aria-hidden={!isVisible}
+                  inert={!isVisible}
                 >
                   {/* Quote */}
                   <p className="text-[13px] md:text-[15px] font-normal text-zinc-700 leading-relaxed max-w-sm mb-6 min-h-[90px] flex items-center justify-center">
@@ -164,9 +217,10 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
                       </p>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
+          </motion.div>
           </div>
 
           {/* Mobile indicators dots */}
@@ -174,8 +228,10 @@ export function Testimonials({ currentLocale }: TestimonialsProps) {
             {testimonials.map((_, i) => (
               <button
                 key={i}
-                onClick={() => setCurrentIndex(i)}
-                aria-label={`Go to slide ${i + 1}`}
+                onClick={() => goTo(i)}
+                disabled={isAnimating}
+                aria-label={currentLocale === 'es' ? `Ir a recomendación ${i + 1}` : `Go to testimonial ${i + 1}`}
+                aria-current={i === currentIndex ? 'true' : undefined}
                 className={`w-2 h-2 rounded-full transition-all ${
                   i === currentIndex ? 'w-4 bg-zinc-900' : 'bg-zinc-300'
                 }`}

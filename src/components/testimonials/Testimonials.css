@@ -1,0 +1,7 @@
+.testimonials-viewport { width: 100%; overflow: hidden; }
+.testimonials-track { display: flex; align-items: flex-start; width: 100%; gap: 24px; }
+.testimonials-slide { flex: 0 0 100%; min-width: 0; transform-origin: center top; }
+@media (min-width: 768px) {
+ .testimonials-track { gap: 48px; }
+ .testimonials-slide { flex-basis: calc((100% - 96px) / 3); }
+}
