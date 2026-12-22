@@ -28,7 +28,7 @@ export function CatalogThumb({ id, title, sizes = '(min-width: 1280px) 373px, (m
     case 'gig-flyers':
       return <Image loading={loading} src="/images/projects/gig-flyers/quinto-sueno.png" alt={title} width={1651} height={2184} sizes={sizes} className="w-full h-full object-contain bg-[#26112e]" />;
     case 'poap-moments-redesign':
-      return <Image loading={loading} src="/images/projects/poap-moments-portada.png" alt={title} width={1404} height={881} sizes={sizes} className="w-full h-full object-cover bg-white" />;
+      return <Image loading={loading} src="/images/projects/poap-moments-cover-laptop.webp" alt={title} width={1032} height={794} sizes={sizes} className="w-full h-full object-contain bg-white" />;
     case 'philatelist':
       return (
         <Image loading={loading}

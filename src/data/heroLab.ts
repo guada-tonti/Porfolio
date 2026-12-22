@@ -3,7 +3,7 @@ import type { Locale } from './types';
 import type { LabProject } from '@/components/hero-lab/types';
 const selection = [
  ['product-drop','/images/projects/product-drop/hero.webp','Visual + Interactive'],
- ['poap-moments-redesign','/images/projects/poap-moments-portada.png','Product Design'],
+ ['poap-moments-redesign','/images/projects/poap-moments-cover-laptop.webp','Product Design'],
  ['poap-design-system','/images/projects/behance-test/poap-design-system/cover.png','Design System'],
  ['goal-scream-challenge','/images/projects/grito-de-gol-portada.png','Interactive Experience'],
  ['guitarravisual','/images/projects/guitarravisual-portada-blues.png','AI-Assisted Development'],
