@@ -1,14 +1,14 @@
 /* Figma capsule composition enlarged proportionally with its white viewport.
-   Crop 72px from the top and trim 72px of the empty inter-capsule space so the next capsule still peeks below. The 6.8s loop alternates EthCC and EthDenver, scrolling for 1.8s every 3.4s, starting at 1.3s.
+   Center the active composition optically around y=338 in its 1512px-wide artwork; trim 72px of empty inter-capsule space. The 6.8s loop alternates EthCC and EthDenver, scrolling for 1.8s every 3.4s, starting at 1.3s.
    Both state changes start together 450ms after scroll begins and take 850ms:
    the outgoing capsule contracts and fades while the incoming capsule expands and brightens.
    A gentle ease-in-out gives the capsule time to accelerate and settle without a spring-like snap. */
 .moments-capsules-preview{position:absolute;inset:0;overflow:clip;background:#f1ecfa;container-type:size;--capsule-ease:cubic-bezier(.4,0,.2,1)}
 .moments-fixed-waves{position:absolute;inset:-60% -15%;background:url('/images/projects/moments-capsules/ethcc-imgCocarda.svg') center/100% 100% no-repeat;opacity:.55}
 .moments-page{position:absolute;inset:0;margin-inline:auto;width:min(100%,234.387648cqh);height:100%;overflow:clip;background:#fff}
-.moments-page-track{display:flex;flex-direction:column;position:relative;left:50%;margin-left:-117.193824cqh;width:234.387648cqh;top:-11.161317cqh;animation:moments-page-scroll 6.8s cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
+.moments-page-track{display:flex;flex-direction:column;position:relative;left:50%;margin-left:-117.193824cqh;width:234.387648cqh;top:calc(50cqh - 52.397768cqh);animation:moments-page-scroll 6.8s cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
 .moments-capsule{flex:none;display:block;width:100%;height:auto;overflow:visible;font-family:Arial,sans-serif;--capsule-delay:0s}
-.moments-capsule+.moments-capsule{margin-top:-11.161317cqh}
+.moments-capsule+.moments-capsule{margin-top:calc(50cqh - 52.397768cqh)}
 .moments-capsule-1,.moments-capsule-3{--capsule-delay:-3.4s}
 .moments-capsule :is(.moments-floating-card,.moments-capsule-center,.moments-confetti){animation:moments-capsule-opacity 6.8s var(--capsule-ease) infinite;animation-delay:var(--capsule-delay)}
 .moments-capsule .moments-floating-card{animation-name:moments-card-activate;--inward-x:80px;--inward-y:22px}
