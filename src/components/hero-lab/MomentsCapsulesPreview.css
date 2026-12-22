@@ -1,13 +1,14 @@
-/* 1512 × 843 Figma viewport: a 702px capsule, 32px top inset, and the next capsule peeking below.
-   The 13.5s loop holds each capsule for 2.7s, then scrolls for 1.8s.
-   Both state changes start together 150ms after scroll begins and take 600ms:
+/* Figma capsule composition enlarged 8%, with the top inset reduced from 32px to 8px.
+   Trim 48px of the empty inter-capsule space so the next capsule still peeks below. The 13.5s loop scrolls for 1.8s every 4.5s, starting at 2.4s.
+   Both state changes start together 450ms after scroll begins and take 600ms:
    the outgoing capsule contracts and fades while the incoming capsule expands and brightens.
    Sampled low-overshoot spring approximates the reference’s Slow preset. */
 .moments-capsules-preview{position:absolute;inset:0;overflow:clip;background:#f1ecfa;container-type:size;--capsule-ease:linear(0,0.03318,0.11154,0.21158,0.31824,0.42228,0.51843,0.60411,0.67843,0.74157,0.7943,0.83773,0.87307,0.9015,0.92416,0.94206,0.95608,0.96696,0.97536,0.98177,0.98665,0.99031,0.99305,0.99508,0.99657,0.99765,0.99842,0.99898,0.99936,0.99963,1)}
 .moments-fixed-waves{position:absolute;inset:-60% -15%;background:url('/images/projects/moments-capsules/ethcc-imgCocarda.svg') center/100% 100% no-repeat;opacity:.55}
-.moments-page{position:absolute;inset:0;margin-inline:auto;width:min(100%,179.36cqh);height:100%;overflow:clip;background:#fff}
-.moments-page-track{position:relative;left:50%;margin-left:-89.68cqh;width:179.36cqh;padding-top:3.796cqh;animation:moments-page-scroll 13.5s cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
-.moments-capsule{display:block;width:100%;height:auto;overflow:visible;font-family:Arial,sans-serif;--capsule-delay:0s}
+.moments-page{position:absolute;inset:0;margin-inline:auto;width:min(100%,193.7088cqh);height:100%;overflow:clip;background:#fff}
+.moments-page-track{display:flex;flex-direction:column;position:relative;left:50%;margin-left:-96.8544cqh;width:193.7088cqh;padding-top:1.024914cqh;animation:moments-page-scroll 13.5s cubic-bezier(.45,0,.2,1) infinite;will-change:transform}
+.moments-capsule{flex:none;display:block;width:100%;height:auto;overflow:visible;font-family:Arial,sans-serif;--capsule-delay:0s}
+.moments-capsule+.moments-capsule{margin-top:-6.149486cqh}
 .moments-capsule-1{--capsule-delay:-9s}
 .moments-capsule-2{--capsule-delay:-4.5s}
 .moments-capsule :is(.moments-floating-card,.moments-capsule-center,.moments-confetti){animation:moments-capsule-opacity 13.5s var(--capsule-ease) infinite;animation-delay:var(--capsule-delay)}
@@ -20,7 +21,7 @@
 .moments-capsules-preview :is(.moments-page-track,.moments-floating-card,.moments-capsule-center,.moments-confetti,.moments-cocarda){animation-play-state:paused}
 .moments-capsules-preview[data-running='true'] :is(.moments-page-track,.moments-floating-card,.moments-capsule-center,.moments-confetti,.moments-cocarda){animation-play-state:running}
 .moments-preview-control{z-index:2}
-@keyframes moments-page-scroll{0%,20%{transform:translateY(0)}33.333%,53.333%{transform:translateY(-24.71831%)}66.667%,86.667%{transform:translateY(-49.43662%)}100%{transform:translateY(-74.15493%)}}
+@keyframes moments-page-scroll{0%,17.777778%{transform:translateY(0)}31.111111%,51.111111%{transform:translateY(-24.47604790%)}64.444444%,84.444444%{transform:translateY(-48.95209581%)}97.777778%,100%{transform:translateY(-73.42814371%)}}
 @keyframes moments-capsule-opacity{0%,21.111111%,92.222222%,100%{opacity:1}25.555556%,87.777778%{opacity:.4}}
 @keyframes moments-card-activate{0%,21.111111%,92.222222%,100%{opacity:1;transform:translate(0,0)}25.555556%,87.777778%{opacity:.4;transform:translate(var(--inward-x),var(--inward-y))}}
 @keyframes moments-cocarda-activate{0%,21.111111%,92.222222%,100%{opacity:1;transform:scale(1)}25.555556%,87.777778%{opacity:.45;transform:scale(.8)}}
