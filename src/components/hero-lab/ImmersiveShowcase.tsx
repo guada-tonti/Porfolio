@@ -8,6 +8,7 @@ import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { useColorMode } from './colorMode';
 import { KampusPreview } from './KampusPreview';
+import { DesignSystemFieldsPreview } from './DesignSystemFieldsPreview';
 import { CaseLink, ProjectImage } from './Shared';
 import type { LabProps } from './types';
 
@@ -65,6 +66,8 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
           transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}>
           {project.id === 'product-drop'
             ? <KampusPreview locale={locale} onReady={() => setImageReady(true)} />
+            : project.id === 'poap-design-system'
+              ? <DesignSystemFieldsPreview locale={locale} onReady={() => setImageReady(true)} />
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
           <Link className="immersive-image-link" href={`/${locale}/work/${project.slug}`}
             aria-label={`${es ? 'Ver proyecto' : 'View project'}: ${project.title}`} />
