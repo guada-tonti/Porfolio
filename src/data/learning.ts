@@ -28,6 +28,7 @@ export interface LearningSection {
   modelGroupsVerifiedOn?: string;
   paragraphLists?: Partial<Localized<Record<string, { label: string; text: string; emphasis?: string; image?: { src: string; alt: string; width: number; height: number } }[]>>>;
   emphasizedParagraphs?: Partial<Localized<number[]>>;
+  paragraphImages?: Record<string, { src: string; alt: Localized<string>; width: number; height: number }>;
   paragraphHeading?: Localized<string>;
   paragraphHeadings?: Localized<Record<string, string>>;
   visual?: 'hierarchy' | 'phases' | 'request' | 'ecosystem-models' | 'ecosystem-platforms' | 'ecosystem-control' | 'ecosystem-connections';
@@ -532,6 +533,17 @@ export const learningPaths: LearningPath[] = [
                 "**Example:** “Use the character from image 1, the sneaker from image 2 and the store from image 3. Preserve the face, clothing, colors and materials. Change only the pose: she is now sitting.”",
                 "To keep a character consistent across different scenes in a video, prepare a character sheet as a visual reference. This is a single image showing full-body views from the front, back and both sides, together with a close-up of the facial features. Reuse it as a reference for each scene to help preserve the character’s appearance."
               ]
+            },
+            "paragraphImages": {
+              "2": {
+                "src": "/images/learning/character-sheet.webp",
+                "alt": {
+                  "es": "Character sheet de un chimpancé con casco y abrigo negros: vistas de frente y de espalda y primer plano de sus rasgos faciales.",
+                  "en": "Character sheet of a chimpanzee wearing a black helmet and coat: front and back views and a close-up of the facial features."
+                },
+                "width": 1318,
+                "height": 744
+              }
             },
             "paragraphHeadings": {
               "es": { "2": "Character sheet" },

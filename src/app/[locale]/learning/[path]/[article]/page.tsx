@@ -81,6 +81,14 @@ export default async function LearningArticlePage({ params }: Props) {
                           : part)
                         : paragraph.replaceAll('**', '')}</p>
                     )}
+                    {section.paragraphImages?.[String(index)] && <Image
+                      src={section.paragraphImages[String(index)].src}
+                      alt={section.paragraphImages[String(index)].alt[locale]}
+                      width={section.paragraphImages[String(index)].width}
+                      height={section.paragraphImages[String(index)].height}
+                      sizes="(max-width: 768px) calc(100vw - 48px), 800px"
+                      className="mt-5 h-auto w-full"
+                    />}
                   </div>
                 ))}
               </div>
