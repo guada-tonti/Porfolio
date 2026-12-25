@@ -461,6 +461,144 @@ export const learningPaths: LearningPath[] = [
           }
         ]
       },
+      // Official guidance reviewed on 2026-12-25; examples are original.
+      {
+        "slug": "tips-and-tricks",
+        "title": {
+          "es": "Tips and tricks",
+          "en": "Tips and tricks"
+        },
+        "summary": {
+          "es": "Prompts claros, consistencia visual y cómo elegir el modelo adecuado.",
+          "en": "Clear prompts, visual consistency and choosing the right model."
+        },
+        "status": "published",
+        "sections": [
+          {
+            "id": "writing-prompts",
+            "title": {
+              "es": "Cómo escribir un prompt",
+              "en": "How to write a prompt"
+            },
+            "paragraphs": {
+              "es": [
+                "Describí el sujeto, la acción, el entorno, el encuadre y la luz. Usá frases claras y detalles concretos. Después, ajustá una cosa por vez. Si generás video desde una imagen, enfocá el prompt en el movimiento: la imagen ya aporta la apariencia.",
+                "**Ejemplo:** «Fotografía editorial de una zapatilla verde sobre una mesa de cemento. Vista lateral, luz suave desde la izquierda y fondo gris. Dejá espacio libre a la derecha para un título»."
+              ],
+              "en": [
+                "Describe the subject, action, setting, framing and light. Use clear sentences and concrete details. Then refine one thing at a time. When generating video from an image, focus the prompt on motion: the image already provides the appearance.",
+                "**Example:** “An editorial photograph of a green sneaker on a concrete table. Side view, soft light from the left and a gray background. Leave empty space on the right for a headline.”"
+              ]
+            },
+            "emphasizedParagraphs": {
+              "es": [
+                1
+              ],
+              "en": [
+                1
+              ]
+            },
+            "references": [
+              {
+                "title": {
+                  "es": "Google — Buenas prácticas para generar imágenes",
+                  "en": "Google — Image generation best practices"
+                },
+                "url": "https://ai.google.dev/gemini-api/docs/image-generation#best-practices"
+              },
+              {
+                "title": {
+                  "es": "Google — Prompts para generar video desde una imagen",
+                  "en": "Google — Prompting for image-to-video"
+                },
+                "url": "https://docs.cloud.google.com/gemini/platform/models/video/best-practice#image-to-video"
+              }
+            ]
+          },
+          {
+            "id": "visual-consistency",
+            "title": {
+              "es": "Cómo mantener la consistencia de personajes, marcas y entornos",
+              "en": "How to keep characters, brands and environments consistent"
+            },
+            "paragraphs": {
+              "es": [
+                "Usá referencias del personaje, la marca y el entorno. Indicá qué tomar de cada imagen y qué debe conservarse. Reutilizalas y cambiá solo la acción o el encuadre. Ayudan a reducir variaciones, pero no las eliminan. Para un logo exacto, incorporá el archivo original en la edición final.",
+                "**Ejemplo:** «Usá el personaje de la imagen 1, la zapatilla de la imagen 2 y el local de la imagen 3. Conservá rostro, ropa, colores y materiales. Cambiá solo la pose: ahora está sentada»."
+              ],
+              "en": [
+                "Use references for the character, brand and environment. Explain what to take from each image and what must stay the same. Reuse them and change only the action or framing. They help reduce variation, but do not eliminate it. For an exact logo, add the original file in the final edit.",
+                "**Example:** “Use the character from image 1, the sneaker from image 2 and the store from image 3. Preserve the face, clothing, colors and materials. Change only the pose: she is now sitting.”"
+              ]
+            },
+            "emphasizedParagraphs": {
+              "es": [
+                1
+              ],
+              "en": [
+                1
+              ]
+            },
+            "references": [
+              {
+                "title": {
+                  "es": "OpenAI — Referencias y preservación de detalles",
+                  "en": "OpenAI — References and preserving details"
+                },
+                "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+              },
+              {
+                "title": {
+                  "es": "Google — Imágenes de referencia y consistencia",
+                  "en": "Google — Reference images and consistency"
+                },
+                "url": "https://ai.google.dev/gemini-api/docs/image-generation#use-14-images"
+              }
+            ]
+          },
+          {
+            "id": "choosing-a-model",
+            "title": {
+              "es": "Cómo elegir el modelo adecuado",
+              "en": "How to choose the right model"
+            },
+            "paragraphs": {
+              "es": [
+                "Elegí según la tarea. Revisá si el modelo admite las entradas, referencias y opciones de edición que necesitás. Probá dos candidatos con el mismo encargo y compará fidelidad, tiempo y costo. Las funciones pueden variar según la versión y la plataforma.",
+                "**Ejemplo:** Para animar una zapatilla ya aprobada, buscá un modelo de imagen a video, como una versión de Veo que admita un fotograma inicial. Para retocar esa imagen, elegí un modelo de imágenes con edición y referencias."
+              ],
+              "en": [
+                "Choose for the task. Check whether the model supports the inputs, references and editing options you need. Test two candidates on the same brief and compare fidelity, time and cost. Features can vary by version and platform.",
+                "**Example:** To animate an approved sneaker image, look for an image-to-video model, such as a version of Veo that supports a starting frame. To retouch that image, choose an image model with editing and reference support."
+              ]
+            },
+            "emphasizedParagraphs": {
+              "es": [
+                1
+              ],
+              "en": [
+                1
+              ]
+            },
+            "references": [
+              {
+                "title": {
+                  "es": "OpenAI — Selección y evaluación de modelos de imágenes",
+                  "en": "OpenAI — Selecting and evaluating image models"
+                },
+                "url": "https://developers.openai.com/api/docs/guides/image-prompting"
+              },
+              {
+                "title": {
+                  "es": "Google — Modelos y capacidades de generación de video",
+                  "en": "Google — Video generation models and capabilities"
+                },
+                "url": "https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate"
+              }
+            ]
+          }
+        ]
+      },
       {
         "slug": "generative-ai-workflows",
         "title": {
