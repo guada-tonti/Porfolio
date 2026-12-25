@@ -524,12 +524,18 @@ export const learningPaths: LearningPath[] = [
             "paragraphs": {
               "es": [
                 "Usá referencias del personaje, la marca y el entorno. Indicá qué tomar de cada imagen y qué debe conservarse. Reutilizalas y cambiá solo la acción o el encuadre. Ayudan a reducir variaciones, pero no las eliminan. Para un logo exacto, incorporá el archivo original en la edición final.",
-                "**Ejemplo:** «Usá el personaje de la imagen 1, la zapatilla de la imagen 2 y el local de la imagen 3. Conservá rostro, ropa, colores y materiales. Cambiá solo la pose: ahora está sentada»."
+                "**Ejemplo:** «Usá el personaje de la imagen 1, la zapatilla de la imagen 2 y el local de la imagen 3. Conservá rostro, ropa, colores y materiales. Cambiá solo la pose: ahora está sentada».",
+                "Si querés crear un video en el que un personaje se mantenga consistente entre distintas escenas, prepará una character sheet como referencia visual. Es una imagen que reúne vistas del personaje de cuerpo entero de frente, de espalda y de ambos lados, junto con un primer plano de sus rasgos faciales. Reutilizala como referencia en cada escena para ayudar a conservar su apariencia."
               ],
               "en": [
                 "Use references for the character, brand and environment. Explain what to take from each image and what must stay the same. Reuse them and change only the action or framing. They help reduce variation, but do not eliminate it. For an exact logo, add the original file in the final edit.",
-                "**Example:** “Use the character from image 1, the sneaker from image 2 and the store from image 3. Preserve the face, clothing, colors and materials. Change only the pose: she is now sitting.”"
+                "**Example:** “Use the character from image 1, the sneaker from image 2 and the store from image 3. Preserve the face, clothing, colors and materials. Change only the pose: she is now sitting.”",
+                "To keep a character consistent across different scenes in a video, prepare a character sheet as a visual reference. This is a single image showing full-body views from the front, back and both sides, together with a close-up of the facial features. Reuse it as a reference for each scene to help preserve the character’s appearance."
               ]
+            },
+            "paragraphHeadings": {
+              "es": { "2": "Character sheet" },
+              "en": { "2": "Character sheet" }
             },
             "emphasizedParagraphs": {
               "es": [
