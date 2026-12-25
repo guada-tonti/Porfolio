@@ -59,8 +59,8 @@ export const learningPaths: LearningPath[] = [
       {
         "slug": "ecosystem",
         "summary": {
-          "en": "How models, platforms, APIs and workflows fit together.",
-          "es": "Cómo se conectan los modelos, las plataformas, las API y los flujos de trabajo."
+          "en": "How models, platforms and workflows fit together.",
+          "es": "Cómo se conectan los modelos, las plataformas y los flujos de trabajo."
         },
         "title": {
           "en": "Mapping the Generative AI Ecosystem",
