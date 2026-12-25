@@ -2,6 +2,7 @@ import { ChevronDown } from 'lucide-react';
 import type { LearningSection } from '@/data/learning';
 import type { Locale } from '@/data/types';
 import { ecosystemModels } from '@/data/learningEcosystem';
+import { topazModelGroups } from '@/data/learningTopaz';
 
 type Version = { name: string; description: { es: string; en: string }; url: string };
 type Family = { name: string; description: string; versions: Version[]; versioned: boolean };
@@ -67,9 +68,10 @@ export function ModelFamilies({ section, locale }: { section: LearningSection; l
       versioned: model.id === 'flux' || model.id === 'krea',
     }] }] });
   }
-  const otherDevelopers = developers.filter(developer => developer.name !== 'Google' && developer.name !== 'OpenAI');
+  developers.push({ name: 'Topaz', groups: topazModelGroups.map(group => ({ title: group.title[locale], families: group.families.map(family => ({ ...family, description: family.description[locale] })) })) });
+  const otherDevelopers = developers.filter(developer => developer.name !== 'Google' && developer.name !== 'OpenAI' && developer.name !== 'Topaz');
   const displayGroups = [
-    ...developers.filter(developer => developer.name === 'Google' || developer.name === 'OpenAI'),
+    ...developers.filter(developer => developer.name === 'Google' || developer.name === 'OpenAI' || developer.name === 'Topaz'),
     { name: 'other', groups: otherDevelopers.flatMap(developer => developer.groups) },
   ];
   const shortDescriptions: Record<string, string> = es ? {
@@ -96,6 +98,12 @@ export function ModelFamilies({ section, locale }: { section: LearningSection; l
             <div className="mb-4">
               <p><strong>{es ? 'Modelos de Open AI' : 'OpenAI models'}</strong></p>
               <p>{es ? 'OpenAI desarrolla familias de modelos como GPT para trabajar con texto y otros tipos de contenido. Sus capacidades y usos dependen de la versión elegida.' : 'OpenAI develops model families such as GPT for working with text and other types of content. Capabilities and use cases vary by version.'}</p>
+            </div>
+          )}
+          {developer.name === 'Topaz' && (
+            <div className="mb-4">
+              <p><strong>{es ? 'Modelos de Topaz' : 'Topaz models'}</strong></p>
+              <p>{es ? 'Topaz desarrolla modelos para mejorar material existente. Algunos usan IA generativa para reconstruir o incorporar detalle. Estas son algunas de sus familias, versiones y variantes; la disponibilidad local o en la nube depende de la aplicación.' : 'Topaz develops models for enhancing existing material. Some use generative AI to reconstruct or add detail. These are selected families, versions and variants; local or cloud availability depends on the app.'}</p>
             </div>
           )}
           {developer.name === 'other' && <p className="mb-4"><strong>{es ? 'Otros modelos' : 'Other models'}</strong></p>}

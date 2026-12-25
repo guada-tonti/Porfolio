@@ -128,6 +128,16 @@ export const ecosystemPlatforms = [
     }
   },
   {
+    "id": "topaz",
+    "name": "Topaz",
+    "url": "https://www.topazlabs.com/",
+    "models": [],
+    "description": {
+      "es": "Aplicaciones web y de escritorio para ampliar, restaurar y mejorar imágenes y video con modelos propios, como Bloom, Wonder y Starlight.",
+      "en": "Web and desktop apps for upscaling, restoring and enhancing images and video with its own models, including Bloom, Wonder and Starlight."
+    }
+  },
+  {
     "id": "chatgpt",
     "name": "ChatGPT",
     "url": "https://chatgpt.com/",
