@@ -1,10 +1,10 @@
 'use client';
 
 import './lab.css';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { PixelField } from './PixelField';
 import { useColorMode } from './colorMode';
 import { MomentsCapsulesPreview } from './MomentsCapsulesPreview';
@@ -24,22 +24,56 @@ const projectSlide = {
 export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const [selection, setSelection] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
   const [imageReady, setImageReady] = useState(false);
+  const gallery = useRef<HTMLDivElement>(null);
+  const [canRotate, setCanRotate] = useState(false);
+  const [playback, setPlayback] = useState<'auto' | 'play' | 'pause'>('auto');
   const reduced = useReducedMotion();
   const colorMode = useColorMode();
+  const rotationEnabled = playback === 'play' || (playback === 'auto' && !reduced);
   const es = locale === 'es';
   const active = selection.index;
   const project = projects[active];
   const slide = { direction: selection.direction, reduced: !!reduced };
   const previousLabel = es ? 'Proyecto anterior' : 'Previous project';
   const nextLabel = es ? 'Proyecto siguiente' : 'Next project';
+  const playbackLabel = rotationEnabled
+    ? (es ? 'Pausar proyectos destacados' : 'Pause featured projects')
+    : (es ? 'Reanudar proyectos destacados' : 'Resume featured projects');
+
+  useEffect(() => {
+    const element = gallery.current;
+    if (!element) return;
+    let inView = false;
+    const update = () => setCanRotate(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+      update();
+    }, { threshold: [0, 0.2] });
+    observer.observe(element);
+    document.addEventListener('visibilitychange', update);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange', update);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!rotationEnabled || !canRotate || !imageReady || projects.length < 2) return;
+    // Each selection, including manual navigation, gets a fresh four-second interval.
+    const timer = window.setTimeout(() => setSelection(current => ({
+      index: (current.index + 1) % projects.length,
+      direction: 1,
+    })), 4000);
+    return () => window.clearTimeout(timer);
+  }, [selection, rotationEnabled, canRotate, imageReady, projects.length]);
 
   const stepProject = (direction: Direction) => setSelection(current => ({
     index: (current.index + direction + projects.length) % projects.length,
     direction,
   }));
-  const selectProject = (index: number) => setSelection(current => index === current.index ? current : ({
+  const selectProject = (index: number) => setSelection(current => ({
     index,
-    direction: index > current.index ? 1 : -1,
+    direction: index === current.index ? current.direction : index > current.index ? 1 : -1,
   }));
 
   return <section className="lab-root immersive">
@@ -59,7 +93,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
         </div>
       </div>
     </div>
-    <div className={`immersive-gallery ${imageReady ? 'is-image-ready' : ''}`}>
+    <div ref={gallery} className={`immersive-gallery ${imageReady ? 'is-image-ready' : ''}`}>
       <div id="immersive-featured-project" className="immersive-screen" data-project-id={project.id}>
       <AnimatePresence initial={false} mode="sync" custom={slide}>
         <motion.div key={project.id} className="immersive-frame" custom={slide} variants={projectSlide}
@@ -80,7 +114,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
       </div>
     </div>
     <div className="immersive-meta">
-      <div className="immersive-project-summary" aria-live="polite">
+      <div className="immersive-project-summary" aria-live={rotationEnabled ? 'off' : 'polite'}>
         <p className="lab-micro">{project.category} / {project.year}</p>
         <div className="immersive-project-title"><h2><Link className="immersive-title-link" href={`/${locale}/work/${project.slug}`}>{project.title}</Link></h2><CaseLink locale={locale} project={project} /></div>
       </div>
@@ -94,6 +128,10 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
           }}>
           <button type="button" onClick={() => stepProject(-1)} aria-label={previousLabel} title={previousLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
             <ChevronLeft size={19} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <button type="button" onClick={() => setPlayback(rotationEnabled ? 'pause' : 'play')}
+            aria-label={playbackLabel} title={playbackLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
+            {rotationEnabled ? <Pause size={16} strokeWidth={1.5} aria-hidden="true" /> : <Play size={16} strokeWidth={1.5} aria-hidden="true" />}
           </button>
           <button type="button" onClick={() => stepProject(1)} aria-label={nextLabel} title={nextLabel} aria-controls="immersive-featured-project" disabled={projects.length < 2}>
             <ChevronRight size={19} strokeWidth={1.5} aria-hidden="true" />
