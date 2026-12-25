@@ -36,8 +36,8 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .tool
 .home-lab-shell[data-site-theme='immersive'] .site-header-surface{background:var(--lab-background)}
 .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface{background:rgb(var(--lab-background-rgb) / 94%);border-color:var(--lab-line)}
 .home-lab-shell[data-site-theme='immersive'] .site-header-shell::before{background:linear-gradient(to bottom,rgb(var(--lab-background-rgb) / 94%),rgb(var(--lab-background-rgb) / 0%))}
-.home-lab-shell[data-site-theme='immersive'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
-.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-inner{padding-inline:11px}
+.home-lab-shell[data-header-layout='wide'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
+.home-lab-shell[data-header-layout='wide'] .site-header-shell[data-scrolled='true'] .site-header-inner{padding-inline:11px}
 .home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-black,.text-zinc-950,.text-zinc-900,.text-zinc-800){color:var(--lab-text)}
 .home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) :is(.text-zinc-700,.text-zinc-600,.text-zinc-500,.text-zinc-400){color:var(--lab-secondary)}
 .home-lab-shell[data-site-theme='immersive'] :is(header,.site-mobile-menu-overlay) .text-zinc-300{color:var(--lab-soft)}
@@ -51,16 +51,16 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] .tool
 .home-lab-shell[data-site-theme='immersive'] .lab-version-switch button{border-color:var(--lab-border)}
 .home-lab-shell[data-site-theme='immersive'] .lab-version-switch button>span{background:var(--lab-control)}
 @media(min-width:768px){
- .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-surface{width:calc(100% - 32px);max-width:1408px}
- .home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px);padding-inline:31px}
+ .home-lab-shell[data-header-layout='wide'] .site-header-shell[data-scrolled='true'] .site-header-surface{width:calc(100% - 32px);max-width:1408px}
+ .home-lab-shell[data-header-layout='wide'] .site-header-shell[data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px);padding-inline:31px}
 }
 @media(min-width:701px) and (max-width:767px){.home-lab-shell[data-site-theme='immersive'] .immersive{padding-inline:24px}}
 /* Override the original floating-header canvas at rest as well as while scrolled. */
-.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
-.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 26px),1150px)}
+.home-lab-shell[data-header-layout='wide'] .site-header-shell[data-variant='floating'] .site-header-inner{width:min(calc(100vw - 2px),1440px)}
+.home-lab-shell[data-header-layout='wide'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 26px),1150px)}
 .home-lab-shell[data-site-theme='immersive'] main section.bg-white{background:var(--lab-background)}
 .home-lab-shell[data-site-theme='immersive'] [data-home-artwork]{border-color:var(--lab-line)}
-@media(min-width:768px){.home-lab-shell[data-site-theme='immersive'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px)}}
+@media(min-width:768px){.home-lab-shell[data-header-layout='wide'] .site-header-shell[data-variant='floating'][data-scrolled='true'] .site-header-inner{width:min(calc(100vw - 34px),1406px)}}
 /* Keep the surface stable while the hero enters; retain only the scroll geometry transitions. */
 .home-lab-shell[data-site-theme='immersive'] .site-header-surface{transition-property:width,max-width,top,border-radius,border-color,box-shadow,backdrop-filter}
 
