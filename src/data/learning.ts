@@ -255,11 +255,11 @@ export const learningPaths: LearningPath[] = [
             },
             "paragraphs": {
               "en": [
-                "Platforms are the apps and services where we use models. They provide the interface for writing a prompt, adding references and working with the result.",
+                "Platforms are the websites and apps where we can use models, usually through a monthly subscription. They provide the interface for writing a prompt, adding references and working with the result.",
                 "Some offer their own models. Others bring together models from different developers. One model can be available through several platforms."
               ],
               "es": [
-                "Las plataformas son las aplicaciones y los servicios donde usamos los modelos. Ofrecen la interfaz para escribir un prompt, agregar referencias y trabajar con el resultado.",
+                "Las plataformas son los sitios y aplicaciones donde podemos usar los modelos, generalmente pagando una suscripción mensual. Ofrecen la interfaz para escribir un prompt, agregar referencias y trabajar con el resultado.",
                 "Algunas ofrecen modelos propios. Otras reúnen modelos de distintos desarrolladores. Un mismo modelo puede estar disponible en varias plataformas."
               ]
             },
