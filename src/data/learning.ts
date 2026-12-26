@@ -119,10 +119,12 @@ export const learningPaths: LearningPath[] = [
                 "Y también necesitamos **software,** el programa encargado de organizar esas operaciones y aprovechar el hardware disponible."
               ],
               "en": [
-                "To get a useful result, we need to give the model something to work with. For many generative models, that means written instructions, known as prompts. Depending on the model, we can also provide images, audio or other reference material.",
-                "The model also needs compatible software and a computer with enough memory and processing power to carry out the calculations. Some models can run on a standard processor (CPU); others require a graphics processor (GPU), or run much faster with one. The resources needed depend on the model and what we ask it to generate.",
-                "If a model is available to download and our computer can handle it, we can run it locally. Alternatively, we can use a platform that runs it on its own servers. In that case, the service provides the computing power.",
-                "Using a trained model to generate a result is called inference. It does not need to be trained again every time we make a request."
+                "To get a useful result, we need to give the model an input that guides it. With many generative models, we use written instructions called prompts. Depending on the model, we can also provide images, audio or other references. Our chef gets an order from a table and uses it to get to work.",
+                "Just as our chef needs a well-equipped kitchen, models need a computer with enough memory and processing power to do the calculations.",
+                "An AI model contains a large number of numerical parameters whose values were adjusted during training. These parameters represent part of what the model learned.",
+                "When we ask it to generate an image, text or video, the model uses those values to perform a huge number of mathematical operations until it produces a result.",
+                "For this to happen, the model needs **the right hardware**, meaning the physical components inside the computer:",
+                "We also need **software:** the program that organizes those operations and makes use of the available hardware."
               ]
             },
             "paragraphHeading": {
@@ -134,7 +136,7 @@ export const learningPaths: LearningPath[] = [
                 "1": "Un lugar para trabajar."
               },
               "en": {
-                "1": "Somewhere to run."
+                "1": "A place to work."
               }
             },
             "paragraphLists": {
@@ -159,10 +161,35 @@ export const learningPaths: LearningPath[] = [
                     "text": "Los procesadores. Es el hardware encargado de realizar las operaciones matemáticas que necesita el modelo para generar un resultado. Dos tipos de procesadores especialmente relevantes para estas tareas son: la CPU, diseñada para resolver una gran variedad de tareas, y la GPU, diseñada originalmente para procesar gráficos y especialmente eficiente para realizar grandes cantidades de cálculos en simultáneo. Esta última característica hace que las GPU sean particularmente útiles para ejecutar modelos de inteligencia artificial."
                   }
                 ]
+              },
+              "en": {
+                "4": [
+                  {
+                    "label": "Storage (SSD or hard drive):",
+                    "text": "The pantry where all the files that make up the model are stored long-term. The files stay there even when the computer is turned off. We can describe computer storage in two independent ways: the technology it uses (SSD or HDD) and where it is located (internal or external).",
+                    "image": {
+                      "src": "/images/learning/storage-internal-external-en.webp",
+                      "alt": "Internal and external storage: HDDs and SSDs, with examples of where they are installed and how they connect.",
+                      "width": 1978,
+                      "height": 795
+                    }
+                  },
+                  {
+                    "label": "Memory (RAM or VRAM):",
+                    "text": "The countertop where data is temporarily placed so it is readily available while the model works. Memory is much faster than storage, and space is allocated and freed up as the programs we are using need it. RAM is used by the main processor (CPU), while VRAM is used by the graphics processor (GPU). On some computers, both processors share a pool of memory called unified memory."
+                  },
+                  {
+                    "label": "Processing power (CPU or GPU):",
+                    "text": "The processors. This is the hardware that performs the mathematical operations a model needs to produce a result. Two types of processors are especially relevant here: the CPU, which is designed to handle a wide range of tasks, and the GPU, which was originally designed for graphics and is particularly good at running large numbers of calculations at the same time. That makes GPUs especially useful for running AI models."
+                  }
+                ]
               }
             },
             "emphasizedParagraphs": {
               "es": [
+                5
+              ],
+              "en": [
                 5
               ]
             }
