@@ -26,7 +26,9 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
         <ArrowLeft className="w-3.5 h-3.5" />
         BACK
       </Link>
-      {imageFirst && <h1 className="sr-only">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>}
+      {imageFirst && <ProjectHero projectId={project.id} backgroundSrc="/images/projects/poap-design-system-title-background.webp" imageOnly>
+        <h1 className="sr-only">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>
+      </ProjectHero>}
       {!imageFirst && <>
       <ProjectHero projectId={project.id} backgroundSrc={(project.id === 'poap-moments-redesign' || project.id === 'poaps-design-web3-communities') ? '/images/projects/poap-moments-title-background-26.webp' : project.id === 'philatelist' ? '/images/projects/philatelist-title-background-lines.webp' : project.id === 'poap-design-system' ? '/images/projects/poap-design-system-title-background.webp' : project.id === 'aerolab-home' ? '/images/projects/aerolab-title-background.webp' : project.id === 'gig-flyers' ? '/images/projects/gig-flyers/title-background-retro.webp' : generatedProjectBackgrounds[project.id]}>
         <h1 className="text-2xl sm:text-3xl md:text-[40px] font-black text-zinc-950 tracking-tight mb-2 md:mb-4">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>
@@ -222,7 +224,9 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           ))}
         </div>
       )}
-      {project.behanceGallery ? <BehanceProjectContent project={project} currentLocale={currentLocale} /> : <>
+      {project.behanceGallery ? imageFirst ? <ProjectHeroVisual>
+        <BehanceProjectContent project={project} currentLocale={currentLocale} />
+      </ProjectHeroVisual> : <BehanceProjectContent project={project} currentLocale={currentLocale} /> : <>
       {project.images && project.images.length > 1 ? (
         <div className="space-y-10 mb-14">
           {project.images.slice(project.id === 'typography-image' ? 0 : 1).map(image => (
