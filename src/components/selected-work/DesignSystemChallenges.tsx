@@ -29,7 +29,7 @@ export function DesignSystemChallenges({ locale }: { locale: Locale }) {
   return <section aria-labelledby="design-system-challenges" className="py-10 md:py-14" style={{ color: 'var(--lab-secondary, #3f3f46)' }}>
     <div className="grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_170px] md:gap-16">
       <div className="max-w-2xl">
-        <h2 id="design-system-challenges" className="mb-4 text-base font-semibold leading-snug" style={{ color: 'var(--lab-text, #18181b)' }}>{content.title}</h2>
+        <h2 id="design-system-challenges" className="mb-4 text-lg font-semibold leading-snug" style={{ color: 'var(--lab-text, #18181b)' }}>{content.title}</h2>
         <p className="text-sm leading-relaxed">{content.intro}</p>
       </div>
       <Image src="/images/projects/poap-design-system/challenges-homer.webp" alt={content.imageAlt}
