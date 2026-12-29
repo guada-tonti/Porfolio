@@ -38,7 +38,9 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
   ) : (
     <Image src={asset.src} width={asset.width} height={asset.height}
       alt={`${gallery.sourceTitle} - ${isEs ? 'recurso' : 'asset'} ${asset.originalOrder}`}
-      unoptimized={(asset.frames ?? 1) > 1} loading="lazy"
+      unoptimized={(asset.frames ?? 1) > 1}
+      preload={project.id === 'poap-design-system' && asset.originalOrder === '1'}
+      loading={project.id === 'poap-design-system' && asset.originalOrder === '1' ? undefined : 'lazy'}
       sizes={isTypography && asset.width <= asset.height ? "(min-width: 1024px) 452px, 50vw" : "(min-width: 1024px) 928px, (min-width: 768px) 85vw, 100vw"}
       className={`block w-full h-auto ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} />
   );

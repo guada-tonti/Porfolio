@@ -17,6 +17,8 @@ import { BehanceProjectContent } from './BehanceProjectContent';
 
 export function CatalogProjectDetail({ project, currentLocale }: { project: CatalogProject; currentLocale: Locale }) {
   const isEs = currentLocale === 'es';
+  // Image-first exploration: retain the introduction so it can be restored.
+  const imageFirst = project.id === 'poap-design-system';
   const heroImage = project.images?.[project.id === 'typography-image' ? 1 : 0];
   return (
     <article className="project-detail-layout relative w-full max-w-5xl mx-auto px-6 md:px-12 pt-12 pb-10 md:py-16">
@@ -24,6 +26,8 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
         <ArrowLeft className="w-3.5 h-3.5" />
         BACK
       </Link>
+      {imageFirst && <h1 className="sr-only">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>}
+      {!imageFirst && <>
       <ProjectHero projectId={project.id} backgroundSrc={(project.id === 'poap-moments-redesign' || project.id === 'poaps-design-web3-communities') ? '/images/projects/poap-moments-title-background-26.webp' : project.id === 'philatelist' ? '/images/projects/philatelist-title-background-lines.webp' : project.id === 'poap-design-system' ? '/images/projects/poap-design-system-title-background.webp' : project.id === 'aerolab-home' ? '/images/projects/aerolab-title-background.webp' : project.id === 'gig-flyers' ? '/images/projects/gig-flyers/title-background-retro.webp' : generatedProjectBackgrounds[project.id]}>
         <h1 className="text-2xl sm:text-3xl md:text-[40px] font-black text-zinc-950 tracking-tight mb-2 md:mb-4">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>
         {project.tagline && (
@@ -199,6 +203,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           </>
         )}
         links={project.id === 'product-drop' ? <ProductDropLinks locale={currentLocale} /> : project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm font-medium underline underline-offset-4">{isEs ? 'Ver el proyecto en Behance' : 'View the project on Behance'}</a>} />
+      </>}
       {project.youtubeVideos && (
         <div className="mx-auto mb-14 max-w-3xl space-y-8">
           {project.youtubeVideos.map(video => (
