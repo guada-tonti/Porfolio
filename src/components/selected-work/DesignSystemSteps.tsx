@@ -63,7 +63,7 @@ export function DesignSystemSteps({ locale }: { locale: Locale }) {
         <Image src={`/images/projects/poap-design-system/step-${step.icon}.webp`} alt="" width={80} height={80} sizes="40px" className="relative z-10 size-10 rounded-md md:mb-4" />
         <div>
           <h3 className="mb-3 text-sm font-semibold leading-snug" style={{ color: 'var(--lab-text, #18181b)' }}>{step.title}</h3>
-          <div className="space-y-5 text-sm leading-relaxed">
+          <div className="space-y-5 text-[13px] leading-relaxed">
             {step.paragraphs.map(paragraph => <p key={paragraph.text}>{paragraph.label && <><strong>{paragraph.label}:</strong><br /></>}{paragraph.text}</p>)}
           </div>
         </div>
