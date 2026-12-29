@@ -65,9 +65,9 @@ function OpeningComposition({ locale }: { locale: Locale }) {
         <g clipPath={`url(#${id}-${sheet.name})`}><use href={`#${id}-source`} /></g>
       </g>)}
     </svg>
-    {/* Finish on the exact supplied artwork, with no loop or GIF transition. */}
+    {/* Load the source before starting; the SVG remains the only visible composition. */}
     <Image src={cover} alt="" width={2800} height={1080} preload unoptimized
-      className="design-system-opening-rest" onLoad={() => setReady(true)} />
+      className="hidden" onLoad={() => setReady(true)} />
   </div>;
 }
 
