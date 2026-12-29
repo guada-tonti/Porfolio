@@ -39,7 +39,7 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
       <a href={asset.src}>{isEs ? 'Descargar video' : 'Download video'}</a>
     </video>
   ) : (
-    <Image src={isOpeningAsset(asset) ? '/images/projects/poap-design-system/opening-cover-v3.webp' : asset.src} width={asset.width} height={isOpeningAsset(asset) ? 1377 : asset.height}
+    <Image src={isOpeningAsset(asset) ? '/images/projects/poap-design-system/opening-cover-v4.webp' : asset.src} width={asset.width} height={isOpeningAsset(asset) ? 1080 : asset.height}
       alt={`${gallery.sourceTitle} - ${isEs ? 'recurso' : 'asset'} ${asset.originalOrder}`}
       unoptimized={(asset.frames ?? 1) > 1}
       preload={isOpeningAsset(asset)}
