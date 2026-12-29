@@ -163,3 +163,21 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] foote
 html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] main [class*='divide-zinc-'] > * {
  border-color: revert-layer;
 }
+
+/* Halfway between the original 1280px project rails and the 1440px header.
+   Expand the article and move both rails equally, preserving their separation. */
+@media (min-width: 1280px) {
+ .home-lab-shell[data-project-detail='true'] {
+  --project-layout-expansion: clamp(0px, calc((100vw - 1280px) / 2), 80px);
+  --project-rail-width: calc(1280px + var(--project-layout-expansion));
+ }
+ .home-lab-shell[data-project-detail='true'] .project-detail-layout {
+  max-width: calc(1024px + var(--project-layout-expansion));
+ }
+ .home-lab-shell[data-project-detail='true'] .project-detail-back {
+  left: max(48px, calc((100vw - var(--project-rail-width)) / 2 + 48px));
+ }
+ .home-lab-shell[data-project-detail='true'] .project-detail-navigation {
+  max-width: var(--project-rail-width);
+ }
+}

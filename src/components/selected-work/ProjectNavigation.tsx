@@ -17,7 +17,7 @@ export function ProjectNavigation({ slug, locale }: { slug: string; locale: Loca
     <>
     <div className="h-24 md:hidden" aria-hidden="true" />
     <FixedProjectNavigation previousHref={`/${locale}/work/${previous.slug}`} nextHref={`/${locale}/work/${next.slug}`} label={locale === 'es' ? 'Navegación fija entre proyectos' : 'Fixed project navigation'}
-      className="fixed inset-x-0 bottom-0 z-40 mx-auto flex md:hidden xl:flex w-full max-w-7xl justify-between items-end gap-4 border-t border-zinc-200/80 bg-white/90 backdrop-blur-xl px-6 pt-2 md:px-12 xl:pt-0 xl:border-0 xl:bg-transparent xl:backdrop-blur-none pb-[max(12px,env(safe-area-inset-bottom))] pointer-events-none">
+      className="project-detail-navigation fixed inset-x-0 bottom-0 z-40 mx-auto flex md:hidden xl:flex w-full max-w-7xl justify-between items-end gap-4 border-t border-zinc-200/80 bg-white/90 backdrop-blur-xl px-6 pt-2 md:px-12 xl:pt-0 xl:border-0 xl:bg-transparent xl:backdrop-blur-none pb-[max(12px,env(safe-area-inset-bottom))] pointer-events-none">
       {[previous, next].map((project, direction) => (
         <Link key={direction} aria-keyshortcuts={direction ? 'ArrowRight' : 'ArrowLeft'} href={`/${locale}/work/${project.slug}`}
           className={`pointer-events-auto group inline-flex items-center gap-2 min-w-0 w-[calc(50%_-_8px)] xl:w-auto xl:max-w-[min(144px,calc((100vw_-_1024px)/2_-_24px))] rounded-sm px-0 xl:px-3.5 py-2.5 text-xs text-zinc-600 hover:text-black transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-500 ${direction ? 'text-right' : ''}`}>
