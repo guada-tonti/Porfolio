@@ -1,0 +1,35 @@
+.design-system-animated-preview { position:absolute; inset:0; overflow:hidden; background:#fff; }
+.design-system-preview-content { position:absolute; inset:0; transition:transform 650ms cubic-bezier(.22,1,.36,1); }
+.design-system-cover, .design-system-fields-reveal { position:absolute; inset:0; }
+.design-system-cover { opacity:1; transition:opacity 650ms ease 350ms; }
+.design-system-cover-svg { display:block; width:100%; height:100%; }
+.design-system-sheet {
+ opacity:0;
+ transform:translateY(110%);
+ animation:design-system-sheet-rise 900ms cubic-bezier(.22,1,.36,1) var(--sheet-delay) both paused;
+}
+.design-system-cover-rest { object-fit:cover; opacity:0; animation:design-system-cover-settled 180ms linear 1640ms both paused; }
+.design-system-animated-preview[data-running='true'] :is(.design-system-sheet,.design-system-cover-rest) { animation-play-state:running; }
+.design-system-fields-reveal { opacity:0; transform:translateY(18px); transition:opacity 650ms ease 350ms,transform 800ms cubic-bezier(.22,1,.36,1) 350ms; }
+.design-system-animated-preview[data-fields='true'] .design-system-cover { opacity:0; }
+.design-system-animated-preview[data-fields='true'] .design-system-fields-reveal { opacity:1; transform:translateY(0); }
+@keyframes design-system-sheet-rise {
+ 0% { opacity:0; transform:translateY(110%); }
+ 25% { opacity:1; }
+ 100% { opacity:1; transform:translateY(0); }
+}
+@keyframes design-system-cover-settled { from { opacity:0; } to { opacity:1; } }
+@media (hover:hover) {
+ .immersive-screen:has(.immersive-image-link:hover) .design-system-preview-content { transform:scale(1.025); }
+}
+@media (max-width:700px) {
+ .design-system-cover-rest { object-fit:contain; }
+ .design-system-cover-svg { position:absolute; top:50%; height:auto; aspect-ratio:2800 / 699; transform:translateY(-50%); }
+}
+@media (prefers-reduced-motion:reduce) {
+ .design-system-sheet { animation:none; opacity:0; transform:none; }
+ .design-system-cover-rest { animation:none; opacity:1; }
+ .design-system-fields-reveal { display:none; }
+ .design-system-cover { opacity:1!important; }
+ .design-system-preview-content, .design-system-cover, .design-system-fields-reveal { transition:none; transform:none!important; }
+}
