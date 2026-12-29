@@ -1,7 +1,7 @@
 'use client';
 
 import './lab.css';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react';
@@ -22,8 +22,9 @@ const projectSlide = {
 };
 
 export default function ImmersiveShowcase({ locale, projects }: LabProps) {
-  const [selection, setSelection] = useState<{ index: number; direction: Direction }>({ index: 0, direction: 1 });
-  const [imageReady, setImageReady] = useState(false);
+  const [selection, setSelection] = useState<{ index: number; direction: Direction; playback: number }>({ index: 0, direction: 1, playback: 0 });
+  const [visit, setVisit] = useState(0);
+  const [readyPlayback, setReadyPlayback] = useState<string | null>(null);
   const gallery = useRef<HTMLDivElement>(null);
   const [canRotate, setCanRotate] = useState(false);
   const reduced = useReducedMotion();
@@ -32,9 +33,18 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const es = locale === 'es';
   const active = selection.index;
   const project = projects[active];
+  const playbackKey = `${visit}:${project.id}:${selection.playback}`;
+  const imageReady = readyPlayback === playbackKey;
   const slide = { direction: selection.direction, reduced: !!reduced };
   const previousLabel = es ? 'Proyecto anterior' : 'Previous project';
   const nextLabel = es ? 'Proyecto siguiente' : 'Next project';
+
+  // Activity preserves page state on navigation. Reset the media subtree when
+  // this route is hidden, so returning (including Back) starts a fresh preview.
+  useLayoutEffect(() => () => {
+    setVisit(current => current + 1);
+    setReadyPlayback(null);
+  }, []);
 
   useEffect(() => {
     const element = gallery.current;
@@ -59,6 +69,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     const timer = window.setTimeout(() => setSelection(current => ({
       index: (current.index + 1) % projects.length,
       direction: 1,
+      playback: current.playback + 1,
     })), 5000);
     return () => window.clearTimeout(timer);
   }, [selection, rotationEnabled, canRotate, imageReady, projects.length]);
@@ -66,10 +77,12 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
   const stepProject = (direction: Direction) => setSelection(current => ({
     index: (current.index + direction + projects.length) % projects.length,
     direction,
+    playback: current.playback + 1,
   }));
   const selectProject = (index: number) => setSelection(current => ({
     index,
     direction: index === current.index ? current.direction : index > current.index ? 1 : -1,
+    playback: current.playback + 1,
   }));
 
   return <section className="lab-root immersive">
@@ -91,17 +104,17 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
     </div>
     <div ref={gallery} className={`immersive-gallery ${imageReady ? 'is-image-ready' : ''}`}>
       <div id="immersive-featured-project" className="immersive-screen" data-project-id={project.id}>
-      <AnimatePresence initial={false} mode="sync" custom={slide}>
-        <motion.div key={project.id} className="immersive-frame" custom={slide} variants={projectSlide}
+      <AnimatePresence key={visit} initial={false} mode="sync" custom={slide}>
+        <motion.div key={playbackKey} className="immersive-frame" custom={slide} variants={projectSlide}
           initial="enter" animate="center" exit="exit"
           transition={{ duration: reduced ? 0 : 0.7, ease: [0.22, 1, 0.36, 1] }}>
           {project.id === 'product-drop'
-            ? <KampusPreview locale={locale} onReady={() => setImageReady(true)} />
+            ? <KampusPreview locale={locale} onReady={() => setReadyPlayback(playbackKey)} />
             : project.id === 'poap-moments-redesign'
-              ? <MomentsCapsulesPreview locale={locale} onReady={() => setImageReady(true)} />
+              ? <MomentsCapsulesPreview locale={locale} onReady={() => setReadyPlayback(playbackKey)} />
             : project.id === 'poap-design-system'
-              ? <DesignSystemAnimatedPreview locale={locale} onReady={() => setImageReady(true)} />
-            : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
+              ? <DesignSystemAnimatedPreview locale={locale} onReady={() => setReadyPlayback(playbackKey)} />
+            : <ProjectImage project={project} priority onReady={() => setReadyPlayback(playbackKey)} sizes="(max-width: 700px) 100vw, 1200px" />}
           <Link className="immersive-image-link" href={`/${locale}/work/${project.slug}`}
             aria-label={`${es ? 'Ver proyecto' : 'View project'}: ${project.title}`} />
         </motion.div>
