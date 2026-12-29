@@ -177,7 +177,7 @@ const catalogProjects: CatalogProject[] = [
     title: 'POAP Design System',
     year: '2022-2023',
     description: {
-      en: 'A Figma design system with reusable components, Auto Layout, variables, design tokens, and style guidelines.',
+      en: 'Figma building blocks and standards for a Web3 Design Team. Style guidelines and dynamic components built with auto layout, variables and design tokens.',
       es: 'Un sistema de diseño unificado para POAP: tipografía, espaciado, color, design tokens y componentes consistentes.',
     },
     overview: {
