@@ -181,3 +181,11 @@ html[data-color-mode='light'] .home-lab-shell[data-site-theme='immersive'] main 
   max-width: var(--project-rail-width);
  }
 }
+
+/* Let the Design System case study take precedence over its decorative backdrop. */
+.home-lab-shell[data-project-detail='true'] [data-project-hero][data-project-id='poap-design-system'] [data-project-backdrop] > :is(picture,div) {
+ opacity: .75;
+}
+html[data-color-mode='dark'] .home-lab-shell[data-project-detail='true'] [data-project-hero][data-project-id='poap-design-system'] [data-project-backdrop] > :is(picture,div) {
+ opacity: .3;
+}

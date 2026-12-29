@@ -6,7 +6,7 @@ export function ProjectHero({ children, backgroundSrc, projectId }: { children: 
   const mobileBackground = mobileProjectBackgrounds[projectId ?? ''];
 
   return (
-    <header data-project-hero className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
+    <header data-project-hero data-project-id={projectId} className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
       <div aria-hidden="true" data-project-backdrop className="pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 bottom-0 overflow-hidden bg-white">
         {backgroundSrc && (
           <picture className={mobileBackground ? `absolute inset-x-0 -top-16 bottom-0 md:top-0 [clip-path:inset(0_0_50%_0)] md:[clip-path:none] ${projectId === 'dubai-storage' ? '-translate-y-3 md:translate-y-0' : ''}` : 'absolute inset-x-0 -top-16 bottom-0 md:top-0'}>
