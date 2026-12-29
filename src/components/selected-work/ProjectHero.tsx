@@ -2,11 +2,11 @@ import { mobileProjectBackgrounds } from '@/data/mobileProjectBackgrounds';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-export function ProjectHero({ children, backgroundSrc, projectId, imageOnly = false }: { children: ReactNode; backgroundSrc?: string; projectId?: string; imageOnly?: boolean }) {
+export function ProjectHero({ children, backgroundSrc, projectId }: { children: ReactNode; backgroundSrc?: string; projectId?: string }) {
   const mobileBackground = mobileProjectBackgrounds[projectId ?? ''];
 
   return (
-    <header data-project-hero className={`relative isolate mb-8 text-center ${imageOnly ? 'h-[84px] md:h-[160px]' : 'h-[325px] md:h-auto md:pb-[216px]'}`}>
+    <header data-project-hero className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
       <div aria-hidden="true" data-project-backdrop className="pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 bottom-0 overflow-hidden bg-white">
         {backgroundSrc && (
           <picture className={mobileBackground ? `absolute inset-x-0 -top-16 bottom-0 md:top-0 [clip-path:inset(0_0_50%_0)] md:[clip-path:none] ${projectId === 'dubai-storage' ? '-translate-y-3 md:translate-y-0' : ''}` : 'absolute inset-x-0 -top-16 bottom-0 md:top-0'}>

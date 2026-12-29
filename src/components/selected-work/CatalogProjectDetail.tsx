@@ -17,8 +17,8 @@ import { BehanceProjectContent } from './BehanceProjectContent';
 
 export function CatalogProjectDetail({ project, currentLocale }: { project: CatalogProject; currentLocale: Locale }) {
   const isEs = currentLocale === 'es';
-  // Image-first exploration: retain the introduction so it can be restored.
-  const imageFirst = project.id === 'poap-design-system';
+  // Keep the original cover and case study copy available for restoration.
+  const galleryOpening = project.id === 'poap-design-system';
   const heroImage = project.images?.[project.id === 'typography-image' ? 1 : 0];
   return (
     <article className="project-detail-layout relative w-full max-w-5xl mx-auto px-6 md:px-12 pt-12 pb-10 md:py-16">
@@ -26,10 +26,6 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
         <ArrowLeft className="w-3.5 h-3.5" />
         BACK
       </Link>
-      {imageFirst && <ProjectHero projectId={project.id} backgroundSrc="/images/projects/poap-design-system-title-background.webp" imageOnly>
-        <h1 className="sr-only">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>
-      </ProjectHero>}
-      {!imageFirst && <>
       <ProjectHero projectId={project.id} backgroundSrc={(project.id === 'poap-moments-redesign' || project.id === 'poaps-design-web3-communities') ? '/images/projects/poap-moments-title-background-26.webp' : project.id === 'philatelist' ? '/images/projects/philatelist-title-background-lines.webp' : project.id === 'poap-design-system' ? '/images/projects/poap-design-system-title-background.webp' : project.id === 'aerolab-home' ? '/images/projects/aerolab-title-background.webp' : project.id === 'gig-flyers' ? '/images/projects/gig-flyers/title-background-retro.webp' : generatedProjectBackgrounds[project.id]}>
         <h1 className="text-2xl sm:text-3xl md:text-[40px] font-black text-zinc-950 tracking-tight mb-2 md:mb-4">{project.localizedTitle?.[currentLocale] ?? project.title}</h1>
         {project.tagline && (
@@ -51,6 +47,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           ))}
         </div>
       </ProjectHero>
+      {!galleryOpening && <>
       <ProjectHeroVisual>
         {project.id === 'product-drop' ? (
           <figure className="relative mb-14 aspect-video w-full overflow-hidden rounded-xl bg-zinc-950">
@@ -224,7 +221,7 @@ export function CatalogProjectDetail({ project, currentLocale }: { project: Cata
           ))}
         </div>
       )}
-      {project.behanceGallery ? imageFirst ? <ProjectHeroVisual>
+      {project.behanceGallery ? galleryOpening ? <ProjectHeroVisual>
         <BehanceProjectContent project={project} currentLocale={currentLocale} />
       </ProjectHeroVisual> : <BehanceProjectContent project={project} currentLocale={currentLocale} /> : <>
       {project.images && project.images.length > 1 ? (
