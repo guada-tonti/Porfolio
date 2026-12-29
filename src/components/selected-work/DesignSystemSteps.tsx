@@ -54,7 +54,7 @@ const steps: Record<Locale, Step[]> = {
 };
 
 export function DesignSystemSteps({ locale }: { locale: Locale }) {
-  return <section aria-labelledby="design-system-steps" className="py-10 md:py-14" style={{ color: 'var(--lab-secondary, #3f3f46)' }}>
+  return <section aria-labelledby="design-system-steps" className="border-t py-10 md:py-14" style={{ color: 'var(--lab-secondary, #3f3f46)', borderColor: 'var(--lab-line, #e4e4e7)' }}>
     <h2 id="design-system-steps" className="mb-10 text-center text-lg font-semibold leading-snug" style={{ color: 'var(--lab-text, #18181b)' }}>{locale === 'es' ? 'Paso a paso' : 'Step by step'}</h2>
     <div className="relative">
       <span aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 top-5 border-l border-dashed border-[#c6bdff] md:bottom-auto md:left-0 md:right-0 md:top-5 md:border-l-0 md:border-t" />
