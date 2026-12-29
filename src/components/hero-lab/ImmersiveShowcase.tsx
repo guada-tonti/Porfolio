@@ -13,6 +13,9 @@ import { DesignSystemFieldsPreview } from './DesignSystemFieldsPreview';
 import { CaseLink, ProjectImage } from './Shared';
 import type { LabProps } from './types';
 
+// Keep the two-GIF preview available for a quick return to the previous cover.
+const showDesignSystemFields = false;
+
 type Direction = -1 | 1;
 type Slide = { direction: Direction; reduced: boolean };
 const projectSlide = {
@@ -99,7 +102,7 @@ export default function ImmersiveShowcase({ locale, projects }: LabProps) {
             ? <KampusPreview locale={locale} onReady={() => setImageReady(true)} />
             : project.id === 'poap-moments-redesign'
               ? <MomentsCapsulesPreview locale={locale} onReady={() => setImageReady(true)} />
-            : project.id === 'poap-design-system'
+            : project.id === 'poap-design-system' && showDesignSystemFields
               ? <DesignSystemFieldsPreview locale={locale} onReady={() => setImageReady(true)} />
             : <ProjectImage project={project} priority onReady={() => setImageReady(true)} sizes="(max-width: 700px) 100vw, 1200px" />}
           <Link className="immersive-image-link" href={`/${locale}/work/${project.slug}`}
