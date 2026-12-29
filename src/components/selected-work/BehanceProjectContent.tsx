@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { DesignSystemChallenges } from './DesignSystemChallenges';
+import { DesignSystemSteps } from './DesignSystemSteps';
 import { Fragment } from 'react';
 import mediaData from '@/data/behanceMedia.json';
 import importedMedia from '@/data/behanceImportedMedia.json';
@@ -50,6 +51,8 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
       <div className={isTypography ? "grid grid-cols-2 items-start gap-6" : "space-y-6"} aria-label={isEs ? 'Contenido original en orden' : 'Original content in order'}>
         {elements.map(element => project.id === 'poap-design-system' && element.order === 2 ? (
           <DesignSystemChallenges key={element.order} locale={currentLocale} />
+        ) : project.id === 'poap-design-system' && element.order === 3 ? (
+          <DesignSystemSteps key={element.order} locale={currentLocale} />
         ) : (
           <Fragment key={element.order}>
           {element.groupHeading && <h2 className={`col-span-2 -mb-3 text-xs font-mono tracking-wider text-zinc-400 uppercase ${isTypography ? 'mt-6' : ''}`}>{typeof element.groupHeading === 'string' ? element.groupHeading : element.groupHeading[currentLocale]}</h2>}
