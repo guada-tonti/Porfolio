@@ -16,6 +16,7 @@ const tools = [
   { id: 'cursor', name: 'Cursor', width: 36 },
   { id: 'comfyui', name: 'ComfyUI', width: 36 },
   { id: 'google-flow', name: 'Google Flow', width: 72 },
+  { id: 'higgsfield', name: 'Higgsfield', width: 36 },
   { id: 'github', name: 'GitHub', width: 36 },
   { id: 'posthog', name: 'PostHog', width: 42 },
   { id: 'figma', name: 'Figma', width: 28 },

@@ -51,3 +51,5 @@ Official SVGs downloaded December 1, 2026; original colors retained.
 - Lovable reuses the existing asset. Web Audio API is displayed as text.
 
 - PostHog dark-mode variant (`posthog-dark.svg`): derived from the existing PostHog SVG, changing only the black shape to white for contrast; colored shapes are unchanged.
+
+- higgsfield: https://higgsfield.ai/ (official header SVG glyph; original #d1fe17 tile, #1a1a1a glyph and 26/32 padding ratio retained; static version).
