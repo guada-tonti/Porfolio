@@ -2,12 +2,12 @@ import { mobileProjectBackgrounds } from '@/data/mobileProjectBackgrounds';
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 
-export function ProjectHero({ children, backgroundSrc, projectId }: { children: ReactNode; backgroundSrc?: string; projectId?: string }) {
+export function ProjectHero({ children, backgroundSrc, projectId, imageOnly = false }: { children: ReactNode; backgroundSrc?: string; projectId?: string; imageOnly?: boolean }) {
   const mobileBackground = mobileProjectBackgrounds[projectId ?? ''];
 
   return (
-    <header data-project-hero className="relative isolate h-[325px] md:h-auto mb-8 md:pb-[216px] text-center">
-      <div aria-hidden="true" data-project-backdrop className="pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 bottom-0 overflow-hidden bg-white">
+    <header data-project-hero className={`relative isolate text-center ${imageOnly ? 'h-0' : 'h-[325px] md:h-auto mb-8 md:pb-[216px]'}`}>
+      <div aria-hidden="true" data-project-backdrop className={`pointer-events-none absolute -z-10 left-1/2 -translate-x-1/2 w-screen -top-12 md:-top-16 overflow-hidden bg-white ${imageOnly ? 'h-[373px] md:h-[448px]' : 'bottom-0'}`}>
         {backgroundSrc && (
           <picture className={mobileBackground ? `absolute inset-x-0 -top-16 bottom-0 md:top-0 [clip-path:inset(0_0_50%_0)] md:[clip-path:none] ${projectId === 'dubai-storage' ? '-translate-y-3 md:translate-y-0' : ''}` : 'absolute inset-x-0 -top-16 bottom-0 md:top-0'}>
             {mobileBackground && <source media="(max-width: 767px)" srcSet={mobileBackground} />}
@@ -28,6 +28,6 @@ export function ProjectHero({ children, backgroundSrc, projectId }: { children: 
   );
 }
 
-export function ProjectHeroVisual({ children }: { children: ReactNode }) {
-  return <div data-home-artwork className="relative z-10 -mt-[116px] md:-mt-[192px]">{children}</div>;
+export function ProjectHeroVisual({ children, alignWithTitle = false }: { children: ReactNode; alignWithTitle?: boolean }) {
+  return <div data-home-artwork className={`relative z-10 ${alignWithTitle ? '' : '-mt-[116px] md:-mt-[192px]'}`}>{children}</div>;
 }
