@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { DesignSystemChallenges } from './DesignSystemChallenges';
 import { DesignSystemSteps } from './DesignSystemSteps';
+import { DesignSystemOpening } from './DesignSystemOpening';
 import { Fragment } from 'react';
 import mediaData from '@/data/behanceMedia.json';
 import importedMedia from '@/data/behanceImportedMedia.json';
@@ -33,19 +34,18 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
   const elements = gallery.elements;
 
   const isOpeningAsset = (asset: Asset) => project.id === 'poap-design-system' && asset.originalOrder === '1';
-  const renderAsset = (asset: Asset) => asset.kind === 'video' ? (
+  const renderAsset = (asset: Asset) => isOpeningAsset(asset) ? <DesignSystemOpening locale={currentLocale} /> : asset.kind === 'video' ? (
     <video controls playsInline preload="none" width={asset.width} height={asset.height} className="block w-full h-auto rounded-sm bg-zinc-100" aria-label={isEs ? `${project.title}: video original` : `${project.title}: original video`}>
       <source src={asset.src} type="video/mp4" />
       <a href={asset.src}>{isEs ? 'Descargar video' : 'Download video'}</a>
     </video>
   ) : (
-    <Image src={isOpeningAsset(asset) ? '/images/projects/poap-design-system/opening-cover-v4.webp' : asset.src} width={asset.width} height={isOpeningAsset(asset) ? 1080 : asset.height}
+    <Image src={asset.src} width={asset.width} height={asset.height}
       alt={`${gallery.sourceTitle} - ${isEs ? 'recurso' : 'asset'} ${asset.originalOrder}`}
       unoptimized={(asset.frames ?? 1) > 1}
-      preload={isOpeningAsset(asset)}
-      loading={isOpeningAsset(asset) ? undefined : 'lazy'}
+      loading="lazy"
       sizes={isTypography && asset.width <= asset.height ? "(min-width: 1024px) 452px, 50vw" : "(min-width: 1024px) 928px, (min-width: 768px) 85vw, 100vw"}
-      className={`block w-full h-auto ${isOpeningAsset(asset) ? 'rounded-xl border border-zinc-200/80' : ''} ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} />
+      className={`block w-full h-auto ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} />
   );
   return (
     <>
