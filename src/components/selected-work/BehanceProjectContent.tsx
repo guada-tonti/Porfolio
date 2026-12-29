@@ -45,7 +45,7 @@ export function BehanceProjectContent({ project, currentLocale }: { project: Cat
       preload={isOpeningAsset(asset)}
       loading={isOpeningAsset(asset) ? undefined : 'lazy'}
       sizes={isTypography && asset.width <= asset.height ? "(min-width: 1024px) 452px, 50vw" : "(min-width: 1024px) 928px, (min-width: 768px) 85vw, 100vw"}
-      className={`block w-full h-auto ${isOpeningAsset(asset) ? 'rounded-xl' : ''} ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} />
+      className={`block w-full h-auto ${isOpeningAsset(asset) ? 'rounded-xl border border-zinc-200/80' : ''} ${project.id === 'typography-composition' ? 'border border-zinc-200/80' : ''}`} />
   );
   return (
     <>
